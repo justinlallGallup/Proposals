@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The State of Faith in America | Gallup</title>
+<meta name="description" content="A Gallup concept proposal to establish a continuous national measure of confidence in, engagement with and the changing role of religion in American life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#009d4f; --green-500:#00754a; --green-300:#16c64f;
+  --pale:#e4f2e1; --pale-2:#f1f8ef;
+  --ink:#000000; --text:#262626; --text-2:#545454; --text-3:#6f6f6f;
+  --rule:#d6d9d6; --rule-soft:#e9ece9;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f5f6f5;
+  --btn-bg:#00754a; --btn-fg:#ffffff;
+  --line-a:#009d4f; --line-b:#262626;
+  --seg-1:#00754a; --seg-1-fg:#ffffff;
+  --seg-2:#6fc493; --seg-2-fg:#08331f;
+  --seg-3:#dde3de; --seg-3-fg:#262626;
+  --seg-4:#3a3a3a; --seg-4-fg:#ffffff;
+  --seg-5:#8d8d8d; --seg-6:#c4c4c4;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Public Sans',Aptos,'Segoe UI',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --green:#16c64f; --green-500:#5ad68c; --green-300:#16c64f;
+    --pale:#11271a; --pale-2:#0f1f15;
+    --ink:#f4f7f5; --text:#dde3df; --text-2:#aab4ad; --text-3:#8d978f;
+    --rule:#2c3a31; --rule-soft:#1f2b24;
+    --bg:#0b110d; --surface:#121a15; --surface-2:#17211b;
+    --btn-bg:#16c64f; --btn-fg:#06140b;
+    --line-a:#16c64f; --line-b:#e3e8e5;
+    --seg-1:#16c64f; --seg-1-fg:#06140b;
+    --seg-2:#2f7a4f; --seg-2-fg:#eaf6ee;
+    --seg-3:#2a352e; --seg-3-fg:#dde3df;
+    --seg-4:#cfd5d1; --seg-4-fg:#0b110d;
+    --seg-5:#7a857e; --seg-6:#4a554e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --green:#16c64f; --green-500:#5ad68c; --green-300:#16c64f;
+  --pale:#11271a; --pale-2:#0f1f15;
+  --ink:#f4f7f5; --text:#dde3df; --text-2:#aab4ad; --text-3:#8d978f;
+  --rule:#2c3a31; --rule-soft:#1f2b24;
+  --bg:#0b110d; --surface:#121a15; --surface-2:#17211b;
+  --btn-bg:#16c64f; --btn-fg:#06140b;
+  --line-a:#16c64f; --line-b:#e3e8e5;
+  --seg-1:#16c64f; --seg-1-fg:#06140b;
+  --seg-2:#2f7a4f; --seg-2-fg:#eaf6ee;
+  --seg-3:#2a352e; --seg-3-fg:#dde3df;
+  --seg-4:#cfd5d1; --seg-4-fg:#0b110d;
+  --seg-5:#7a857e; --seg-6:#4a554e;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);}
+a{color:var(--green-500);text-underline-offset:2px;}
+a:hover{color:var(--green);}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px;}
+img,svg{max-width:100%;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 2.25rem;}
+
+/* Header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;}
+.brand{display:flex;align-items:center;gap:0.95rem;text-decoration:none;color:var(--ink);}
+.wordmark{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0.12em;font-size:1.08rem;color:var(--ink);}
+.wordmark sup{font-size:0.45em;letter-spacing:0;margin-left:1px;vertical-align:super;}
+.brand-div{width:1px;height:22px;background:var(--rule);}
+.brand-name{font-size:0.86rem;color:var(--text-2);font-weight:500;}
+.hdr-actions{display:flex;gap:0.5rem;}
+.btn{font:600 0.8rem/1 var(--font-body);padding:0.62rem 0.95rem;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;}
+.btn:hover{background:var(--surface-2);}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg);}
+.btn-primary:hover{background:var(--btn-bg);filter:brightness(1.08);}
+
+
+/* Hero */
+.hero{padding:3.4rem 0 3rem;}
+.kicker{font-size:0.88rem;color:var(--green-500);font-weight:600;margin-bottom:1rem;}
+.hero h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-0.015em;color:var(--ink);font-variation-settings:"opsz" 144;max-width:14ch;}
+.lede{font-size:1.16rem;line-height:1.7;color:var(--text);max-width:40em;margin-top:1.4rem;}
+
+.chart-panel{margin-top:2.6rem;background:var(--pale);border-radius:4px;padding:1.9rem 2rem 1.3rem;}
+.cp-title{font-weight:700;font-size:1.28rem;color:var(--ink);line-height:1.3;}
+.cp-sub{font-size:0.9rem;color:var(--text-2);margin-top:0.25rem;}
+.legend{display:flex;flex-wrap:wrap;gap:0.4rem 1.4rem;margin-top:0.9rem;font-size:0.85rem;color:var(--text);}
+.legend span{display:inline-flex;align-items:center;gap:0.5rem;}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--line-a);}
+.sw.b{border-top:2px dashed var(--line-b);}
+.hero-chart{margin-top:0.8rem;min-height:240px;}
+.cp-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:0.6rem;font-size:0.76rem;color:var(--text-2);line-height:1.5;}
+.cp-foot .wordmark{font-size:1rem;flex:none;}
+.hero-note{margin-top:1.3rem;font-size:1rem;line-height:1.65;color:var(--text);max-width:44em;}
+.hero-note strong{color:var(--ink);}
+
+/* Chart text */
+.ax{font:500 12px var(--font-body);fill:var(--text-2);}
+.grid{stroke:var(--ink);stroke-opacity:0.12;stroke-width:1;}
+.grid-50{stroke:var(--ink);stroke-opacity:0.35;stroke-width:1;stroke-dasharray:3 4;}
+.l-a{fill:none;stroke:var(--line-a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.l-b{fill:none;stroke:var(--line-b);stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round;}
+.pt-a{fill:var(--line-a);stroke:var(--pale);stroke-width:2;}
+.pt-b{fill:var(--line-b);stroke:var(--pale);stroke-width:2;}
+.an{font:500 12.5px var(--font-body);fill:var(--text);}
+.an-b{font:700 12.5px var(--font-body);fill:var(--ink);}
+.end-a{font:700 15px var(--font-body);fill:var(--line-a);}
+.end-b{font:700 15px var(--font-body);fill:var(--line-b);}
+.lead{stroke:var(--text-2);stroke-width:1;}
+@media (prefers-reduced-motion: no-preference){
+  .draw{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1);}
+}
+
+/* Sections */
+main{padding-bottom:1rem;}
+.sec{border-top:1px solid var(--rule);}
+.sec:last-of-type{border-bottom:1px solid var(--rule);}
+.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;padding:1.7rem 0;}
+.sec>summary::-webkit-details-marker{display:none;}
+.sec-t{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.15;color:var(--ink);font-variation-settings:"opsz" 96;}
+.sec-s{display:block;margin-top:0.4rem;font-size:0.98rem;color:var(--text-2);line-height:1.5;}
+.tog{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--rule);flex:none;transition:background .2s,border-color .2s;}
+.tog::before,.tog::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);transition:transform .25s ease;}
+.tog::after{transform:rotate(90deg);}
+.sec[open]>summary .tog{background:var(--btn-bg);border-color:var(--btn-bg);}
+.sec[open]>summary .tog::before,.sec[open]>summary .tog::after{background:var(--btn-fg);}
+.sec[open]>summary .tog::after{transform:rotate(0deg);}
+.sec>summary:hover .tog{border-color:var(--green);}
+.sec-body{padding:0.2rem 0 3rem;}
+
+.prose{max-width:44em;}
+.prose p{margin-bottom:1.15rem;line-height:1.75;}
+.prose p:last-child{margin-bottom:0;}
+.prose strong{color:var(--ink);font-weight:600;}
+h3.h3{font-family:var(--font-display);font-weight:500;font-size:1.4rem;line-height:1.25;color:var(--ink);margin:2.6rem 0 0.9rem;}
+
+.fig{margin:2.2rem 0 2.4rem;}
+.fig-h{font-weight:700;font-size:1.05rem;color:var(--ink);line-height:1.35;}
+.fig-s{font-size:0.88rem;color:var(--text-2);margin-top:0.2rem;}
+.fig-note{font-size:0.8rem;color:var(--text-2);margin-top:0.85rem;line-height:1.5;max-width:52em;}
+
+/* Distribution bars */
+.dist{margin-top:1.2rem;display:grid;gap:0.75rem;}
+.dist-row{display:grid;grid-template-columns:52px 1fr;gap:0.9rem;align-items:center;}
+.dist-y{font-weight:700;color:var(--ink);font-size:0.95rem;}
+.bar{display:flex;height:40px;border-radius:3px;overflow:hidden;}
+.seg{display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;}
+.s1{background:var(--seg-1);color:var(--seg-1-fg);}
+.s2{background:var(--seg-2);color:var(--seg-2-fg);}
+.s3{background:var(--seg-3);color:var(--seg-3-fg);}
+.s4{background:var(--seg-4);color:var(--seg-4-fg);}
+.s5{background:var(--seg-5);}
+.s6{background:var(--seg-6);}
+.dist-legend{display:flex;flex-wrap:wrap;gap:0.35rem 1.1rem;margin-top:0.9rem;font-size:0.8rem;color:var(--text-2);}
+.dist-legend span{display:inline-flex;align-items:center;gap:0.4rem;}
+.dist-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;}
+
+/* Small multiples */
+.multi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.2rem;}
+.m-card{background:var(--surface);padding:1.2rem 1.1rem 1rem;display:flex;flex-direction:column;}
+.m-label{font-size:0.86rem;font-weight:600;color:var(--ink);line-height:1.35;min-height:4.05em;}
+.m-vals{display:flex;align-items:baseline;gap:0.5rem;margin-top:0.6rem;font-family:var(--font-display);}
+.m-from{font-size:1.25rem;color:var(--text-2);}
+.m-to{font-size:2rem;color:var(--green-500);font-weight:600;line-height:1;}
+.m-arrow{font-family:var(--font-body);font-size:0.8rem;color:var(--text-3);}
+.m-yrs{font-size:0.76rem;color:var(--text-2);margin-top:0.25rem;}
+.spark{margin-top:auto;padding-top:0.9rem;min-height:84px;}
+.sp-line{fill:none;stroke:var(--line-a);stroke-width:2.2;stroke-linejoin:round;}
+.sp-area{fill:var(--green);fill-opacity:0.1;}
+.sp-dot{fill:var(--line-a);}
+.sp-dot.o{fill:var(--surface);stroke:var(--text-2);stroke-width:1.5;}
+.sp-axis{stroke:var(--rule);stroke-width:1;}
+.sp-yr{font:500 10.5px var(--font-body);fill:var(--text-3);}
+
+/* Converge diagram */
+.cv{margin-top:1.3rem;}
+.cv-top{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.cv-tile{background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;}
+.cv-tile b{display:block;font-size:0.92rem;color:var(--ink);line-height:1.3;}
+.cv-tile span{display:block;font-size:0.84rem;color:var(--text-2);margin-top:0.35rem;line-height:1.45;}
+.cv-funnel{display:block;width:100%;height:64px;}
+.cv-funnel path{fill:none;stroke:var(--green);stroke-width:1.6;vector-effect:non-scaling-stroke;}
+.cv-arrow{width:0;height:0;margin:-2px auto 0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);}
+.cv-down{display:none;}
+.cv-result{margin-top:0.5rem;background:var(--pale);border-radius:6px;padding:1.3rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;}
+.cv-result .r-t{font-family:var(--font-display);font-size:1.35rem;font-weight:500;color:var(--ink);line-height:1.2;max-width:12em;}
+.cv-result .r-d{font-size:0.95rem;color:var(--text);line-height:1.55;}
+
+/* Extension cards */
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.8rem;}
+.ext-card{border-top:3px solid var(--green);padding-top:1.1rem;}
+.ext-icon{width:40px;height:40px;color:var(--green-500);}
+.ext-card h4{font-family:var(--font-display);font-weight:500;font-size:1.35rem;color:var(--ink);margin:0.6rem 0 0.5rem;}
+.ext-card p{font-size:0.95rem;line-height:1.65;color:var(--text);}
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.9rem;}
+.chip{font-size:0.78rem;font-weight:500;padding:0.3rem 0.62rem;border-radius:999px;background:var(--pale);color:var(--ink);}
+
+/* Core + module */
+.build{margin-top:1.3rem;display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;}
+.band{border-radius:6px;padding:1.2rem 1.3rem;}
+.band.core{border:2px solid var(--green);}
+.band.mod{border:2px dashed var(--text-3);}
+.band h5{font-size:1rem;font-weight:700;color:var(--ink);}
+.band .bd{font-size:0.86rem;color:var(--text-2);margin-top:0.15rem;}
+.band ul{list-style:none;margin-top:0.85rem;display:grid;gap:0.4rem;}
+.band li{font-size:0.9rem;line-height:1.4;padding-left:1.1rem;position:relative;color:var(--text);}
+.band li::before{content:"";position:absolute;left:0;top:0.5em;width:7px;height:7px;border-radius:50%;background:var(--green);}
+.band.mod li::before{background:transparent;border:1.5px solid var(--text-3);}
+.plus{display:flex;align-items:center;justify-content:center;font:300 2rem/1 var(--font-body);color:var(--text-3);}
+.build-out{margin-top:0.9rem;font-size:0.92rem;color:var(--text);padding:0.9rem 1.2rem;background:var(--surface-2);border-radius:6px;}
+.build-out strong{color:var(--ink);}
+
+/* Timeline */
+.tl{position:relative;margin-top:1.6rem;display:grid;grid-template-columns:repeat(7,1fr);gap:0.8rem;}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--rule);}
+.tl-i{position:relative;padding-top:1.9rem;}
+.tl-i::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--green);}
+.tl-i.now::before{background:var(--green);}
+.tl-y{font-family:var(--font-display);font-size:1.3rem;color:var(--ink);font-weight:500;line-height:1;}
+.tl-d{font-size:0.82rem;color:var(--text-2);margin-top:0.45rem;line-height:1.45;}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.4rem;}
+.fact{background:var(--surface);padding:1rem 1.1rem;}
+.fact b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.3rem;color:var(--ink);line-height:1.2;}
+.fact span{display:block;font-size:0.82rem;color:var(--text-2);margin-top:0.3rem;line-height:1.45;}
+
+/* Flow chart */
+.flow{margin-top:1.5rem;display:grid;grid-template-columns:2fr 40px 3fr;align-items:start;}
+.lane-h{font-size:0.82rem;font-weight:700;color:var(--green-500);margin-bottom:0.6rem;}
+.lane{display:grid;gap:0.8rem;}
+.lane.setup{grid-template-columns:1fr 1fr;}
+.lane.cycle{grid-template-columns:1fr 1fr 1fr;}
+.step{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:0.95rem 0.95rem 1rem;min-height:132px;}
+.lane.cycle .step{background:var(--pale-2);border-color:var(--pale);}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;font-size:0.8rem;}
+.step b{display:block;margin-top:0.55rem;font-size:0.93rem;color:var(--ink);line-height:1.3;}
+.step span{display:block;font-size:0.8rem;color:var(--text-2);margin-top:0.3rem;line-height:1.45;}
+.step:not(:last-child)::after{content:"";position:absolute;right:-0.8rem;top:50%;width:0.8rem;height:2px;background:var(--green);}
+.lane-gap{display:flex;align-items:center;justify-content:center;padding-top:5.5rem;}
+.lane-gap i{display:block;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid var(--green);}
+.loop{margin:0.2rem calc(100%/6) 0;height:26px;border:2px solid var(--green);border-top:none;border-radius:0 0 10px 10px;position:relative;}
+.loop::before{content:"";position:absolute;left:-7px;top:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--green);}
+.loop-l{text-align:center;font-size:0.78rem;color:var(--text-2);margin-top:0.45rem;}
+
+.steps-detail{list-style:none;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2.2rem;counter-reset:s;}
+.steps-detail li{counter-increment:s;position:relative;padding-left:2.4rem;font-size:0.95rem;line-height:1.65;}
+.steps-detail li::before{content:counter(s);position:absolute;left:0;top:0.05rem;font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--green-500);}
+.steps-detail li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:0.2rem;}
+
+.method{margin-top:2rem;padding:1.15rem 1.35rem;border-left:3px solid var(--green);background:var(--surface-2);font-size:0.92rem;line-height:1.65;max-width:52em;}
+.method strong{color:var(--ink);}
+
+/* Roadmap */
+.rm-hint{display:none;font-size:0.8rem;color:var(--text-2);}
+.rm-scroll{overflow-x:auto;margin-top:1.2rem;-webkit-overflow-scrolling:touch;}
+.rm{min-width:760px;display:grid;grid-template-columns:190px repeat(5,1fr);gap:6px 6px;align-items:stretch;}
+.rm-h{font-weight:700;font-size:0.86rem;color:var(--ink);padding:0.3rem 0.5rem;border-bottom:2px solid var(--ink);}
+.rm-l{font-size:0.84rem;font-weight:600;color:var(--ink);padding:0.55rem 0.5rem 0.55rem 0;line-height:1.3;}
+.rm-c{font-size:0.78rem;line-height:1.35;border-radius:4px;padding:0.5rem 0.6rem;display:flex;align-items:center;}
+.rm-c.solid{background:var(--btn-bg);color:var(--btn-fg);font-weight:600;}
+.rm-c.soft{background:var(--pale);color:var(--ink);}
+.rm-c.ghost{border:1px dashed var(--rule);color:var(--text-2);}
+.rm-c.trend{background:transparent;color:var(--green-500);font-weight:700;padding-left:0.2rem;}
+
+/* Partnership */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.6rem;}
+.role{padding:1.1rem 0 0;border-top:1px solid var(--ink);}
+.role b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.2rem;color:var(--ink);line-height:1.25;}
+.role span{display:block;font-size:0.9rem;color:var(--text);margin-top:0.5rem;line-height:1.55;}
+.inv-one{margin-top:2.2rem;background:var(--pale);border-radius:4px;padding:1.5rem 1.7rem;max-width:36em;}
+.inv-one .inv-l{font-size:0.88rem;font-weight:600;color:var(--text-2);}
+.inv-one .inv-v{font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:500;color:var(--ink);line-height:1.15;margin-top:0.4rem;}
+.inv-one .inv-d{font-size:0.88rem;color:var(--text-2);margin-top:0.45rem;}
+.closing{margin-top:2rem;font-family:var(--font-display);font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:34em;font-weight:400;}
+
+/* Investment */
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.5rem;}
+.inv-c{background:var(--surface);padding:1.4rem 1.4rem 1.3rem;}
+.inv-c.total{background:var(--pale);}
+.inv-l{font-size:0.86rem;font-weight:600;color:var(--text-2);}
+.inv-v{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:500;color:var(--ink);line-height:1.15;margin-top:0.45rem;}
+.inv-d{font-size:0.84rem;color:var(--text-2);margin-top:0.45rem;line-height:1.5;}
+.rc{margin-top:2rem;}
+.rc-row{display:grid;grid-template-columns:90px 1fr 140px;gap:0.9rem;align-items:center;padding:0.35rem 0;}
+.rc-y{font-size:0.86rem;font-weight:600;color:var(--ink);}
+.rc-track{position:relative;height:22px;background:var(--surface-2);border-radius:3px;}
+.rc-bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--green);opacity:0.9;}
+.rc-bar.y1{background:var(--btn-bg);}
+.rc-v{font-size:0.84rem;color:var(--text);font-variant-numeric:tabular-nums;}
+.rc-axis{display:grid;grid-template-columns:90px 1fr 140px;gap:0.9rem;margin-top:0.3rem;}
+.rc-ticks{position:relative;height:18px;font-size:0.72rem;color:var(--text-3);}
+.rc-ticks span{position:absolute;transform:translateX(-50%);}
+.rc-ticks span:first-child{transform:none;}
+.assume{margin-top:2rem;font-size:0.92rem;line-height:1.65;max-width:52em;}
+.assume strong{color:var(--ink);}
+
+.sub{border:1px solid var(--rule);border-radius:6px;margin-top:1.1rem;background:var(--surface);}
+.sub>summary{list-style:none;cursor:pointer;padding:0.95rem 1.2rem;font-weight:600;font-size:0.95rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.sub>summary::-webkit-details-marker{display:none;}
+.sub>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--text-2);border-bottom:2px solid var(--text-2);transform:rotate(45deg);transition:transform .2s;margin-top:-4px;flex:none;}
+.sub[open]>summary::after{transform:rotate(225deg);margin-top:4px;}
+.sub-b{padding:0 1.2rem 1.2rem;}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{border-collapse:collapse;width:100%;font-size:0.86rem;font-variant-numeric:tabular-nums;}
+th,td{padding:0.5rem 0.6rem;text-align:right;border-bottom:1px solid var(--rule-soft);}
+th:first-child,td:first-child{text-align:left;}
+thead th{font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.25;}
+tbody th{font-weight:600;color:var(--ink);}
+tfoot td,tfoot th{font-weight:700;color:var(--ink);border-top:2px solid var(--ink);border-bottom:none;}
+.t-hi{font-weight:700;color:var(--green-500);}
+.cost-tbl td:first-child{color:var(--text);}
+.movers{list-style:none;display:grid;gap:0.6rem;}
+.movers li{font-size:0.9rem;line-height:1.55;padding-left:1.1rem;position:relative;}
+.movers li::before{content:"";position:absolute;left:0;top:0.62em;width:6px;height:6px;background:var(--green);border-radius:1px;}
+.movers li strong{color:var(--ink);}
+.fineprint{font-size:0.8rem;color:var(--text-2);margin-top:1.2rem;line-height:1.55;max-width:52em;}
+
+.sources{list-style:none;display:grid;gap:0.55rem;font-size:0.88rem;line-height:1.5;}
+
+/* Contact */
+.contact{margin:3rem 0 0;padding:2rem 2.2rem;background:var(--pale);border-radius:4px;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;}
+.contact h2{font-family:var(--font-display);font-weight:500;font-size:1.6rem;color:var(--ink);line-height:1.2;}
+.contact p{font-size:0.95rem;color:var(--text);margin-top:0.4rem;}
+.contact a.btn{text-decoration:none;display:inline-block;}
+
+.footer{margin-top:3.5rem;padding-bottom:2.4rem;font-size:0.78rem;color:var(--text-2);line-height:1.6;}
+.footer .f-row{border-top:1px solid var(--rule);padding-top:1.8rem;}
+.footer .f-row{display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;}
+
+@media (max-width:900px){
+  .wrap{padding:0 1.25rem;}
+  .brand-name,.brand-div{display:none;}
+  .hero{padding:2.4rem 0 2.2rem;}
+  .chart-panel{padding:1.3rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem;}
+  .multi{grid-template-columns:1fr 1fr;}
+  .cv-top{grid-template-columns:1fr 1fr;gap:0.7rem;}
+  .cv-funnel,.cv-arrow{display:none;}
+  .cv-down{display:block;width:0;height:0;margin:0.8rem auto 0.3rem;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);}
+  .cv-result{grid-template-columns:1fr;gap:0.5rem;}
+  .ext{grid-template-columns:1fr;gap:1.6rem;}
+  .build{grid-template-columns:1fr;}
+  .plus{padding:0.4rem 0;}
+  .tl{grid-template-columns:1fr;gap:1.1rem;padding-left:1.8rem;}
+  .tl::before{left:7px;right:auto;top:4px;bottom:4px;width:2px;height:auto;}
+  .tl-i{padding-top:0;}
+  .tl-i::before{left:-1.8rem;top:0.1rem;}
+  .facts{grid-template-columns:1fr 1fr;}
+  .flow{grid-template-columns:1fr;}
+  .lane-gap{padding:0.7rem 0;}
+  .lane-gap i{border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid var(--green);border-bottom:none;}
+  .lane.setup,.lane.cycle{grid-template-columns:1fr;}
+  .step{min-height:0;}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-0.8rem;width:2px;height:0.8rem;}
+  .loop{display:none;}
+  .loop-l{text-align:left;margin-top:0.8rem;}
+  .steps-detail{grid-template-columns:1fr;}
+  .rm-hint{display:block;}
+  .roles{grid-template-columns:1fr 1fr;}
+  .inv{grid-template-columns:1fr;}
+  .rc-row,.rc-axis{grid-template-columns:62px 1fr;}
+  .rc-v{grid-column:2;margin-top:-0.1rem;font-size:0.8rem;}
+  .rc-axis>div:last-child{display:none;}
+  .contact{grid-template-columns:1fr;padding:1.5rem 1.3rem;}
+  .footer .f-row{flex-direction:column;gap:0.6rem;}
+}
+@media (max-width:520px){
+  body{font-size:16px;}
+  .m-label{min-height:0;}
+  .hdr-actions .btn-print{display:none;}
+  .multi{grid-template-columns:1fr;}
+  .cv-top{grid-template-columns:1fr;}
+  .roles{grid-template-columns:1fr;}
+  .facts{grid-template-columns:1fr;}
+  .tog{width:36px;height:36px;}
+  .dist-row{grid-template-columns:42px 1fr;gap:0.6rem;}
+}
+@media print{
+  :root{--bg:#fff;}
+  body{font-size:11pt;}
+  .site-header{position:static;}
+  .hdr-actions{display:none;}
+  .tog,.sub>summary::after{display:none;}
+  .sec>summary{padding:1.2rem 0 0.6rem;}
+  .chart-panel,.cv-result,.contact,.inv-one,.rm-c,.chip,.seg,.rc-bar,.step,.inv-c,.purpose,.method,.build-out{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fig,.chart-panel,.multi,.cv,.flow,.rm,.roles,.inv,.rc,.ext-card,.build,.tl,.contact,tr{break-inside:avoid;}
+  .rm-scroll,.tbl-wrap{overflow:visible;}
+  details::details-content{content-visibility:visible;display:block;height:auto;}
+  h3.h3,.fig-h,.lane-h{break-after:avoid;}
+  .rm-hint{display:none !important;}
+  a{color:inherit;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <div class="brand">
+      <span class="wordmark">GALLUP<sup>&reg;</sup></span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-name">The State of Faith in America</span>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn" id="toggleAll" type="button" aria-pressed="false">Expand all</button>
+      <button class="btn btn-primary btn-print" type="button" onclick="window.print()">Print or save PDF</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">A Gallup concept proposal, December 2026</p>
+    <h1>The State of Faith in America</h1>
+    <p class="lede">Gallup is seeking a founding partner to establish The State of Faith in America as a Gallup research center for an initial five years. The center would deepen Gallup’s 50-year measure of Americans’ confidence in the church and organized religion, expanding a single survey question into an annual national study of faith in American life. That confidence has fallen from 68% in 1975 to 33% today.</p>
+
+    <figure class="chart-panel">
+      <figcaption>
+        <div class="cp-title">The church or organized religion</div>
+        <div class="cp-sub">Confidence among U.S. adults, 1973 to 2026 (%)</div>
+        <div class="legend">
+          <span><i class="sw" aria-hidden="true"></i>Great deal or quite a lot</span>
+          <span><i class="sw b" aria-hidden="true"></i>Very little</span>
+        </div>
+      </figcaption>
+      <div class="hero-chart" id="heroChart" role="img" aria-label="Line chart. The share of U.S. adults with a great deal or quite a lot of confidence in the church or organized religion fell from 68% in 1975 to a record low of 31% in 2022 and stood at 33% in 2026. The share with very little confidence rose from 9% in 1975 to 31% in 2026."></div>
+      <div class="cp-foot">
+        <span>Gallup Poll Social Series, annual confidence in institutions survey. “Very little” excludes volunteered “none” responses.</span>
+        <span class="wordmark" aria-label="Gallup">GALLUP<sup>&reg;</sup></span>
+      </div>
+    </figure>
+    <p class="hero-note">The share of Americans with very little confidence has more than tripled, from <strong>9% in 1975 to 31% in 2026</strong>, and now nearly matches the share with high confidence.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+<details class="sec" open>
+  <summary>
+    <span><span class="sec-t">A collapse without a system of record</span><span class="sec-s">Confidence has fallen by half, alongside historic shifts in belonging, practice and identity.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>For most of the 1970s and 1980s, the church and organized religion stood among the most trusted institutions in American life. It was the highest-rated institution in Gallup’s first confidence measure in 1973 and ranked first in most years through 1985, ahead of the military and the Supreme Court.</p>
+      <p>That standing has eroded. Confidence first fell below 50% in 2002, hovered near that mark through the rest of the decade, slid from the high 40s to the mid 30s over the 2010s, and has remained in the 30s since 2021, reaching a record low of 31% in 2022 before settling at 33% in 2026. Gallup has associated the sharpest drops with specific events, including the televangelist scandals of the late 1980s and the clergy abuse revelations of 2002, alongside declining religiosity and rising political polarization. Today, 57% of Republicans express high confidence in the church or organized religion, compared with 29% of independents and 17% of Democrats.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption>
+        <div class="fig-h">How Americans rate the church or organized religion, 1975 and 2026</div>
+        <div class="fig-s">% of U.S. adults</div>
+      </figcaption>
+      <div class="dist" aria-label="Stacked bars comparing 1975 and 2026 confidence ratings">
+        <div class="dist-row">
+          <div class="dist-y">1975</div>
+          <div class="bar">
+            <div class="seg s1" style="width:44%" title="Great deal 44%">44</div>
+            <div class="seg s2" style="width:24%" title="Quite a lot 24%">24</div>
+            <div class="seg s3" style="width:20%" title="Some 20%">20</div>
+            <div class="seg s4" style="width:9%" title="Very little 9%">9</div>
+            <div class="seg s5" style="width:1%" title="None (vol.) 1%"></div>
+            <div class="seg s6" style="width:2%" title="No opinion 2%"></div>
+          </div>
+        </div>
+        <div class="dist-row">
+          <div class="dist-y">2026</div>
+          <div class="bar">
+            <div class="seg s1" style="width:17%" title="Great deal 17%">17</div>
+            <div class="seg s2" style="width:16%" title="Quite a lot 16%">16</div>
+            <div class="seg s3" style="width:32%" title="Some 32%">32</div>
+            <div class="seg s4" style="width:31%" title="Very little 31%">31</div>
+            <div class="seg s5" style="width:2%" title="None (vol.) 2%"></div>
+            <div class="seg s6" style="width:3%" title="No opinion 3%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dist-legend">
+        <span><i class="s1"></i>Great deal</span><span><i class="s2"></i>Quite a lot</span><span><i class="s3"></i>Some</span><span><i class="s4"></i>Very little</span><span><i class="s5"></i>None (volunteered)</span><span><i class="s6"></i>No opinion</span>
+      </div>
+      <p class="fig-note">Source: Gallup Poll Social Series. Values may not sum to 100% because of rounding.</p>
+    </figure>
+
+    <div class="prose">
+      <p>This erosion does not stand alone. It accompanies a historic realignment in American religious life. In 2020, for the first time in more than eight decades of Gallup measurement, fewer than half of Americans belonged to a church, synagogue or mosque. Americans with no religious preference, the “nones,” have grown from 2% in 1948 to a record 24% in 2025, and now outnumber Catholics in Gallup’s data. Confidence, membership, attendance and identity are all moving at once.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption>
+        <div class="fig-h">Four Gallup trends, moving at once</div>
+        <div class="fig-s">% of U.S. adults, each shown on the same scale (0% to 80%, 1937 to 2026)</div>
+      </figcaption>
+      <div class="multi">
+        <div class="m-card">
+          <div class="m-label">Great deal or quite a lot of confidence in the church or organized religion</div>
+          <div class="m-vals"><span class="m-from">68%</span><span class="m-arrow">to</span><span class="m-to">33%</span></div>
+          <div class="m-yrs">1975 high to 2026</div>
+          <div class="spark" data-series="conf" role="img" aria-label="Confidence trend, 1973 to 2026"></div>
+        </div>
+        <div class="m-card">
+          <div class="m-label">Belong to a church, synagogue or mosque</div>
+          <div class="m-vals"><span class="m-from">73%</span><span class="m-arrow">to</span><span class="m-to">47%</span></div>
+          <div class="m-yrs">1937 to 2020, selected readings</div>
+          <div class="spark" data-series="member" role="img" aria-label="Membership trend, 1937 to 2020"></div>
+        </div>
+        <div class="m-card">
+          <div class="m-label">Attend religious services every week or almost every week</div>
+          <div class="m-vals"><span class="m-from">44%</span><span class="m-arrow">to</span><span class="m-to">31%</span></div>
+          <div class="m-yrs">1992 to 2025</div>
+          <div class="spark" data-series="attend" role="img" aria-label="Weekly attendance trend, 1992 to 2025"></div>
+        </div>
+        <div class="m-card">
+          <div class="m-label">Have no religious preference</div>
+          <div class="m-vals"><span class="m-from">2%</span><span class="m-arrow">to</span><span class="m-to">24%</span></div>
+          <div class="m-yrs">1948 to 2025</div>
+          <div class="spark" data-series="nones" role="img" aria-label="No religious preference trend, 1948 to 2025"></div>
+        </div>
+      </div>
+      <p class="fig-note">Sources: Gallup Poll Social Series confidence in institutions and religion trends. Membership points are the published readings for 1937, 1999, 2010, 2018 and 2020.</p>
+    </figure>
+
+    <div class="prose">
+      <p>Within Gallup’s own measurement, these trends sit in separate places. Confidence in religion is a single line in the broader institutions battery. Membership, attendance and identity are reported as separate trends. The drivers behind the decline are rarely studied in depth, and smaller faith communities are too few in standard national samples to analyze: Gallup’s 2021 membership analysis noted it did not have sufficient data to examine trends for faiths beyond Protestants and Catholics.</p>
+      <p>Major periodic studies across the field document religious change in valuable depth. What is missing is a continuous, dedicated measure of trust in religious institutions and what drives it. Not another snapshot, but a <strong>system of record</strong>.</p>
+    </div>
+
+    <figure class="fig cv">
+      <figcaption>
+        <div class="fig-h">From separate measures to one system of record</div>
+        <div class="fig-s">How these measures sit at Gallup today</div>
+      </figcaption>
+      <div class="cv-top" style="margin-top:1.1rem;">
+        <div class="cv-tile"><b>Confidence</b><span>One item in the annual institutions battery</span></div>
+        <div class="cv-tile"><b>Membership, attendance and identity</b><span>Separate trends, reported on separate schedules</span></div>
+        <div class="cv-tile"><b>Drivers of the decline</b><span>Rarely studied in depth</span></div>
+        <div class="cv-tile"><b>Smaller faith communities</b><span>Too few respondents in standard samples to analyze</span></div>
+      </div>
+      <svg class="cv-funnel" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M12.5 0 C12.5 22, 50 18, 50 40"/>
+        <path d="M37.5 0 C37.5 22, 50 18, 50 40"/>
+        <path d="M62.5 0 C62.5 22, 50 18, 50 40"/>
+        <path d="M87.5 0 C87.5 22, 50 18, 50 40"/>
+      </svg>
+      <div class="cv-arrow" aria-hidden="true"></div>
+      <div class="cv-down" aria-hidden="true"></div>
+      <div class="cv-result">
+        <div class="r-t">The State of Faith in America</div>
+        <div class="r-d">One dedicated Gallup research center: a trended core of measures, analysis of what drives confidence, and samples large enough to report on the unaffiliated and smaller faith communities, released together each year.</div>
+      </div>
+    </figure>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">The research center</span><span class="sec-s">A permanent home for the measure, extending Gallup’s half-century trend in three ways.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>As a Gallup research center, The State of Faith in America would serve as the nation’s continuous measure of confidence in, engagement with and the changing role of religion in American life. It is not a one-time report or an episodic poll. It is a standing research program, built to track the state of faith, identify its drivers and equip the institutions working to understand and respond to it.</p>
+    </div>
+
+    <div class="ext">
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="6" width="30" height="6" rx="1.5"/><rect x="5" y="17" width="30" height="6" rx="1.5"/><rect x="5" y="28" width="30" height="6" rx="1.5"/></svg>
+        <h4>Depth</h4>
+        <p>Moves beyond the single confidence question to measure the full landscape: belonging, practice, trust in religious leaders and institutions, the role of faith in community and civic life, and the relationship between religion and wellbeing, meaning and belonging.</p>
+      </div>
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="11" cy="14" r="2"/><circle cx="29" cy="14" r="2"/><circle cx="12" cy="27" r="2"/><circle cx="28" cy="27" r="2"/><circle cx="20" cy="9" r="2"/></svg>
+        <h4>Inclusion</h4>
+        <p>Built to hear Americans that standard national samples cannot analyze in depth, through large samples and targeted oversamples of the religiously unaffiliated and smaller faith communities.</p>
+        <div class="chips">
+          <span class="chip">Catholic</span><span class="chip">Evangelical Protestant</span><span class="chip">Mainline Protestant</span><span class="chip">The Black church</span><span class="chip">Jewish</span><span class="chip">Muslim</span><span class="chip">Other traditions</span><span class="chip">The unaffiliated</span>
+        </div>
+      </div>
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 30 L15 21 L22 26 L34 12"/><path d="M27 12 H34 V19"/><path d="M6 35 H34"/></svg>
+        <h4>Drivers</h4>
+        <p>Built not only to describe the decline in confidence but to explain it, surfacing what erodes and what rebuilds Americans’ trust in religious institutions.</p>
+      </div>
+    </div>
+
+    <h3 class="h3">How the instrument is built</h3>
+    <div class="build">
+      <div class="band core">
+        <h5>Stable core</h5>
+        <div class="bd">Asked every year, for year-over-year comparison</div>
+        <ul>
+          <li>Belonging and practice</li>
+          <li>Trust in religious leaders and institutions</li>
+          <li>Faith in community and civic life</li>
+          <li>Religion and wellbeing, meaning and belonging</li>
+        </ul>
+      </div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="band mod">
+        <h5>Rotating module</h5>
+        <div class="bd">Changes each year to address timely questions. Example topics:</div>
+        <ul>
+          <li>The rise of the nones</li>
+          <li>Faith among young adults</li>
+          <li>Religion and polarization</li>
+          <li>Spiritual life beyond the pew</li>
+        </ul>
+      </div>
+    </div>
+    <div class="build-out"><strong>The result:</strong> a measure with both staying power and relevance. Enduring trends, and the capacity to speak to the moment. Module topics are set each year with the founding partner and stakeholder input.</div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">Why Gallup, why now</span><span class="sec-s">A measurement record that cannot be reconstructed after the fact, at a moment of consequential change.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Gallup has tracked Americans’ confidence in the church or organized religion since 1973, and has measured religious membership and identity for even longer. This record cannot be reconstructed after the fact; only Gallup can extend it. That continuity is the foundation on which a credible, long-term measure of the state of faith can be built.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption><div class="fig-h">Gallup’s record on religion in American life</div></figcaption>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-y">1937</div><div class="tl-d">Gallup first measures church membership: 73% belong.</div></div>
+        <div class="tl-i"><div class="tl-y">1948</div><div class="tl-d">Religious preference trend begins: 2% report no religion.</div></div>
+        <div class="tl-i"><div class="tl-y">1952</div><div class="tl-d">75% say religion is very important in their lives.</div></div>
+        <div class="tl-i"><div class="tl-y">1973</div><div class="tl-d">Confidence in the church or organized religion first measured: 65%.</div></div>
+        <div class="tl-i"><div class="tl-y">2004</div><div class="tl-d">Gallup establishes its probability-based Gallup Panel.</div></div>
+        <div class="tl-i"><div class="tl-y">2020</div><div class="tl-d">Membership falls below half for the first time: 47%.</div></div>
+        <div class="tl-i now"><div class="tl-y">2026</div><div class="tl-d">Confidence stands at 33%, two points above its record low.</div></div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <p>The timing is equally clear. American religious life is in its most consequential period of change in generations, and the institutions with the most at stake (denominations, foundations, scholars, journalists and community leaders) are navigating it with data that arrive in separate pieces and on irregular schedules. A single, trusted, continuously updated measure would anchor the national conversation on faith the way Gallup’s trends on the economy, wellbeing and institutional trust anchor theirs.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>About 100,000</b><span>U.S. adults in the Gallup Panel</span></div>
+      <div class="fact"><b>Probability-based</b><span>Recruited through address-based sampling and random-digit dialing, not opt-in</span></div>
+      <div class="fact"><b>English and Spanish</b><span>Surveys offered in both languages</span></div>
+      <div class="fact"><b>Web and mail</b><span>Multimode design that reaches adults without internet access</span></div>
+    </div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">Project approach</span><span class="sec-s">Two setup steps in Year 1, then an annual research cycle that repeats.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>The center would run a structured, repeatable research program.</p>
+    </div>
+
+    <figure class="fig">
+      <div class="flow">
+        <div>
+          <div class="lane-h">Year 1 setup</div>
+          <div class="lane setup">
+            <div class="step"><span class="n">1</span><b>Research agenda and stakeholder input</b><span>Define the core indicators</span></div>
+            <div class="step"><span class="n">2</span><b>Instrument design</b><span>Stable core plus rotating module, cognitively tested</span></div>
+          </div>
+        </div>
+        <div class="lane-gap" aria-hidden="true"><i></i></div>
+        <div>
+          <div class="lane-h">Every year</div>
+          <div class="lane cycle">
+            <div class="step"><span class="n">3</span><b>Large-sample data collection</b><span>Gallup Panel plus targeted oversamples</span></div>
+            <div class="step"><span class="n">4</span><b>Analysis and reporting</b><span>Flagship report, articles and research hub</span></div>
+            <div class="step"><span class="n">5</span><b>Dissemination and convening</b><span>National media and an annual summit</span></div>
+          </div>
+          <div class="loop" aria-hidden="true"></div>
+          <div class="loop-l">The cycle repeats each year, with a refreshed rotating module</div>
+        </div>
+      </div>
+    </figure>
+
+    <ol class="steps-detail">
+      <li><strong>Research agenda and stakeholder input</strong>Gallup will convene scholars, denominational and interfaith leaders, foundation partners and community voices in structured interviews and a working session, paired with a literature review, to define the core indicators the study will track.</li>
+      <li><strong>Instrument design</strong>Gallup will design a survey that pairs a stable core module for long-term tracking with rotating modules on emerging questions, drawing on its archive of religion and institutional-trust items and refining the instrument through cognitive interviews.</li>
+      <li><strong>Large-sample data collection</strong>Each year Gallup will survey a large sample of U.S. adults through its probability-based Gallup Panel, supplemented to achieve robust, analyzable subsamples of the religiously unaffiliated and smaller faith communities. The survey will be offered in English and Spanish, by web and mail.</li>
+      <li><strong>Analysis and reporting</strong>Gallup will deliver an annual flagship report and a series of Gallup.com articles each year, combining long-term trend analysis with subgroup and driver analysis, hosted on a dedicated, co-branded research hub on Gallup.com.</li>
+      <li><strong>Dissemination and convening</strong>Gallup’s news and communications teams will carry findings to national media, scholars, practitioners and the public, and the partnership will anchor an annual summit that brings the field together around the state of faith in America.</li>
+    </ol>
+
+    <div class="method"><strong>On method.</strong> Gallup’s annual telephone survey of confidence in institutions continues as the headline confidence trend. The State of Faith in America builds its own trended core on the Gallup Panel. Because survey mode can affect results, Panel readings are reported as their own trend rather than added onto the 1973 series. Oversample designs for the smallest faith communities are confirmed in scoping and may combine Panel members with supplemental sample.</div>
+
+    <h3 class="h3">Five years at a glance</h3>
+    <p class="rm-hint">Scroll sideways to see all five years.</p>
+    <div class="rm-scroll">
+      <div class="rm" role="table" aria-label="Five-year roadmap">
+        <div class="rm-h" role="columnheader"></div>
+        <div class="rm-h" role="columnheader">Year 1</div>
+        <div class="rm-h" role="columnheader">Year 2</div>
+        <div class="rm-h" role="columnheader">Year 3</div>
+        <div class="rm-h" role="columnheader">Year 4</div>
+        <div class="rm-h" role="columnheader">Year 5</div>
+
+        <div class="rm-l" role="rowheader">Research agenda and instrument</div>
+        <div class="rm-c soft">Agenda set; instrument designed and tested</div>
+        <div class="rm-c ghost">Module design</div>
+        <div class="rm-c ghost">Module design</div>
+        <div class="rm-c ghost">Module design</div>
+        <div class="rm-c ghost">Module design</div>
+
+        <div class="rm-l" role="rowheader">Stable core survey</div>
+        <div class="rm-c solid" style="grid-column:span 5;">Fielded every year on the Gallup Panel, with targeted oversamples</div>
+
+        <div class="rm-l" role="rowheader">Rotating module</div>
+        <div class="rm-c soft">Module 1</div>
+        <div class="rm-c soft">Module 2</div>
+        <div class="rm-c soft">Module 3</div>
+        <div class="rm-c soft">Module 4</div>
+        <div class="rm-c soft">Module 5</div>
+
+        <div class="rm-l" role="rowheader">Flagship report and Gallup.com articles</div>
+        <div class="rm-c soft">Inaugural report; research hub launches</div>
+        <div class="rm-c soft">Annual report</div>
+        <div class="rm-c soft">Annual report</div>
+        <div class="rm-c soft">Annual report</div>
+        <div class="rm-c soft">Annual report</div>
+
+        <div class="rm-l" role="rowheader">Annual summit</div>
+        <div class="rm-c soft">Inaugural summit</div>
+        <div class="rm-c soft">Summit</div>
+        <div class="rm-c soft">Summit</div>
+        <div class="rm-c soft">Summit</div>
+        <div class="rm-c soft">Summit</div>
+
+        <div class="rm-l" role="rowheader">What the data can show</div>
+        <div class="rm-c trend">Baseline</div>
+        <div class="rm-c trend">First year-over-year change</div>
+        <div class="rm-c trend">Three-year trend</div>
+        <div class="rm-c trend">Four-year trend</div>
+        <div class="rm-c trend">Five-year trend</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">A founding partnership</span><span class="sec-s">One founding partner to establish the center for an initial five years, at $1.0M to $1.5M per year.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>The State of Faith in America is designed as a permanent Gallup research center, in the model of Gallup’s longest-running institutional trends. To establish it, Gallup is seeking a single founding partner for an initial five years.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><b>Founding sponsor</b><span>Recognized as founding sponsor across every report, article and public release.</span></div>
+      <div class="role"><b>Research agenda</b><span>Shares in shaping the research agenda and each year’s rotating module.</span></div>
+      <div class="role"><b>Early access</b><span>Early access to findings and to the underlying de-identified data.</span></div>
+      <div class="role"><b>Convening</b><span>Convenes the field alongside Gallup through the annual summit.</span></div>
+    </div>
+    <div class="inv-one">
+      <div class="inv-l">Founding partner investment</div>
+      <div class="inv-v">$1.0M to $1.5M per year</div>
+      <div class="inv-d">For an initial five years. Final scope and pricing are set together in scoping.</div>
+    </div>
+    <p class="closing">For a foundation whose mission is the public understanding of religion, human flourishing or the spiritual life of the country, the partnership establishes the measure that will inform how America understands its religious future.</p>
+  </div>
+</details>
+
+<div class="contact">
+  <div>
+    <h2>Discuss the founding partnership</h2>
+    <p>Contact Justin Lall at <a href="mailto:justin_lall@gallup.com">justin_lall@gallup.com</a>.</p>
+  </div>
+  <a class="btn btn-primary" href="mailto:justin_lall@gallup.com?subject=The%20State%20of%20Faith%20in%20America">Email Justin Lall</a>
+</div>
+
+</main>
+
+<footer class="wrap footer">
+  <div class="f-row">
+    <span>Scope and investment are planning estimates, subject to final scoping and confirmation.</span>
+    <span>Copyright &copy; 2026 Gallup, Inc. All rights reserved. Confidential and proprietary.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CONF = [[1973, 65, 7], [1975, 68, 9], [1977, 64, 13], [1979, 65, 11], [1981, 64, 11], [1983, 62, 9], [1984, 64, 13], [1985, 66, 11], [1986, 57, 12], [1987, 61, 10], [1988, 59, 11], [1989, 52, 17], [1990, 56, 14], [1991.15, 59, 12], [1991.8, 56, 12], [1993, 53, 14], [1994, 54, 14], [1995, 57, 11], [1996, 57, 13], [1997, 56, 12], [1998, 59, 12], [1999, 58, 12], [2000, 56, 14], [2001, 60, 13], [2002, 45, 18], [2003, 50, 17], [2004, 53, 15], [2005, 53, 16], [2006, 52, 19], [2007, 46, 21], [2008, 48, 15], [2009, 52, 14], [2010, 48, 18], [2011, 48, 20], [2012, 44, 22], [2013, 48, 17], [2014, 45, 20], [2015, 42, 20], [2016, 41, 24], [2017, 41, 25], [2018, 38, 24], [2019, 36, 25], [2020, 42, 23], [2021, 37, 26], [2022, 31, 29], [2023, 32, 30], [2024, 32, 30], [2025, 36, 27], [2026, 33, 31]];
+  var SERIES = {
+    conf: CONF.map(function(d){return [d[0], d[1]];}),
+    member: [[1937,73],[1999,70],[2010,61],[2018,50],[2020,47]],
+    attend: [[1992,44],[1994,45],[1995,43],[1996,41],[1997,42],[1998,45],[1999,44],[2000,46],[2001,42],[2002,43],[2003,41],[2004,42],[2005,43],[2006,41],[2007,41],[2008,40],[2009,40],[2010,39],[2011,38],[2012,40],[2013,39],[2014,37],[2015,35],[2016,38],[2017,37],[2018,32],[2019,33],[2020,36],[2021,31],[2022,30],[2023,30],[2024,33],[2025,31]],
+    nones: [[1948,2],[1949,0],[1950,0],[1951,1],[1952,1],[1953,1],[1954,0],[1955,2],[1956,1],[1957,1],[1958,2],[1959,2],[1960,2],[1961,2],[1962,2],[1963,2],[1964,2],[1965,2],[1966,2],[1967,2],[1968,3],[1969,4],[1970,3],[1971,4],[1972,5],[1973,5],[1974,5],[1975,6],[1976,6],[1977,7],[1978,7],[1979,7],[1980,7],[1981,7],[1982,8],[1983,8],[1984,8],[1985,8],[1986,9],[1987,9],[1988,7],[1989,7],[1990,9],[1991,9],[1992,7],[1993,6],[1994,6],[1995,6],[1996,7],[1997,9],[1998,6],[1999,8],[2000,8],[2001,8],[2002,10],[2003,10],[2004,9],[2005,8],[2006,12],[2007,11],[2008,12],[2009,13],[2010,14],[2011,13],[2012,14],[2013,15],[2014,16],[2015,17],[2016,18],[2017,20],[2018,20],[2019,21],[2020,20],[2021,21],[2022,21],[2023,22],[2024,22],[2025,24]]
+  };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drawn = false;
+
+  function pathD(pts, sx, sy){
+    return pts.map(function(p,i){return (i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1);}).join(' ');
+  }
+
+  function renderHero(){
+    var el = document.getElementById('heroChart');
+    if(!el) return;
+    var W = el.clientWidth; if(!W) return;
+    var mobile = W < 560;
+    var H = mobile ? 280 : 380;
+    var m = {l: 30, r: mobile ? 40 : 52, t: 22, b: 30};
+    var x0 = 1972, x1 = 2027, y0 = 0, y1 = 80;
+    var sx = function(x){return m.l + (x - x0)/(x1 - x0)*(W - m.l - m.r);};
+    var sy = function(y){return m.t + (1 - (y - y0)/(y1 - y0))*(H - m.t - m.b);};
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto" aria-hidden="true">';
+    [0,20,40,60,80].forEach(function(v){
+      s += '<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+sy(v)+'" y2="'+sy(v)+'"/>';
+      s += '<text class="ax" x="'+(m.l-8)+'" y="'+(sy(v)+4)+'" text-anchor="end">'+v+'</text>';
+    });
+    s += '<line class="grid-50" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+sy(50)+'" y2="'+sy(50)+'"/>';
+    var ticks = mobile ? [1975,1990,2005,2020] : [1975,1985,1995,2005,2015,2025];
+    ticks.forEach(function(t){
+      s += '<text class="ax" x="'+sx(t)+'" y="'+(H-8)+'" text-anchor="middle">'+t+'</text>';
+    });
+    var a = CONF.map(function(d){return [d[0],d[1]];});
+    var b = CONF.map(function(d){return [d[0],d[2]];});
+    s += '<path class="l-b" d="'+pathD(b,sx,sy)+'"/>';
+    s += '<path class="l-a draw" d="'+pathD(a,sx,sy)+'"/>';
+    // annotations
+    function dot(x,y,cls){return '<circle class="'+cls+'" cx="'+sx(x)+'" cy="'+sy(y)+'" r="4.5"/>';}
+    s += dot(1975,68,'pt-a');
+    s += '<text class="an-b" x="'+(sx(1975)+8)+'" y="'+(sy(68)-10)+'">68%</text>';
+    if(!mobile) s += '<text class="an" x="'+(sx(1975)+40)+'" y="'+(sy(68)-10)+'">high point, 1975</text>';
+    s += dot(1975,9,'pt-b');
+    s += '<text class="an-b" x="'+(sx(1975)+8)+'" y="'+(sy(9)+18)+'">9%</text>';
+    if(!mobile){
+      s += dot(2002,45,'pt-a');
+      s += '<line class="lead" x1="'+sx(2002)+'" y1="'+(sy(45)+6)+'" x2="'+sx(2002)+'" y2="'+(sy(45)+30)+'"/>';
+      s += '<text class="an" x="'+sx(2002)+'" y="'+(sy(45)+45)+'" text-anchor="middle">2002: 45%, down 15 points in a year</text>';
+      s += dot(2022,31,'pt-a');
+      s += '<text class="an" x="'+(sx(2022)-10)+'" y="'+(sy(31)+4)+'" text-anchor="end">Record low, 31% (2022)</text>';
+      s += '<text class="an" x="'+(W-m.r-4)+'" y="'+(sy(50)-7)+'" text-anchor="end">50%</text>';
+    }
+    // end labels with separation
+    var ya = sy(33), yb = sy(31);
+    if(yb - ya < 17){ var mid=(ya+yb)/2; ya = mid-8.5; yb = mid+8.5; }
+    s += dot(2026,33,'pt-a') + dot(2026,31,'pt-b');
+    s += '<text class="end-a" x="'+(sx(2026)+9)+'" y="'+(ya+1)+'">33%</text>';
+    s += '<text class="end-b" x="'+(sx(2026)+9)+'" y="'+(yb+11)+'">31%</text>';
+    s += '</svg>';
+    el.innerHTML = s;
+    if(!drawn && !reduce){
+      var p = el.querySelector('.draw');
+      if(p && p.getTotalLength){
+        var L = p.getTotalLength();
+        p.style.strokeDasharray = L+' '+L;
+        p.style.strokeDashoffset = L;
+        p.getBoundingClientRect();
+        requestAnimationFrame(function(){ p.style.transition='stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)'; p.style.strokeDashoffset = 0; });
+        setTimeout(function(){ p.style.strokeDasharray=''; p.style.transition=''; p.style.strokeDashoffset=''; }, 2000);
+      }
+    }
+    drawn = true;
+  }
+
+  function renderSpark(el){
+    var key = el.getAttribute('data-series');
+    var pts = SERIES[key]; if(!pts) return;
+    var W = el.clientWidth; if(!W) return;
+    var H = 84, m = {l:2, r:6, t:6, b:16};
+    var x0 = 1937, x1 = 2026, y0 = 0, y1 = 80;
+    var sx = function(x){return m.l + (x - x0)/(x1 - x0)*(W - m.l - m.r);};
+    var sy = function(y){return m.t + (1 - (y - y0)/(y1 - y0))*(H - m.t - m.b);};
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto" aria-hidden="true">';
+    s += '<line class="sp-axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+sy(0)+'" y2="'+sy(0)+'"/>';
+    var area = pathD(pts,sx,sy) + ' L'+sx(pts[pts.length-1][0]).toFixed(1)+' '+sy(0)+' L'+sx(pts[0][0]).toFixed(1)+' '+sy(0)+' Z';
+    s += '<path class="sp-area" d="'+area+'"/>';
+    s += '<path class="sp-line" d="'+pathD(pts,sx,sy)+'"/>';
+    if(key==='member'){ pts.forEach(function(p){ s += '<circle class="sp-dot" cx="'+sx(p[0])+'" cy="'+sy(p[1])+'" r="2.6"/>'; }); }
+    var f = pts[0], l = pts[pts.length-1];
+    if(key==='conf'){ f = [1975,68]; }
+    s += '<circle class="sp-dot o" cx="'+sx(f[0])+'" cy="'+sy(f[1])+'" r="3.2"/>';
+    s += '<circle class="sp-dot" cx="'+sx(l[0])+'" cy="'+sy(l[1])+'" r="3.6"/>';
+    s += '<text class="sp-yr" x="'+m.l+'" y="'+(H-3)+'">1937</text>';
+    s += '<text class="sp-yr" x="'+(W-m.r)+'" y="'+(H-3)+'" text-anchor="end">2026</text>';
+    s += '</svg>';
+    el.innerHTML = s;
+  }
+
+  function renderAll(){
+    renderHero();
+    document.querySelectorAll('.spark').forEach(renderSpark);
+  }
+
+  renderAll();
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ renderAll(); }); }
+
+  var lastW = {};
+  if('ResizeObserver' in window){
+    var ro = new ResizeObserver(function(entries){
+      entries.forEach(function(e){
+        var t = e.target, w = Math.round(e.contentRect.width);
+        var id = t.id || t.getAttribute('data-series');
+        if(lastW[id] === w) return; lastW[id] = w;
+        if(t.id === 'heroChart') renderHero(); else renderSpark(t);
+      });
+    });
+    ro.observe(document.getElementById('heroChart'));
+    document.querySelectorAll('.spark').forEach(function(s){ ro.observe(s); });
+  } else {
+    window.addEventListener('resize', renderAll);
+  }
+
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var btn = document.getElementById('toggleAll');
+  function allOpen(){ return secs.every(function(d){return d.open;}); }
+  function sync(){ var a = allOpen(); btn.textContent = a ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-pressed', a ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ var a = allOpen(); secs.forEach(function(d){ d.open = !a; }); sync(); });
+  secs.forEach(function(d){ d.addEventListener('toggle', function(){ sync(); if(d.open) renderAll(); }); });
+  sync();
+
+  var saved = null;
+  window.addEventListener('beforeprint', function(){
+    var all = Array.prototype.slice.call(document.querySelectorAll('details'));
+    saved = all.map(function(d){return d.open;});
+    all.forEach(function(d){ d.open = true; });
+    renderAll();
+  });
+  window.addEventListener('afterprint', function(){
+    if(!saved) return;
+    var all = Array.prototype.slice.call(document.querySelectorAll('details'));
+    all.forEach(function(d,i){ d.open = saved[i]; });
+    saved = null; sync();
+  });
+})();
+</script>
+</body>
+</html>
