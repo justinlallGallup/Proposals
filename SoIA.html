@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The State of Immigration in America | Gallup</title>
+<meta name="description" content="A Gallup concept proposal for an initiative measuring how Americans view immigration, immigrants and immigration policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#009d4f; --green-500:#00754a; --green-300:#16c64f;
+  --pale:#e4f2e1; --pale-2:#f1f8ef;
+  --ink:#000000; --text:#262626; --text-2:#545454; --text-3:#6f6f6f;
+  --rule:#d6d9d6; --rule-soft:#e9ece9;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f5f6f5;
+  --btn-bg:#00754a; --btn-fg:#ffffff;
+  --line-a:#009d4f; --line-b:#262626;
+  --c-inc:#00654f; --c-pres:#a8902f; --c-dec:#e0672f; --c-inc-fg:#ffffff; --c-pres-fg:#211c06; --c-dec-fg:#2b0e02;
+  --seg-1:#00754a; --seg-1-fg:#ffffff;
+  --seg-2:#6fc493; --seg-2-fg:#08331f;
+  --seg-3:#dde3de; --seg-3-fg:#262626;
+  --seg-4:#3a3a3a; --seg-4-fg:#ffffff;
+  --seg-5:#8d8d8d; --seg-6:#c4c4c4;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Public Sans',Aptos,'Segoe UI',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --green:#16c64f; --green-500:#5ad68c; --green-300:#16c64f;
+    --pale:#11271a; --pale-2:#0f1f15;
+    --ink:#f4f7f5; --text:#dde3df; --text-2:#aab4ad; --text-3:#8d978f;
+    --rule:#2c3a31; --rule-soft:#1f2b24;
+    --bg:#0b110d; --surface:#121a15; --surface-2:#17211b;
+    --btn-bg:#16c64f; --btn-fg:#06140b;
+    --line-a:#16c64f; --line-b:#e3e8e5;
+    --c-inc:#2fcf8a; --c-pres:#d8bf55; --c-dec:#f28a52; --c-inc-fg:#06140b; --c-pres-fg:#1a1604; --c-dec-fg:#2b0e02;
+    --seg-1:#16c64f; --seg-1-fg:#06140b;
+    --seg-2:#2f7a4f; --seg-2-fg:#eaf6ee;
+    --seg-3:#2a352e; --seg-3-fg:#dde3df;
+    --seg-4:#cfd5d1; --seg-4-fg:#0b110d;
+    --seg-5:#7a857e; --seg-6:#4a554e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --green:#16c64f; --green-500:#5ad68c; --green-300:#16c64f;
+  --pale:#11271a; --pale-2:#0f1f15;
+  --ink:#f4f7f5; --text:#dde3df; --text-2:#aab4ad; --text-3:#8d978f;
+  --rule:#2c3a31; --rule-soft:#1f2b24;
+  --bg:#0b110d; --surface:#121a15; --surface-2:#17211b;
+  --btn-bg:#16c64f; --btn-fg:#06140b;
+  --line-a:#16c64f; --line-b:#e3e8e5;
+  --c-inc:#2fcf8a; --c-pres:#d8bf55; --c-dec:#f28a52; --c-inc-fg:#06140b; --c-pres-fg:#1a1604; --c-dec-fg:#2b0e02;
+  --seg-1:#16c64f; --seg-1-fg:#06140b;
+  --seg-2:#2f7a4f; --seg-2-fg:#eaf6ee;
+  --seg-3:#2a352e; --seg-3-fg:#dde3df;
+  --seg-4:#cfd5d1; --seg-4-fg:#0b110d;
+  --seg-5:#7a857e; --seg-6:#4a554e;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);}
+a{color:var(--green-500);text-underline-offset:2px;}
+a:hover{color:var(--green);}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px;}
+img,svg{max-width:100%;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 2.25rem;}
+
+/* Header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;}
+.brand{display:flex;align-items:center;gap:0.95rem;text-decoration:none;color:var(--ink);}
+.wordmark{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0.12em;font-size:1.08rem;color:var(--ink);}
+.wordmark sup{font-size:0.45em;letter-spacing:0;margin-left:1px;vertical-align:super;}
+.brand-div{width:1px;height:22px;background:var(--rule);}
+.brand-name{font-size:0.86rem;color:var(--text-2);font-weight:500;}
+.hdr-actions{display:flex;gap:0.5rem;}
+.btn{font:600 0.8rem/1 var(--font-body);padding:0.62rem 0.95rem;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;}
+.btn:hover{background:var(--surface-2);}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg);}
+.btn-primary:hover{background:var(--btn-bg);filter:brightness(1.08);}
+
+
+/* Hero */
+.hero{padding:3.4rem 0 3rem;}
+.kicker{font-size:0.88rem;color:var(--green-500);font-weight:600;margin-bottom:1rem;}
+.hero h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-0.015em;color:var(--ink);font-variation-settings:"opsz" 144;max-width:16ch;}
+.lede{font-size:1.16rem;line-height:1.7;color:var(--text);max-width:40em;margin-top:1.4rem;}
+
+.chart-panel{margin-top:2.6rem;background:var(--pale);border-radius:4px;padding:1.9rem 2rem 1.3rem;}
+.cp-title{font-weight:700;font-size:1.28rem;color:var(--ink);line-height:1.3;}
+.cp-sub{font-size:0.9rem;color:var(--text-2);margin-top:0.25rem;}
+.legend{display:flex;flex-wrap:wrap;gap:0.4rem 1.4rem;margin-top:0.9rem;font-size:0.85rem;color:var(--text);}
+.legend span{display:inline-flex;align-items:center;gap:0.5rem;}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--line-a);}
+.sw.b{border-top:2px dashed var(--line-b);}
+.hero-chart{margin-top:0.8rem;min-height:240px;}
+.cp-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:0.6rem;font-size:0.76rem;color:var(--text-2);line-height:1.5;}
+.cp-foot .wordmark{font-size:1rem;flex:none;}
+.hero-note{margin-top:1.3rem;font-size:1rem;line-height:1.65;color:var(--text);max-width:44em;}
+.hero-note strong{color:var(--ink);}
+
+/* Chart text */
+.ax{font:500 12px var(--font-body);fill:var(--text-2);}
+.grid{stroke:var(--ink);stroke-opacity:0.12;stroke-width:1;}
+.grid-50{stroke:var(--ink);stroke-opacity:0.35;stroke-width:1;stroke-dasharray:3 4;}
+.l-a{fill:none;stroke:var(--line-a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.l-b{fill:none;stroke:var(--line-b);stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round;}
+.pt-a{fill:var(--line-a);stroke:var(--pale);stroke-width:2;}
+.pt-b{fill:var(--line-b);stroke:var(--pale);stroke-width:2;}
+.an{font:500 12.5px var(--font-body);fill:var(--text);}
+.an-b{font:700 12.5px var(--font-body);fill:var(--ink);}
+.end-a{font:700 15px var(--font-body);fill:var(--line-a);}
+.end-b{font:700 15px var(--font-body);fill:var(--line-b);}
+.lead{stroke:var(--text-2);stroke-width:1;}
+.l-inc{fill:none;stroke:var(--c-inc);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.l-pres{fill:none;stroke:var(--c-pres);stroke-width:2.6;stroke-dasharray:0.1 5;stroke-linecap:round;stroke-linejoin:round;}
+.l-dec{fill:none;stroke:var(--c-dec);stroke-width:2.6;stroke-dasharray:7 5;stroke-linejoin:round;}
+.l-solo{fill:none;stroke:var(--c-dec);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.pt-inc{fill:var(--c-inc);stroke:var(--pale);stroke-width:2;}
+.pt-pres{fill:var(--c-pres);stroke:var(--pale);stroke-width:2;}
+.pt-dec{fill:var(--c-dec);stroke:var(--pale);stroke-width:2;}
+.end-inc{font:700 15px var(--font-body);fill:var(--c-inc);}
+.end-pres{font:700 15px var(--font-body);fill:var(--c-pres);}
+.end-dec{font:700 15px var(--font-body);fill:var(--c-dec);}
+.sw.inc{border-top:3px solid var(--c-inc);}
+.sw.pres{border-top:3px dotted var(--c-pres);}
+.sw.dec{border-top:3px dashed var(--c-dec);}
+.s-inc{background:var(--c-inc);color:var(--c-inc-fg);}
+.s-pres{background:var(--c-pres);color:var(--c-pres-fg);}
+.s-dec{background:var(--c-dec);color:var(--c-dec-fg);}
+.m-to.dec{color:var(--c-dec);}
+.sp-line.dec{stroke:var(--c-dec);}
+.sp-area.dec{fill:var(--c-dec);}
+.sp-dot.dec{fill:var(--c-dec);}
+.method+.method,.build-out+.method{margin-top:1rem;}
+@media (prefers-reduced-motion: no-preference){
+  .draw{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1);}
+}
+
+/* Sections */
+main{padding-bottom:1rem;}
+.sec{border-top:1px solid var(--rule);}
+.sec:last-of-type{border-bottom:1px solid var(--rule);}
+.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;padding:1.7rem 0;}
+.sec>summary::-webkit-details-marker{display:none;}
+.sec-t{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.15;color:var(--ink);font-variation-settings:"opsz" 96;}
+.sec-s{display:block;margin-top:0.4rem;font-size:0.98rem;color:var(--text-2);line-height:1.5;}
+.tog{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--rule);flex:none;transition:background .2s,border-color .2s;}
+.tog::before,.tog::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);transition:transform .25s ease;}
+.tog::after{transform:rotate(90deg);}
+.sec[open]>summary .tog{background:var(--btn-bg);border-color:var(--btn-bg);}
+.sec[open]>summary .tog::before,.sec[open]>summary .tog::after{background:var(--btn-fg);}
+.sec[open]>summary .tog::after{transform:rotate(0deg);}
+.sec>summary:hover .tog{border-color:var(--green);}
+.sec-body{padding:0.2rem 0 3rem;}
+
+.prose{max-width:44em;}
+.prose p{margin-bottom:1.15rem;line-height:1.75;}
+.prose p:last-child{margin-bottom:0;}
+.prose strong{color:var(--ink);font-weight:600;}
+h3.h3{font-family:var(--font-display);font-weight:500;font-size:1.4rem;line-height:1.25;color:var(--ink);margin:2.6rem 0 0.9rem;}
+
+.fig{margin:2.2rem 0 2.4rem;}
+.fig-h{font-weight:700;font-size:1.05rem;color:var(--ink);line-height:1.35;}
+.fig-s{font-size:0.88rem;color:var(--text-2);margin-top:0.2rem;}
+.fig-note{font-size:0.8rem;color:var(--text-2);margin-top:0.85rem;line-height:1.5;max-width:52em;}
+
+/* Distribution bars */
+.dist{margin-top:1.2rem;display:grid;gap:0.75rem;}
+.dist-row{display:grid;grid-template-columns:52px 1fr;gap:0.9rem;align-items:center;}
+.dist-y{font-weight:700;color:var(--ink);font-size:0.95rem;}
+.bar{display:flex;height:40px;border-radius:3px;overflow:hidden;}
+.seg{display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;}
+.s1{background:var(--seg-1);color:var(--seg-1-fg);}
+.s2{background:var(--seg-2);color:var(--seg-2-fg);}
+.s3{background:var(--seg-3);color:var(--seg-3-fg);}
+.s4{background:var(--seg-4);color:var(--seg-4-fg);}
+.s5{background:var(--seg-5);}
+.s6{background:var(--seg-6);}
+.dist-legend{display:flex;flex-wrap:wrap;gap:0.35rem 1.1rem;margin-top:0.9rem;font-size:0.8rem;color:var(--text-2);}
+.dist-legend span{display:inline-flex;align-items:center;gap:0.4rem;}
+.dist-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;}
+
+/* Small multiples */
+.multi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.2rem;}
+.m-card{background:var(--surface);padding:1.2rem 1.1rem 1rem;display:flex;flex-direction:column;}
+.m-label{font-size:0.86rem;font-weight:600;color:var(--ink);line-height:1.35;min-height:4.05em;}
+.m-vals{display:flex;align-items:baseline;gap:0.5rem;margin-top:0.6rem;font-family:var(--font-display);}
+.m-from{font-size:1.25rem;color:var(--text-2);}
+.m-to{font-size:2rem;color:var(--green-500);font-weight:600;line-height:1;}
+.m-arrow{font-family:var(--font-body);font-size:0.8rem;color:var(--text-3);}
+.m-yrs{font-size:0.76rem;color:var(--text-2);margin-top:0.25rem;}
+.spark{margin-top:auto;padding-top:0.9rem;min-height:84px;}
+.sp-line{fill:none;stroke:var(--line-a);stroke-width:2.2;stroke-linejoin:round;}
+.sp-area{fill:var(--green);fill-opacity:0.1;}
+.sp-dot{fill:var(--line-a);}
+.sp-dot.o{fill:var(--surface);stroke:var(--text-2);stroke-width:1.5;}
+.sp-axis{stroke:var(--rule);stroke-width:1;}
+.sp-yr{font:500 10.5px var(--font-body);fill:var(--text-3);}
+
+/* Converge diagram */
+.cv{margin-top:1.3rem;}
+.cv-top{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.cv-tile{background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;}
+.cv-tile b{display:block;font-size:0.92rem;color:var(--ink);line-height:1.3;}
+.cv-tile span{display:block;font-size:0.84rem;color:var(--text-2);margin-top:0.35rem;line-height:1.45;}
+.cv-funnel{display:block;width:100%;height:64px;}
+.cv-funnel path{fill:none;stroke:var(--green);stroke-width:1.6;vector-effect:non-scaling-stroke;}
+.cv-arrow{width:0;height:0;margin:-2px auto 0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);}
+.cv-down{display:none;}
+.cv-result{margin-top:0.5rem;background:var(--pale);border-radius:6px;padding:1.3rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;}
+.cv-result .r-t{font-family:var(--font-display);font-size:1.35rem;font-weight:500;color:var(--ink);line-height:1.2;max-width:12em;}
+.cv-result .r-d{font-size:0.95rem;color:var(--text);line-height:1.55;}
+
+/* Extension cards */
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.8rem;}
+.ext-card{border-top:3px solid var(--green);padding-top:1.1rem;}
+.ext-icon{width:40px;height:40px;color:var(--green-500);}
+.ext-card h4{font-family:var(--font-display);font-weight:500;font-size:1.35rem;color:var(--ink);margin:0.6rem 0 0.5rem;}
+.ext-card p{font-size:0.95rem;line-height:1.65;color:var(--text);}
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.9rem;}
+.chip{font-size:0.78rem;font-weight:500;padding:0.3rem 0.62rem;border-radius:999px;background:var(--pale);color:var(--ink);}
+
+/* Core + module */
+.build{margin-top:1.3rem;display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;}
+.band{border-radius:6px;padding:1.2rem 1.3rem;}
+.band.core{border:2px solid var(--green);}
+.band.mod{border:2px dashed var(--text-3);}
+.band h5{font-size:1rem;font-weight:700;color:var(--ink);}
+.band .bd{font-size:0.86rem;color:var(--text-2);margin-top:0.15rem;}
+.band ul{list-style:none;margin-top:0.85rem;display:grid;gap:0.4rem;}
+.band li{font-size:0.9rem;line-height:1.4;padding-left:1.1rem;position:relative;color:var(--text);}
+.band li::before{content:"";position:absolute;left:0;top:0.5em;width:7px;height:7px;border-radius:50%;background:var(--green);}
+.band.mod li::before{background:transparent;border:1.5px solid var(--text-3);}
+.plus{display:flex;align-items:center;justify-content:center;font:300 2rem/1 var(--font-body);color:var(--text-3);}
+.build-out{margin-top:0.9rem;font-size:0.92rem;color:var(--text);padding:0.9rem 1.2rem;background:var(--surface-2);border-radius:6px;}
+.build-out strong{color:var(--ink);}
+
+/* Timeline */
+.tl{position:relative;margin-top:1.6rem;display:grid;grid-template-columns:repeat(7,1fr);gap:0.8rem;}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--rule);}
+.tl-i{position:relative;padding-top:1.9rem;}
+.tl-i::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--green);}
+.tl-i.now::before{background:var(--green);}
+.tl-y{font-family:var(--font-display);font-size:1.3rem;color:var(--ink);font-weight:500;line-height:1;}
+.tl-d{font-size:0.82rem;color:var(--text-2);margin-top:0.45rem;line-height:1.45;}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.4rem;}
+.fact{background:var(--surface);padding:1rem 1.1rem;}
+.fact b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.3rem;color:var(--ink);line-height:1.2;}
+.fact span{display:block;font-size:0.82rem;color:var(--text-2);margin-top:0.3rem;line-height:1.45;}
+
+/* Flow chart */
+.flow{margin-top:1.5rem;display:grid;grid-template-columns:2fr 40px 3fr;align-items:start;}
+.lane-h{font-size:0.82rem;font-weight:700;color:var(--green-500);margin-bottom:0.6rem;}
+.lane{display:grid;gap:0.8rem;}
+.lane.setup{grid-template-columns:1fr 1fr;}
+.lane.cycle{grid-template-columns:1fr 1fr 1fr;}
+.step{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:0.95rem 0.95rem 1rem;min-height:132px;}
+.lane.cycle .step{background:var(--pale-2);border-color:var(--pale);}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;font-size:0.8rem;}
+.step b{display:block;margin-top:0.55rem;font-size:0.93rem;color:var(--ink);line-height:1.3;}
+.step span{display:block;font-size:0.8rem;color:var(--text-2);margin-top:0.3rem;line-height:1.45;}
+.step:not(:last-child)::after{content:"";position:absolute;right:-0.8rem;top:50%;width:0.8rem;height:2px;background:var(--green);}
+.lane-gap{display:flex;align-items:center;justify-content:center;padding-top:5.5rem;}
+.lane-gap i{display:block;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid var(--green);}
+.loop{margin:0.2rem calc(100%/6) 0;height:26px;border:2px solid var(--green);border-top:none;border-radius:0 0 10px 10px;position:relative;}
+.loop::before{content:"";position:absolute;left:-7px;top:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--green);}
+.loop-l{text-align:center;font-size:0.78rem;color:var(--text-2);margin-top:0.45rem;}
+
+.steps-detail{list-style:none;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2.2rem;counter-reset:s;}
+.steps-detail li{counter-increment:s;position:relative;padding-left:2.4rem;font-size:0.95rem;line-height:1.65;}
+.steps-detail li::before{content:counter(s);position:absolute;left:0;top:0.05rem;font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--green-500);}
+.steps-detail li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:0.2rem;}
+
+.method{margin-top:2rem;padding:1.15rem 1.35rem;border-left:3px solid var(--green);background:var(--surface-2);font-size:0.92rem;line-height:1.65;max-width:52em;}
+.method strong{color:var(--ink);}
+
+/* Roadmap */
+.rm-hint{display:none;font-size:0.8rem;color:var(--text-2);}
+.rm-scroll{overflow-x:auto;margin-top:1.2rem;-webkit-overflow-scrolling:touch;}
+.rm{min-width:760px;display:grid;grid-template-columns:190px repeat(5,1fr);gap:6px 6px;align-items:stretch;}
+.rm-h{font-weight:700;font-size:0.86rem;color:var(--ink);padding:0.3rem 0.5rem;border-bottom:2px solid var(--ink);}
+.rm-l{font-size:0.84rem;font-weight:600;color:var(--ink);padding:0.55rem 0.5rem 0.55rem 0;line-height:1.3;}
+.rm-c{font-size:0.78rem;line-height:1.35;border-radius:4px;padding:0.5rem 0.6rem;display:flex;align-items:center;}
+.rm-c.solid{background:var(--btn-bg);color:var(--btn-fg);font-weight:600;}
+.rm-c.soft{background:var(--pale);color:var(--ink);}
+.rm-c.ghost{border:1px dashed var(--rule);color:var(--text-2);}
+.rm-c.trend{background:transparent;color:var(--green-500);font-weight:700;padding-left:0.2rem;}
+
+/* Partnership */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.6rem;}
+.role{padding:1.1rem 0 0;border-top:1px solid var(--ink);}
+.role b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.2rem;color:var(--ink);line-height:1.25;}
+.role span{display:block;font-size:0.9rem;color:var(--text);margin-top:0.5rem;line-height:1.55;}
+.inv-one{margin-top:2.2rem;background:var(--pale);border-radius:4px;padding:1.5rem 1.7rem;max-width:36em;}
+.inv-one .inv-l{font-size:0.88rem;font-weight:600;color:var(--text-2);}
+.inv-one .inv-v{font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:500;color:var(--ink);line-height:1.15;margin-top:0.4rem;}
+.inv-one .inv-d{font-size:0.88rem;color:var(--text-2);margin-top:0.45rem;}
+.closing{margin-top:2rem;font-family:var(--font-display);font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:34em;font-weight:400;}
+
+/* Investment */
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.5rem;}
+.inv-c{background:var(--surface);padding:1.4rem 1.4rem 1.3rem;}
+.inv-c.total{background:var(--pale);}
+.inv-l{font-size:0.86rem;font-weight:600;color:var(--text-2);}
+.inv-v{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:500;color:var(--ink);line-height:1.15;margin-top:0.45rem;}
+.inv-d{font-size:0.84rem;color:var(--text-2);margin-top:0.45rem;line-height:1.5;}
+.rc{margin-top:2rem;}
+.rc-row{display:grid;grid-template-columns:90px 1fr 140px;gap:0.9rem;align-items:center;padding:0.35rem 0;}
+.rc-y{font-size:0.86rem;font-weight:600;color:var(--ink);}
+.rc-track{position:relative;height:22px;background:var(--surface-2);border-radius:3px;}
+.rc-bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--green);opacity:0.9;}
+.rc-bar.y1{background:var(--btn-bg);}
+.rc-v{font-size:0.84rem;color:var(--text);font-variant-numeric:tabular-nums;}
+.rc-axis{display:grid;grid-template-columns:90px 1fr 140px;gap:0.9rem;margin-top:0.3rem;}
+.rc-ticks{position:relative;height:18px;font-size:0.72rem;color:var(--text-3);}
+.rc-ticks span{position:absolute;transform:translateX(-50%);}
+.rc-ticks span:first-child{transform:none;}
+.assume{margin-top:2rem;font-size:0.92rem;line-height:1.65;max-width:52em;}
+.assume strong{color:var(--ink);}
+
+.sub{border:1px solid var(--rule);border-radius:6px;margin-top:1.1rem;background:var(--surface);}
+.sub>summary{list-style:none;cursor:pointer;padding:0.95rem 1.2rem;font-weight:600;font-size:0.95rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.sub>summary::-webkit-details-marker{display:none;}
+.sub>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--text-2);border-bottom:2px solid var(--text-2);transform:rotate(45deg);transition:transform .2s;margin-top:-4px;flex:none;}
+.sub[open]>summary::after{transform:rotate(225deg);margin-top:4px;}
+.sub-b{padding:0 1.2rem 1.2rem;}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{border-collapse:collapse;width:100%;font-size:0.86rem;font-variant-numeric:tabular-nums;}
+th,td{padding:0.5rem 0.6rem;text-align:right;border-bottom:1px solid var(--rule-soft);}
+th:first-child,td:first-child{text-align:left;}
+thead th{font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.25;}
+tbody th{font-weight:600;color:var(--ink);}
+tfoot td,tfoot th{font-weight:700;color:var(--ink);border-top:2px solid var(--ink);border-bottom:none;}
+.t-hi{font-weight:700;color:var(--green-500);}
+.cost-tbl td:first-child{color:var(--text);}
+.movers{list-style:none;display:grid;gap:0.6rem;}
+.movers li{font-size:0.9rem;line-height:1.55;padding-left:1.1rem;position:relative;}
+.movers li::before{content:"";position:absolute;left:0;top:0.62em;width:6px;height:6px;background:var(--green);border-radius:1px;}
+.movers li strong{color:var(--ink);}
+.fineprint{font-size:0.8rem;color:var(--text-2);margin-top:1.2rem;line-height:1.55;max-width:52em;}
+
+.sources{list-style:none;display:grid;gap:0.55rem;font-size:0.88rem;line-height:1.5;}
+
+/* Contact */
+.contact{margin:3rem 0 0;padding:2rem 2.2rem;background:var(--pale);border-radius:4px;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;}
+.contact h2{font-family:var(--font-display);font-weight:500;font-size:1.6rem;color:var(--ink);line-height:1.2;}
+.contact p{font-size:0.95rem;color:var(--text);margin-top:0.4rem;}
+.contact a.btn{text-decoration:none;display:inline-block;}
+
+.footer{margin-top:3.5rem;padding-bottom:2.4rem;font-size:0.78rem;color:var(--text-2);line-height:1.6;}
+.footer .f-row{border-top:1px solid var(--rule);padding-top:1.8rem;}
+.footer .f-row{display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;}
+
+@media (max-width:900px){
+  .wrap{padding:0 1.25rem;}
+  .brand-name,.brand-div{display:none;}
+  .hero{padding:2.4rem 0 2.2rem;}
+  .chart-panel{padding:1.3rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem;}
+  .multi{grid-template-columns:1fr 1fr;}
+  .cv-top{grid-template-columns:1fr 1fr;gap:0.7rem;}
+  .cv-funnel,.cv-arrow{display:none;}
+  .cv-down{display:block;width:0;height:0;margin:0.8rem auto 0.3rem;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);}
+  .cv-result{grid-template-columns:1fr;gap:0.5rem;}
+  .ext{grid-template-columns:1fr;gap:1.6rem;}
+  .build{grid-template-columns:1fr;}
+  .plus{padding:0.4rem 0;}
+  .tl{grid-template-columns:1fr;gap:1.1rem;padding-left:1.8rem;}
+  .tl::before{left:7px;right:auto;top:4px;bottom:4px;width:2px;height:auto;}
+  .tl-i{padding-top:0;}
+  .tl-i::before{left:-1.8rem;top:0.1rem;}
+  .facts{grid-template-columns:1fr 1fr;}
+  .flow{grid-template-columns:1fr;}
+  .lane-gap{padding:0.7rem 0;}
+  .lane-gap i{border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid var(--green);border-bottom:none;}
+  .lane.setup,.lane.cycle{grid-template-columns:1fr;}
+  .step{min-height:0;}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-0.8rem;width:2px;height:0.8rem;}
+  .loop{display:none;}
+  .loop-l{text-align:left;margin-top:0.8rem;}
+  .steps-detail{grid-template-columns:1fr;}
+  .rm-hint{display:block;}
+  .roles{grid-template-columns:1fr 1fr;}
+  .inv{grid-template-columns:1fr;}
+  .rc-row,.rc-axis{grid-template-columns:62px 1fr;}
+  .rc-v{grid-column:2;margin-top:-0.1rem;font-size:0.8rem;}
+  .rc-axis>div:last-child{display:none;}
+  .contact{grid-template-columns:1fr;padding:1.5rem 1.3rem;}
+  .footer .f-row{flex-direction:column;gap:0.6rem;}
+}
+@media (max-width:520px){
+  body{font-size:16px;}
+  .m-label{min-height:0;}
+  .hdr-actions .btn-print{display:none;}
+  .multi{grid-template-columns:1fr;}
+  .cv-top{grid-template-columns:1fr;}
+  .roles{grid-template-columns:1fr;}
+  .facts{grid-template-columns:1fr;}
+  .tog{width:36px;height:36px;}
+  .dist-row{grid-template-columns:42px 1fr;gap:0.6rem;}
+}
+@media print{
+  :root{--bg:#fff;}
+  body{font-size:11pt;}
+  .site-header{position:static;}
+  .hdr-actions{display:none;}
+  .tog,.sub>summary::after{display:none;}
+  .sec>summary{padding:1.2rem 0 0.6rem;}
+  .chart-panel,.cv-result,.contact,.inv-one,.rm-c,.chip,.seg,.rc-bar,.step,.inv-c,.purpose,.method,.build-out{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fig,.chart-panel,.multi,.cv,.flow,.rm,.roles,.inv,.rc,.ext-card,.build,.tl,.contact,tr{break-inside:avoid;}
+  .rm-scroll,.tbl-wrap{overflow:visible;}
+  details::details-content{content-visibility:visible;display:block;height:auto;}
+  h3.h3,.fig-h,.lane-h{break-after:avoid;}
+  .rm-hint{display:none !important;}
+  a{color:inherit;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <div class="brand">
+      <span class="wordmark">GALLUP<sup>&reg;</sup></span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-name">The State of Immigration in America</span>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn" id="toggleAll" type="button" aria-pressed="false">Expand all</button>
+      <button class="btn btn-primary btn-print" type="button" onclick="window.print()">Print or save PDF</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">A Gallup concept proposal, December 2026</p>
+    <h1>The State of Immigration in America</h1>
+    <p class="lede">Gallup is seeking a founding partner to launch The State of Immigration in America, an initiative that would expand Gallup’s 60-year measure of Americans’ views on immigration into an annual national study of how Americans see immigration, immigrants and immigration policy.</p>
+
+    <figure class="chart-panel">
+      <figcaption>
+        <div class="cp-title">Americans who want immigration decreased</div>
+        <div class="cp-sub">% of U.S. adults, 1965 to 2026</div>
+      </figcaption>
+      <div class="hero-chart" id="heroChart" role="img" aria-label="Line chart, 1965 to 2026. The share of U.S. adults who want immigration decreased was 33% in 1965, peaked at 65% in 1993 and 1995, rose to 55% in 2024 and fell to 29% in 2026."></div>
+      <div class="cp-foot">
+        <span>Asked whether immigration should be kept at its present level, increased or decreased. Gallup Poll Social Series; first asked in 1965 and tracked at least annually since 1999.</span>
+        <span class="wordmark" aria-label="Gallup">GALLUP<sup>&reg;</sup></span>
+      </div>
+    </figure>
+    <p class="hero-note">The share wanting immigration decreased fell 26 points in two years, from <strong>55% in 2024 to 29% in 2026</strong>, the largest two-year shift since Gallup began tracking the question annually in 1999.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+<details class="sec" open>
+  <summary>
+    <span><span class="sec-t">Rapid swings without a system of record</span><span class="sec-s">Opinion on immigration has moved sharply in recent years, and Gallup measures it in separate pieces.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Gallup first asked Americans in 1965 whether immigration should be kept at its present level, increased or decreased. The desire for less immigration peaked at 65% in 1993 and 1995. Over the following two decades, the share wanting more immigration rose gradually, reaching a high of 34% in 2020.</p>
+      <p>Since then, opinion has swung sharply. The share wanting immigration decreased climbed to 55% in 2024, then fell to 29% in 2026. The parties have moved in different directions: today, 47% of Democrats want immigration increased, while 48% of Republicans want it decreased, down from 88% in 2024. The sharpest recent swings have come from Republicans, which Gallup links to declines in illegal immigration, a change in presidential administrations and shifting political messaging on the issue.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption>
+        <div class="fig-h">Preferred level of immigration, 2024 and 2026</div>
+        <div class="fig-s">% of U.S. adults</div>
+      </figcaption>
+      <div class="dist" aria-label="Stacked bars comparing 2024 and 2026 preferences">
+        <div class="dist-row">
+          <div class="dist-y">2024</div>
+          <div class="bar">
+            <div class="seg s-inc" style="width:16%" title="Increased 16%">16</div>
+            <div class="seg s-pres" style="width:25%" title="Present level 25%">25</div>
+            <div class="seg s-dec" style="width:55%" title="Decreased 55%">55</div>
+            <div class="seg s6" style="width:4%" title="No opinion 4%"></div>
+          </div>
+        </div>
+        <div class="dist-row">
+          <div class="dist-y">2026</div>
+          <div class="bar">
+            <div class="seg s-inc" style="width:31%" title="Increased 31%">31</div>
+            <div class="seg s-pres" style="width:35%" title="Present level 35%">35</div>
+            <div class="seg s-dec" style="width:29%" title="Decreased 29%">29</div>
+            <div class="seg s6" style="width:5%" title="No opinion 5%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dist-legend">
+        <span><i class="s-inc"></i>Increased</span><span><i class="s-pres"></i>Present level</span><span><i class="s-dec"></i>Decreased</span><span><i class="s6"></i>No opinion</span>
+      </div>
+      <p class="fig-note">Source: Gallup Poll Social Series, June surveys. Values may not sum to 100% because of rounding.</p>
+    </figure>
+
+    <div class="prose">
+      <p>Preferences on the level of immigration are only one part of the picture. Most Americans (73%) say immigration is a good thing for the country, down from a record 79% in 2025 but above the 25-year average of 67%. Large majorities favor a path to citizenship, if certain requirements are met, for immigrants brought to the U.S. illegally as children (81%) and for immigrants living in the U.S. illegally (75%). A majority (58%) oppose deporting all immigrants living in the U.S. illegally, and the public is evenly divided on hiring significantly more Border Patrol agents (49% favor, 48% oppose). Views of the economic effects are mixed: majorities see positive effects on filling workforce gaps and supplying workers for low-wage jobs, while more see negative than positive effects on housing costs and on job opportunities for U.S.-born workers.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption>
+        <div class="fig-h">Four Gallup trends, moving in different directions</div>
+        <div class="fig-s">% of U.S. adults, each shown on the same scale (0% to 100%, 1999 to 2026)</div>
+      </figcaption>
+      <div class="multi">
+        <div class="m-card">
+          <div class="m-label">Want immigration decreased</div>
+          <div class="m-vals"><span class="m-from">55%</span><span class="m-arrow">to</span><span class="m-to dec">29%</span></div>
+          <div class="m-yrs">2024 to 2026</div>
+          <div class="spark" data-series="dec" data-from="2024.457" data-color="dec" role="img" aria-label="Share wanting immigration decreased, 1999 to 2026"></div>
+        </div>
+        <div class="m-card">
+          <div class="m-label">Say immigration is a good thing for the country</div>
+          <div class="m-vals"><span class="m-from">64%</span><span class="m-arrow">to</span><span class="m-to">73%</span></div>
+          <div class="m-yrs">2024 to 2026, after a record 79% in 2025</div>
+          <div class="spark" data-series="good" data-from="2024.457" role="img" aria-label="Share saying immigration is a good thing, 2001 to 2026"></div>
+        </div>
+        <div class="m-card">
+          <div class="m-label">Republicans who say immigration is a good thing</div>
+          <div class="m-vals"><span class="m-from">65%</span><span class="m-arrow">to</span><span class="m-to">50%</span></div>
+          <div class="m-yrs">2001 to 2026, after a low of 39% in 2024</div>
+          <div class="spark" data-series="repgood" data-from="2001.457" role="img" aria-label="Republicans saying immigration is a good thing, 2001 to 2026"></div>
+        </div>
+        <div class="m-card">
+          <div class="m-label">Democrats who say immigration is a good thing</div>
+          <div class="m-vals"><span class="m-from">62%</span><span class="m-arrow">to</span><span class="m-to">91%</span></div>
+          <div class="m-yrs">2001 to 2026</div>
+          <div class="spark" data-series="demgood" data-from="2001.457" role="img" aria-label="Democrats saying immigration is a good thing, 2001 to 2026"></div>
+        </div>
+      </div>
+      <p class="fig-note">Source: Gallup Poll Social Series, annual immigration trends.</p>
+    </figure>
+
+    <div class="prose">
+      <p>Within Gallup’s own measurement, these trends sit in separate places. The preferred-level and good-thing questions are items in an annual telephone survey of about 1,000 adults. Policy proposals and views of economic effects are asked in some years and not others, sometimes in separate surveys. The drivers behind the swings are rarely studied in depth, and immigrants themselves are too few in standard national samples to analyze by country of origin or generation.</p>
+      <p>Major studies across the field document immigration attitudes in valuable depth. What is missing is a continuous, dedicated measure of how Americans view immigration and what moves those views, including the views of immigrants themselves. Not another snapshot, but a <strong>system of record</strong>.</p>
+    </div>
+
+    <figure class="fig cv">
+      <figcaption>
+        <div class="fig-h">From separate measures to one system of record</div>
+        <div class="fig-s">How these measures sit at Gallup today</div>
+      </figcaption>
+      <div class="cv-top" style="margin-top:1.1rem;">
+        <div class="cv-tile"><b>Preferred level of immigration</b><span>One item in the annual telephone survey</span></div>
+        <div class="cv-tile"><b>Effects, policy and economic views</b><span>Asked in some years, often in separate surveys</span></div>
+        <div class="cv-tile"><b>Drivers of the swings</b><span>Rarely studied in depth</span></div>
+        <div class="cv-tile"><b>Immigrants themselves</b><span>Too few respondents in standard samples to analyze</span></div>
+      </div>
+      <svg class="cv-funnel" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M12.5 0 C12.5 22, 50 18, 50 40"/>
+        <path d="M37.5 0 C37.5 22, 50 18, 50 40"/>
+        <path d="M62.5 0 C62.5 22, 50 18, 50 40"/>
+        <path d="M87.5 0 C87.5 22, 50 18, 50 40"/>
+      </svg>
+      <div class="cv-arrow" aria-hidden="true"></div>
+      <div class="cv-down" aria-hidden="true"></div>
+      <div class="cv-result">
+        <div class="r-t">The State of Immigration in America</div>
+        <div class="r-d">One dedicated Gallup initiative: a trended core of measures, analysis of what moves opinion, and samples large enough to report on immigrants and the communities most affected by immigration, released together each year.</div>
+      </div>
+    </figure>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">The initiative</span><span class="sec-s">A permanent home for the measure, extending Gallup’s 60-year trend in three ways.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>As a Gallup initiative, The State of Immigration in America would serve as the nation’s continuous measure of how Americans view immigration, immigrants and immigration policy. It is not a one-time report or an episodic poll. It is a standing research program, built to track public opinion, identify what moves it and equip the institutions working to understand and respond to it.</p>
+    </div>
+
+    <div class="ext">
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="6" width="30" height="6" rx="1.5"/><rect x="5" y="17" width="30" height="6" rx="1.5"/><rect x="5" y="28" width="30" height="6" rx="1.5"/></svg>
+        <h4>Depth</h4>
+        <p>Moves beyond the single preferred-level question to measure the full landscape: views of immigration’s effects on the economy, communities and culture; priorities for enforcement and for legal pathways; contact with immigrants; and immigrants’ own experiences of opportunity and belonging.</p>
+      </div>
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="11" cy="14" r="2"/><circle cx="29" cy="14" r="2"/><circle cx="12" cy="27" r="2"/><circle cx="28" cy="27" r="2"/><circle cx="20" cy="9" r="2"/></svg>
+        <h4>Inclusion</h4>
+        <p>Built to hear Americans that standard national samples cannot analyze in depth, through large samples and targeted oversamples of immigrants and the communities most affected by immigration.</p>
+        <div class="chips">
+          <span class="chip">Recent immigrants</span><span class="chip">Naturalized citizens</span><span class="chip">Children of immigrants</span><span class="chip">Hispanic Americans</span><span class="chip">Asian Americans</span><span class="chip">Black immigrants</span><span class="chip">Border communities</span><span class="chip">Fast-changing communities</span>
+        </div>
+      </div>
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 30 L15 21 L22 26 L34 12"/><path d="M27 12 H34 V19"/><path d="M6 35 H34"/></svg>
+        <h4>Drivers</h4>
+        <p>Built not only to describe the swings in opinion but to explain them, identifying how conditions at the border, the economy, political messages, local change and personal contact shape Americans’ views.</p>
+      </div>
+    </div>
+
+    <h3 class="h3">How the instrument is built</h3>
+    <div class="build">
+      <div class="band core">
+        <h5>Stable core</h5>
+        <div class="bd">Asked every year, for year-over-year comparison</div>
+        <ul>
+          <li>Preferred levels of immigration</li>
+          <li>Views of immigration’s effects on the country and the economy</li>
+          <li>Support for policy approaches, from enforcement to legal pathways</li>
+          <li>Contact with immigrants and immigrants’ experience of belonging</li>
+        </ul>
+      </div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="band mod">
+        <h5>Rotating module</h5>
+        <div class="bd">Changes each year to address timely questions. Example topics:</div>
+        <ul>
+          <li>The border and asylum</li>
+          <li>Immigration and the workforce</li>
+          <li>Refugees and humanitarian admissions</li>
+          <li>Integration and local change</li>
+        </ul>
+      </div>
+    </div>
+    <div class="build-out"><strong>The result:</strong> a measure with both staying power and relevance. Enduring trends, and the capacity to speak to the moment. Module topics are set each year with the founding partner and stakeholder input.</div>
+    <div class="method"><strong>Nonpartisan by design.</strong> The initiative measures opinion across the full range of views on immigration and takes no position on immigration policy. Question design draws on input from across the political spectrum.</div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">Why Gallup, why now</span><span class="sec-s">A measurement record that cannot be reconstructed after the fact, at a moment of rapid change.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Gallup has asked Americans whether immigration should be increased, decreased or kept at its present level since 1965, and whether immigration is a good or bad thing for the country since 2001. Gallup’s World Poll has tracked adults’ desire to migrate worldwide since 2007, with the United States the most desired destination. This record cannot be reconstructed after the fact; only Gallup can extend it. That continuity is the foundation on which a credible, long-term measure can be built.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption><div class="fig-h">Gallup’s record on immigration</div></figcaption>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-y">1965</div><div class="tl-d">Gallup first asks Americans their preferred level of immigration: 33% want it decreased.</div></div>
+        <div class="tl-i"><div class="tl-y">1993</div><div class="tl-d">65% want immigration decreased, a high matched in 1995.</div></div>
+        <div class="tl-i"><div class="tl-y">2001</div><div class="tl-d">Good-thing trend begins: 62% say immigration is a good thing for the country.</div></div>
+        <div class="tl-i"><div class="tl-y">2007</div><div class="tl-d">Gallup World Poll begins tracking desire to migrate worldwide.</div></div>
+        <div class="tl-i"><div class="tl-y">2020</div><div class="tl-d">34% want immigration increased, the high in Gallup’s trend.</div></div>
+        <div class="tl-i"><div class="tl-y">2024</div><div class="tl-d">55% want immigration decreased, the highest since 2001.</div></div>
+        <div class="tl-i now"><div class="tl-y">2026</div><div class="tl-d">35% present level, 31% increased, 29% decreased.</div></div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <p>The timing is equally clear. Immigration is among the most debated issues in American public life, and the share of Americans wanting less immigration has shifted more over the past two years than in any two-year span since 1999. Policymakers, employers, community organizations, faith leaders, journalists and scholars are navigating that change with data that arrive in separate pieces and on irregular schedules. A single, trusted, continuously updated measure would anchor the national conversation on immigration the way Gallup’s trends on the economy, wellbeing and institutional trust anchor theirs.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>About 100,000</b><span>U.S. adults in the Gallup Panel</span></div>
+      <div class="fact"><b>Probability-based</b><span>Recruited through address-based sampling and random-digit dialing, not opt-in</span></div>
+      <div class="fact"><b>English and Spanish</b><span>Surveys offered in both languages</span></div>
+      <div class="fact"><b>Web and mail</b><span>Multimode design that reaches adults without internet access</span></div>
+    </div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">Project approach</span><span class="sec-s">Two setup steps in Year 1, then an annual research cycle that repeats.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>The initiative would run a structured, repeatable research program.</p>
+    </div>
+
+    <figure class="fig">
+      <div class="flow">
+        <div>
+          <div class="lane-h">Year 1 setup</div>
+          <div class="lane setup">
+            <div class="step"><span class="n">1</span><b>Research agenda and stakeholder input</b><span>Define the core indicators</span></div>
+            <div class="step"><span class="n">2</span><b>Instrument design</b><span>Stable core plus rotating module, cognitively tested</span></div>
+          </div>
+        </div>
+        <div class="lane-gap" aria-hidden="true"><i></i></div>
+        <div>
+          <div class="lane-h">Every year</div>
+          <div class="lane cycle">
+            <div class="step"><span class="n">3</span><b>Large-sample data collection</b><span>Gallup Panel plus targeted oversamples</span></div>
+            <div class="step"><span class="n">4</span><b>Analysis and reporting</b><span>Flagship report, articles and research hub</span></div>
+            <div class="step"><span class="n">5</span><b>Dissemination and convening</b><span>National media and an annual summit</span></div>
+          </div>
+          <div class="loop" aria-hidden="true"></div>
+          <div class="loop-l">The cycle repeats each year, with a refreshed rotating module</div>
+        </div>
+      </div>
+    </figure>
+
+    <ol class="steps-detail">
+      <li><strong>Research agenda and stakeholder input</strong>Gallup will convene scholars, policy experts from across the political spectrum, employers, immigrant-serving and community organizations, faith leaders, and state and local officials in structured interviews and a working session, paired with a literature review, to define the core indicators the study will track.</li>
+      <li><strong>Instrument design</strong>Gallup will design a survey that pairs a stable core module for long-term tracking with rotating modules on emerging questions, drawing on its archive of immigration items and refining the instrument through cognitive interviews, including with immigrant respondents.</li>
+      <li><strong>Large-sample data collection</strong>Each year Gallup will survey a large sample of U.S. adults through its probability-based Gallup Panel, supplemented to achieve robust, analyzable subsamples of immigrants and the communities most affected by immigration. The survey will be offered in English and Spanish, by web and mail.</li>
+      <li><strong>Analysis and reporting</strong>Gallup will deliver an annual flagship report and a series of Gallup.com articles each year, combining long-term trend analysis with subgroup and driver analysis, hosted on a dedicated, co-branded research hub on Gallup.com.</li>
+      <li><strong>Dissemination and convening</strong>Gallup’s news and communications teams will carry findings to national media, policymakers, practitioners and the public, and the partnership will anchor an annual summit that brings people with different perspectives together around the findings.</li>
+    </ol>
+
+    <div class="method"><strong>On method.</strong> Gallup’s annual telephone survey continues as the headline trend on preferred immigration levels. The State of Immigration in America builds its own trended core on the Gallup Panel. Because survey mode can affect results, Panel readings are reported as their own trend rather than added onto the 1965 series. Oversample designs for immigrant populations, including whether to add languages beyond English and Spanish, are confirmed in scoping and may combine Panel members with supplemental sample.</div>
+
+    <h3 class="h3">Five years at a glance</h3>
+    <p class="rm-hint">Scroll sideways to see all five years.</p>
+    <div class="rm-scroll">
+      <div class="rm" role="table" aria-label="Five-year roadmap">
+        <div class="rm-h" role="columnheader"></div>
+        <div class="rm-h" role="columnheader">Year 1</div>
+        <div class="rm-h" role="columnheader">Year 2</div>
+        <div class="rm-h" role="columnheader">Year 3</div>
+        <div class="rm-h" role="columnheader">Year 4</div>
+        <div class="rm-h" role="columnheader">Year 5</div>
+
+        <div class="rm-l" role="rowheader">Research agenda and instrument</div>
+        <div class="rm-c soft">Agenda set; instrument designed and tested</div>
+        <div class="rm-c ghost">Module design</div>
+        <div class="rm-c ghost">Module design</div>
+        <div class="rm-c ghost">Module design</div>
+        <div class="rm-c ghost">Module design</div>
+
+        <div class="rm-l" role="rowheader">Stable core survey</div>
+        <div class="rm-c solid" style="grid-column:span 5;">Fielded every year on the Gallup Panel, with targeted oversamples</div>
+
+        <div class="rm-l" role="rowheader">Rotating module</div>
+        <div class="rm-c soft">Module 1</div>
+        <div class="rm-c soft">Module 2</div>
+        <div class="rm-c soft">Module 3</div>
+        <div class="rm-c soft">Module 4</div>
+        <div class="rm-c soft">Module 5</div>
+
+        <div class="rm-l" role="rowheader">Flagship report and Gallup.com articles</div>
+        <div class="rm-c soft">Inaugural report; research hub launches</div>
+        <div class="rm-c soft">Annual report</div>
+        <div class="rm-c soft">Annual report</div>
+        <div class="rm-c soft">Annual report</div>
+        <div class="rm-c soft">Annual report</div>
+
+        <div class="rm-l" role="rowheader">Annual summit</div>
+        <div class="rm-c soft">Inaugural summit</div>
+        <div class="rm-c soft">Summit</div>
+        <div class="rm-c soft">Summit</div>
+        <div class="rm-c soft">Summit</div>
+        <div class="rm-c soft">Summit</div>
+
+        <div class="rm-l" role="rowheader">What the data can show</div>
+        <div class="rm-c trend">Baseline</div>
+        <div class="rm-c trend">First year-over-year change</div>
+        <div class="rm-c trend">Three-year trend</div>
+        <div class="rm-c trend">Four-year trend</div>
+        <div class="rm-c trend">Five-year trend</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">A founding partnership</span><span class="sec-s">One founding partner to launch the initiative for an initial five years, at $1.0M to $1.5M per year.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>The State of Immigration in America is designed as a permanent Gallup initiative, in the model of Gallup’s longest-running trends. To launch it, Gallup is seeking a single founding partner for an initial five years.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><b>Founding sponsor</b><span>Recognized as founding sponsor across every report, article and public release.</span></div>
+      <div class="role"><b>Research agenda</b><span>Shares in shaping the research agenda and each year’s rotating module.</span></div>
+      <div class="role"><b>Early access</b><span>Early access to findings and to the underlying de-identified data.</span></div>
+      <div class="role"><b>Convening</b><span>Convenes the field alongside Gallup through the annual summit.</span></div>
+    </div>
+    <div class="inv-one">
+      <div class="inv-l">Founding partner investment</div>
+      <div class="inv-v">$1.0M to $1.5M per year</div>
+      <div class="inv-d">For an initial five years. Final scope and pricing are set together in scoping.</div>
+    </div>
+    <p class="closing">For a foundation committed to an informed national conversation on immigration, the partnership establishes the measure that will inform how America understands one of its most consequential public questions.</p>
+  </div>
+</details>
+
+<div class="contact">
+  <div>
+    <h2>Discuss the founding partnership</h2>
+    <p>Contact Justin Lall at <a href="mailto:justin_lall@gallup.com">justin_lall@gallup.com</a>.</p>
+  </div>
+  <a class="btn btn-primary" href="mailto:justin_lall@gallup.com?subject=The%20State%20of%20Immigration%20in%20America">Email Justin Lall</a>
+</div>
+
+</main>
+
+
+<footer class="wrap footer">
+  <div class="f-row">
+    <span>Scope and investment are planning estimates, subject to final scoping and confirmation.</span>
+    <span>Copyright &copy; 2026 Gallup, Inc. All rights reserved. Confidential and proprietary.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var D = [[1965.457, 7, 39, 33], [1977.207, 7, 37, 42], [1986.457, 7, 35, 49], [1993.54, 6, 27, 65], [1995.457, 7, 24, 65], [1995.54, 7, 27, 62], [1999.123, 10, 41, 44], [2000.707, 13, 41, 38], [2001.207, 10, 41, 43], [2001.457, 14, 42, 41], [2001.79, 8, 30, 58], [2002.457, 12, 36, 49], [2002.707, 17, 26, 54], [2003.457, 13, 37, 47], [2004.457, 14, 33, 49], [2005.457, 16, 34, 46], [2005.957, 15, 31, 51], [2006.29, 15, 35, 47], [2006.457, 17, 42, 39], [2007.457, 16, 35, 45], [2008.457, 18, 39, 39], [2009.54, 14, 32, 50], [2010.54, 17, 34, 45], [2011.457, 18, 35, 43], [2012.457, 21, 42, 35], [2013.457, 23, 40, 35], [2014.123, 27, 35, 36], [2014.457, 22, 33, 41], [2015.457, 25, 40, 34], [2016.457, 21, 38, 38], [2017.457, 24, 38, 35], [2018.457, 28, 39, 29], [2019.04, 30, 37, 31], [2019.457, 27, 37, 35], [2020.373, 34, 36, 28], [2021.457, 33, 35, 31], [2022.54, 27, 31, 38], [2023.457, 26, 31, 41], [2024.457, 16, 25, 55], [2025.457, 26, 38, 30], [2026.457, 31, 35, 29]];
+  function yrs(arr, start){ return arr.map(function(v,i){ return v === null ? null : [start[i] + 0.457, v]; }).filter(Boolean); }
+  var GOODY = [2001,2002,2003,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+  var SERIES = {
+    dec: D.filter(function(d){return d[0] >= 1999;}).map(function(d){return [d[0], d[3]];}),
+    good: yrs([62,52,58,61,67,60,64,58,57,59,66,72,63,73,72,71,75,76,77,75,70,68,64,79,73], GOODY),
+    repgood: yrs([65,47,50,61,71,60,61,53,51,53,62,60,55,65,58,54,62,62,62,57,46,50,39,64,50], GOODY),
+    demgood: yrs([62,56,61,62,71,61,65,63,64,61,76,78,72,77,82,80,86,87,89,84,86,87,86,91,91], GOODY)
+  };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drawn = false;
+
+  function pathD(pts, sx, sy){
+    return pts.map(function(p,i){return (i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1);}).join(' ');
+  }
+
+  function renderHero(){
+    var el = document.getElementById('heroChart');
+    if(!el) return;
+    var W = el.clientWidth; if(!W) return;
+    var mobile = W < 560;
+    var H = mobile ? 290 : 390;
+    var m = {l: 30, r: mobile ? 40 : 52, t: 22, b: 30};
+    var x0 = 1963.5, x1 = 2027.5, y0 = 0, y1 = 80;
+    var sx = function(x){return m.l + (x - x0)/(x1 - x0)*(W - m.l - m.r);};
+    var sy = function(y){return m.t + (1 - (y - y0)/(y1 - y0))*(H - m.t - m.b);};
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto" aria-hidden="true">';
+    s += '<defs><clipPath id="reveal"><rect id="revealRect" x="0" y="0" width="'+((drawn||reduce)?W:m.l)+'" height="'+H+'"/></clipPath></defs>';
+    [0,20,40,60,80].forEach(function(v){
+      s += '<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+sy(v)+'" y2="'+sy(v)+'"/>';
+      s += '<text class="ax" x="'+(m.l-8)+'" y="'+(sy(v)+4)+'" text-anchor="end">'+v+'</text>';
+    });
+    var ticks = mobile ? [1966,1986,2006,2026] : [1966,1976,1986,1996,2006,2016,2026];
+    ticks.forEach(function(t){
+      s += '<text class="ax" x="'+sx(t)+'" y="'+(H-8)+'" text-anchor="middle">'+t+'</text>';
+    });
+    var dec = D.map(function(d){return [d[0],d[3]];});
+    s += '<g clip-path="url(#reveal)">';
+    s += '<path class="l-solo" d="'+pathD(dec,sx,sy)+'"/>';
+    s += '</g>';
+    function dot(x,y,cls){return '<circle class="'+cls+'" cx="'+sx(x)+'" cy="'+sy(y)+'" r="4.5"/>';}
+    var first = D[0], last = D[D.length-1];
+    s += dot(first[0],first[3],'pt-dec');
+    s += '<text class="an-b" x="'+(sx(first[0])+8)+'" y="'+(sy(first[3])+20)+'">33%</text>';
+    if(!mobile) s += '<text class="an" x="'+(sx(first[0])+40)+'" y="'+(sy(first[3])+20)+'">first asked, 1965</text>';
+    // peak annotation
+    s += dot(1993.54,65,'pt-dec');
+    s += '<text class="an-b" x="'+(sx(1993.54)-10)+'" y="'+(sy(65)-12)+'" text-anchor="end">65%</text>';
+    if(!mobile){
+      s += '<text class="an" x="'+(sx(1993.54)-6)+'" y="'+(sy(65)-12)+'">1993 and 1995 high</text>';
+      s += dot(2024.457,55,'pt-dec');
+      s += '<text class="an-b" x="'+(sx(2024.457)-10)+'" y="'+(sy(55)-6)+'" text-anchor="end">55%</text>';
+      s += '<text class="an" x="'+(sx(2024.457)-10)+'" y="'+(sy(55)+10)+'" text-anchor="end">2024</text>';
+      s += dot(2001.79,58,'pt-dec');
+      s += '<text class="an-b" x="'+(sx(2001.79)+8)+'" y="'+(sy(58)-10)+'">58%</text>';
+      s += '<text class="an" x="'+(sx(2001.79)+40)+'" y="'+(sy(58)-10)+'">October 2001</text>';
+      s += dot(2020.374,28,'pt-dec');
+      s += '<text class="an-b" x="'+sx(2020.374)+'" y="'+(sy(28)+22)+'" text-anchor="middle">28%</text>';
+      s += '<text class="an" x="'+sx(2020.374)+'" y="'+(sy(28)+37)+'" text-anchor="middle">trend low, 2020</text>';
+    }
+    // end labels, spread to avoid overlap
+    s += dot(last[0], last[3], 'pt-dec');
+    s += '<text class="end-dec" x="'+(sx(last[0])+9)+'" y="'+(sy(last[3])+5)+'">'+last[3]+'%</text>';
+    s += '</svg>';
+    el.innerHTML = s;
+    if(!drawn && !reduce){
+      var rect = el.querySelector('#revealRect');
+      var start = null, dur = 1800;
+      var step = function(ts){
+        if(!start) start = ts;
+        var t = Math.min(1,(ts-start)/dur);
+        var e = 1 - Math.pow(1-t,3);
+        rect.setAttribute('width', m.l + e*(W - m.l));
+        if(t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    drawn = true;
+  }
+
+  function renderSpark(el){
+    var key = el.getAttribute('data-series');
+    var pts = SERIES[key]; if(!pts) return;
+    var W = el.clientWidth; if(!W) return;
+    var H = 84, m = {l:2, r:6, t:6, b:16};
+    var x0 = 1998.5, x1 = 2026.8, y0 = 0, y1 = 100;
+    var sx = function(x){return m.l + (x - x0)/(x1 - x0)*(W - m.l - m.r);};
+    var sy = function(y){return m.t + (1 - (y - y0)/(y1 - y0))*(H - m.t - m.b);};
+    var cls = el.getAttribute('data-color') === 'dec' ? ' dec' : '';
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto" aria-hidden="true">';
+    s += '<line class="sp-axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+sy(0)+'" y2="'+sy(0)+'"/>';
+    var area = pathD(pts,sx,sy) + ' L'+sx(pts[pts.length-1][0]).toFixed(1)+' '+sy(0)+' L'+sx(pts[0][0]).toFixed(1)+' '+sy(0)+' Z';
+    s += '<path class="sp-area'+cls+'" d="'+area+'"/>';
+    s += '<path class="sp-line'+cls+'" d="'+pathD(pts,sx,sy)+'"/>';
+    var fx = parseFloat(el.getAttribute('data-from'));
+    var f = pts.reduce(function(best,p){ return Math.abs(p[0]-fx) < Math.abs(best[0]-fx) ? p : best; }, pts[0]);
+    var l = pts[pts.length-1];
+    s += '<circle class="sp-dot o" cx="'+sx(f[0])+'" cy="'+sy(f[1])+'" r="3.2"/>';
+    s += '<circle class="sp-dot'+cls+'" cx="'+sx(l[0])+'" cy="'+sy(l[1])+'" r="3.6"/>';
+    s += '<text class="sp-yr" x="'+m.l+'" y="'+(H-3)+'">1999</text>';
+    s += '<text class="sp-yr" x="'+(W-m.r)+'" y="'+(H-3)+'" text-anchor="end">2026</text>';
+    s += '</svg>';
+    el.innerHTML = s;
+  }
+
+  function renderAll(){
+    renderHero();
+    document.querySelectorAll('.spark').forEach(renderSpark);
+  }
+
+  renderAll();
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ renderAll(); }); }
+
+  var lastW = {};
+  if('ResizeObserver' in window){
+    var ro = new ResizeObserver(function(entries){
+      entries.forEach(function(e){
+        var t = e.target, w = Math.round(e.contentRect.width);
+        var id = t.id || t.getAttribute('data-series');
+        if(lastW[id] === w) return; lastW[id] = w;
+        if(t.id === 'heroChart') renderHero(); else renderSpark(t);
+      });
+    });
+    ro.observe(document.getElementById('heroChart'));
+    document.querySelectorAll('.spark').forEach(function(s){ ro.observe(s); });
+  } else {
+    window.addEventListener('resize', renderAll);
+  }
+
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var btn = document.getElementById('toggleAll');
+  function allOpen(){ return secs.every(function(d){return d.open;}); }
+  function sync(){ var a = allOpen(); btn.textContent = a ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-pressed', a ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ var a = allOpen(); secs.forEach(function(d){ d.open = !a; }); sync(); });
+  secs.forEach(function(d){ d.addEventListener('toggle', function(){ sync(); if(d.open) renderAll(); }); });
+  sync();
+
+  var saved = null;
+  window.addEventListener('beforeprint', function(){
+    var all = Array.prototype.slice.call(document.querySelectorAll('details'));
+    saved = all.map(function(d){return d.open;});
+    all.forEach(function(d){ d.open = true; });
+    renderAll();
+  });
+  window.addEventListener('afterprint', function(){
+    if(!saved) return;
+    var all = Array.prototype.slice.call(document.querySelectorAll('details'));
+    all.forEach(function(d,i){ d.open = saved[i]; });
+    saved = null; sync();
+  });
+})();
+</script>
+</body>
+</html>
