@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Survey Fielding in Japan, Canada and Singapore | MIT AgeLab x Gallup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Gallup Visual Identity Style Guide v1.3
+   Green 400 #009d4f primary, Green 500 #00754a small text, Green 300 #16c64f on black only,
+   Pale Green #e4f2e1 behind data, Gallup grays. Fraunces display, Public Sans body. */
+:root{
+  --green:#009d4f; --green-deep:#00754a; --green-bright:#16c64f; --green-pale:#e4f2e1;
+  --g00:#f1f1f1; --g100:#cfd2d3; --g200:#b0b3b2; --g300:#878a8b; --g400:#53575a; --g500:#24272a;
+  --ink:#000000; --paper:#ffffff;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Aptos, Arial, 'Helvetica Neue', sans-serif;
+  --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--g500);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--green-deep)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
+::selection{background:var(--green-pale);color:var(--ink)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:2.25rem;padding-right:2.25rem}
+.num{font-variant-numeric:tabular-nums}
+.show-sm{display:none}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--g100)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
+.brand-pair{display:flex;align-items:center;gap:1rem}
+.mark-gallup{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.02rem;letter-spacing:.24em;text-transform:uppercase;color:var(--g400);line-height:1}
+.mark-gallup sup{font-size:.42em;letter-spacing:0;vertical-align:super}
+.brand-divider{width:1px;height:28px;background:var(--g100)}
+.mark-client{font-weight:700;font-size:.95rem;color:var(--g500);line-height:1.15}
+.mark-client span{display:block;font-size:.72rem;font-weight:500;color:var(--g400);margin-top:.15rem}
+.header-actions{display:flex;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .95rem;border-radius:6px;border:1px solid transparent;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;text-decoration:none;white-space:nowrap}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn-ghost{background:#fff;border-color:var(--g100);color:var(--g500)}
+.btn-ghost:hover{background:var(--g00)}
+.btn-primary{background:var(--green-deep);color:#fff}
+.btn-primary:hover{background:#005f3c}
+.subnav{border-top:1px solid var(--g00)}
+.subnav .wrap{display:flex;gap:1.6rem;overflow-x:auto;padding-top:.45rem;padding-bottom:.45rem}
+.subnav a{font-size:.78rem;font-weight:600;color:var(--g400);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;padding:.1rem 0}
+.subnav a:hover{color:var(--green-deep);border-bottom-color:var(--green)}
+
+/* Hero */
+.hero{border-top:4px solid var(--green);padding:4.2rem 0 3.4rem}
+.hero+.section{border-top:1px solid var(--g100)}
+.prepared{font-size:.85rem;line-height:1.55;color:var(--g400);margin-bottom:1.6rem}
+.prepared strong{color:var(--g500);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.012em;color:var(--ink);max-width:860px;margin-bottom:1.3rem;font-variation-settings:'opsz' 144}
+.hero-sub{font-size:1.12rem;line-height:1.7;color:var(--g400);max-width:720px}
+.sequence{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.8rem;border-top:1px solid var(--g100)}
+.sequence li{padding:1.1rem 1.4rem 0 0;position:relative}
+.sequence li+li{padding-left:1.4rem;border-left:1px solid var(--g100)}
+.sequence li::before{content:'';position:absolute;top:-1px;left:0;width:48px;height:3px;background:var(--green)}
+.sequence li+li::before{left:1.4rem}
+.seq-country{display:block;font-family:var(--serif);font-weight:600;font-size:1.75rem;line-height:1.1;color:var(--ink)}
+.seq-when{display:block;font-size:.95rem;font-weight:600;color:var(--g500);margin-top:.35rem}
+.specs{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--g100);border:1px solid var(--g100);border-radius:8px;overflow:hidden;margin-top:2.4rem}
+.specs div{background:var(--g00);padding:.9rem 1.1rem}
+.specs dt{font-size:.74rem;font-weight:600;color:var(--g400)}
+.specs dd{font-size:.92rem;font-weight:600;color:var(--ink);margin-top:.15rem;line-height:1.4}
+
+/* Sections */
+.section{padding:4.4rem 0}
+.section+.section{border-top:1px solid var(--g100)}
+.section-head{max-width:740px;margin-bottom:2rem}
+.kicker{display:block;font-size:.8rem;font-weight:600;color:var(--green-deep);margin-bottom:.5rem}
+.section h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;color:var(--ink);margin-bottom:.7rem;font-variation-settings:'opsz' 96}
+.section-sub{font-size:1rem;line-height:1.7;color:var(--g400)}
+.prose{max-width:720px}
+.prose p{font-size:1.04rem;line-height:1.8;margin-bottom:1.2rem}
+.prose p strong{color:var(--ink)}
+.domains{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem;max-width:720px}
+.domain{font-size:.8rem;font-weight:600;color:var(--g500);padding:.38rem .8rem;border-radius:999px;background:var(--green-pale)}
+.source-note{font-size:.78rem;color:var(--g300);margin-top:.9rem;max-width:720px}
+
+/* Scope table */
+.scope-table-wrap{overflow-x:auto;border:1px solid var(--g100);border-radius:10px}
+table.scope{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
+table.scope th,table.scope td{text-align:left;vertical-align:top;padding:.85rem 1.1rem;border-bottom:1px solid var(--g00);font-size:.88rem;line-height:1.5}
+table.scope thead th{background:var(--g00);font-family:var(--serif);font-weight:600;font-size:1.08rem;color:var(--ink);border-bottom:1px solid var(--g100)}
+table.scope tbody th{font-weight:600;color:var(--g400);font-size:.8rem;width:22%}
+table.scope td{color:var(--g500)}
+table.scope tr:last-child th,table.scope tr:last-child td{border-bottom:0}
+.muted{color:var(--g300)}
+/* Quality */
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.q-card{border:1px solid var(--g100);border-radius:10px;background:#fff;overflow:hidden}
+.q-card-head{padding:1.2rem 1.5rem;border-bottom:1px solid var(--g00)}
+.q-card-head span{display:block;font-size:.78rem;font-weight:600;color:var(--green-deep);margin-bottom:.2rem}
+.q-card-head h3{font-family:var(--serif);font-weight:600;font-size:1.22rem;line-height:1.3;color:var(--ink)}
+.q-card .ticks{padding:.8rem 1.5rem 1.2rem}
+.define{margin-top:1.6rem;background:var(--green-pale);border-radius:10px;padding:1.6rem 1.8rem;display:grid;grid-template-columns:220px 1fr;gap:1.6rem}
+.define h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1.25;color:var(--ink)}
+.define p{font-size:.98rem;line-height:1.75;color:var(--g500)}
+.define p+p{margin-top:.7rem}
+.side-notes{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem}
+.side-note{border-left:3px solid var(--green);padding:.2rem 0 .2rem 1.1rem}
+.side-note h4{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.side-note p{font-size:.86rem;line-height:1.65;color:var(--g400)}
+
+/* Investment */
+.core-card{border:1px solid var(--g100);border-top:4px solid var(--green);border-radius:10px;background:#fff;overflow:hidden}
+.core-head{padding:1.2rem 1.4rem .9rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.core-head h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink)}
+.core-head span{font-size:.8rem;color:var(--g400)}
+.core-line{display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem;padding:.85rem 1.4rem;border-top:1px solid var(--g00)}
+.core-line .n{font-weight:600;font-size:.92rem;color:var(--ink)}
+.core-line .d{font-size:.8rem;line-height:1.5;color:var(--g400);margin-top:.12rem}
+.core-line .p{font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap}
+.core-total{background:var(--green-pale);display:flex;justify-content:space-between;padding:1rem 1.4rem;font-weight:700;color:var(--ink)}
+.core-total .p{font-family:var(--serif);font-size:1.2rem}
+.core-note{font-size:.9rem;line-height:1.7;color:var(--g400);max-width:820px;margin:1.2rem 0 1.8rem}
+.core-note strong{color:var(--g500)}
+.not-incl{font-size:.86rem;line-height:1.7;color:var(--g400);margin-top:1.2rem;max-width:820px}
+.not-incl strong{color:var(--g500)}
+.assume{margin-top:1rem;background:var(--g00);border-radius:8px;padding:1rem 1.3rem;font-size:.8rem;line-height:1.7;color:var(--g500)}
+.assume strong{color:var(--ink)}
+/* Beyond 2027 */
+.years{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.year{border:1px solid var(--g100);border-radius:10px;padding:1.3rem 1.4rem;background:#fff}
+.year.now{border-color:var(--green);box-shadow:inset 0 4px 0 var(--green)}
+.year-n{font-family:var(--serif);font-weight:700;font-size:1.6rem;color:var(--ink);line-height:1}
+.year.now .year-n{color:var(--green-deep)}
+.year-t{font-weight:600;font-size:.92rem;color:var(--ink);margin-top:.55rem}
+.year-d{font-size:.84rem;line-height:1.6;color:var(--g400);margin-top:.25rem}
+
+/* Black finale */
+.finale{background:var(--ink);color:#fff;padding:4.6rem 0}
+.finale .kicker{color:var(--green-bright)}
+.finale h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.15;color:#fff;max-width:760px;margin-bottom:1rem}
+.finale .lead{font-size:1.02rem;line-height:1.8;color:var(--g100);max-width:740px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:10px;overflow:hidden;margin-top:2.6rem}
+.fact{background:var(--ink);padding:1.6rem 1.5rem}
+.fact .n{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.2;color:var(--green-bright)}
+.fact .l{font-size:.86rem;line-height:1.65;color:var(--g100);margin-top:.6rem}
+.fact a{color:#fff}
+
+/* Next steps */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.6rem}
+.steps li{counter-increment:s;border-top:3px solid var(--green);padding-top:.9rem}
+.steps li::before{content:counter(s);display:block;font-family:var(--serif);font-weight:700;font-size:1.5rem;color:var(--green-deep);line-height:1;margin-bottom:.5rem}
+.steps h4{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.steps p{font-size:.85rem;line-height:1.6;color:var(--g400)}
+.contact{margin-top:2.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--g100);border-radius:10px;padding:1.2rem 1.5rem}
+.contact p{font-size:.92rem;color:var(--g500)}
+.contact strong{color:var(--ink)}
+
+/* Footer */
+.footer{border-top:1px solid var(--g100);padding:2.2rem 0;text-align:center;font-size:.76rem;line-height:1.8;color:var(--g400)}
+.footer .mark-gallup{display:inline-block;font-size:.85rem;margin-bottom:.6rem}
+
+/* Responsive */
+@media (max-width:980px){
+  .q-grid,.side-notes{grid-template-columns:1fr}
+  .define{grid-template-columns:1fr;gap:.8rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs div:last-child{grid-column:span 2}
+}
+@media (max-width:680px){
+  .wrap{padding-left:1.2rem;padding-right:1.2rem}
+  .hero{padding:3rem 0 2.8rem}
+  .sequence{grid-template-columns:1fr}
+  .sequence li,.sequence li+li{padding:1.1rem 0 1rem;border-left:0}
+  .sequence li+li{border-top:1px solid var(--g100)}
+  .sequence li+li::before{left:0}
+  .years,.facts,.steps{grid-template-columns:1fr}
+  .header-actions .btn-ghost,.hide-sm{display:none}
+  .show-sm{display:inline}
+  .mark-client span{display:none}
+  .section{padding:3.4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important}
+}
+
+/* Print */
+@media print{
+  .site-header,.contact .btn{display:none !important}
+  body{font-size:12pt;color:#000}
+  .hero{padding:1.5rem 0}
+  .section{padding:1.6rem 0}
+  .scope-table-wrap{overflow:visible}
+  .finale,.domain,.define,.core-total,.year.now{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .q-card,.core-card,.year,.fact,.define,.steps li{break-inside:avoid}
+  a{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand-pair">
+      <div class="mark-gallup">Gallup<sup>&reg;</sup></div>
+      <div class="brand-divider" aria-hidden="true"></div>
+      <div class="mark-client">MIT AgeLab<span>2027 data collection proposal</span></div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" onclick="exportPDF()">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        Export PDF
+      </button>
+      <a class="btn btn-primary" href="mailto:justin_lall@gallup.com?subject=MIT%20AgeLab%20x%20Gallup%3A%202027%20proposal">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+        Email Gallup
+      </a>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a>
+      <a href="#scope">Core scope and cost</a>
+      <a href="#quality">Data quality</a>
+      <a href="#ahead">2028 and 2029</a>
+      <a href="#next">Next steps</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="prepared">Prepared for <strong>Samantha Brady, PhD</strong>, Research Scientist, MIT AgeLab<br>December 2026</p>
+    <h1>2027 survey fielding in Japan, Canada and Singapore</h1>
+    <p class="hero-sub">Gallup proposes to field the MIT AgeLab&rsquo;s survey of later-life preparedness with 1,200 adults in each country.</p>
+    <ol class="sequence" aria-label="Fielding order">
+      <li><span class="seq-country">Japan</span><span class="seq-when">Full survey in mid-March</span></li>
+      <li><span class="seq-country">Canada</span><span class="seq-when">Full survey in May</span></li>
+      <li><span class="seq-country">Singapore</span><span class="seq-when">Full survey in September</span></li>
+    </ol>
+    <dl class="specs">
+      <div><dt>Sample</dt><dd>1,200 adults 18+ per country</dd></div>
+      <div><dt>Length</dt><dd>Up to 25 minutes</dd></div>
+      <div><dt>Mode</dt><dd>Online, through vetted opt-in panels</dd></div>
+      <div><dt>Languages</dt><dd>Japanese, English, French and Chinese</dd></div>
+      <div><dt>Delivery</dt><dd>Weighted SPSS file per country</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What this proposal covers</h2>
+    </div>
+    <div class="prose">
+      <p>This proposal covers data collection for the AgeLab&rsquo;s 2027 fieldwork in Japan, Canada and Singapore. <strong>The core scope is <span class="num" id="coreInline">$100,472</span> for all three countries.</strong> It includes sample, programming, translation into Japanese, Canadian French and Simplified Chinese, quality review, weighting and SPSS data delivery.</p>
+      <p>The survey builds on the AgeLab&rsquo;s Longevity Preparedness Index, which measures preparedness for later life across eight domains. The AgeLab has fielded it in the United States for two years and in Canada, and the questionnaire&rsquo;s structure is set, so the 2027 work adapts it for new countries rather than rebuilding it.</p>
+      <p>The U.S. wave is not included in this proposal. Gallup runs the Gallup Panel, the largest probability-based research panel in the U.S., and would be glad to field the U.S. wave if that would be useful to the AgeLab.</p>
+    </div>
+    <div class="domains" aria-label="Longevity Preparedness Index domains">
+      <span class="domain">Health</span><span class="domain">Finance</span><span class="domain">Care</span><span class="domain">Home</span><span class="domain">Daily activities</span><span class="domain">Community</span><span class="domain">Life transitions</span><span class="domain">Social connection</span>
+    </div>
+    <p class="source-note">Domains as published by the MIT AgeLab for the Longevity Preparedness Index.</p>
+  </div>
+</section>
+
+<section class="section" id="scope">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Core scope and cost</h2>
+      <p class="section-sub">Each country follows the AgeLab&rsquo;s specifications: adults 18 and older, 1,200 completed interviews, a questionnaire of up to 25 minutes and weighted data compatible with SPSS.</p>
+    </div>
+    <div class="scope-table-wrap">
+      <table class="scope">
+        <thead><tr><th scope="col"><span class="muted" style="font-family:var(--sans);font-size:.8rem;font-weight:600;">2027</span></th><th scope="col">Japan</th><th scope="col">Canada</th><th scope="col">Singapore</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Full survey</th><td>Mid-March</td><td>May</td><td>September</td></tr>
+          <tr><th scope="row">Survey languages</th><td>Japanese</td><td>English and Canadian French</td><td>English and Simplified Chinese</td></tr>
+          <tr><th scope="row">Weighting benchmarks</th><td>Statistics Bureau of Japan</td><td>Statistics Canada</td><td>Singapore Department of Statistics</td></tr>
+          <tr><th scope="row">Data delivered</th><td>Mid-April</td><td>Mid-June</td><td>Mid-October</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="core-note"><strong>Timing.</strong> Each country takes about four weeks from an approved questionnaire to weighted data: about a week to program and test, one to two weeks in field, and about two weeks for quality review, weighting and delivery. For Japan, Gallup needs the final English questionnaire in early January.</p>
+    <div class="core-card">
+      <div class="core-head"><h3>Core scope</h3><span>All three countries</span></div>
+      <div id="coreLines"></div>
+      <div class="core-total"><span>Core total</span><span class="p num" id="coreTotal"></span></div>
+    </div>
+    <p class="not-incl"><strong>Not included:</strong> telephone interviews, probability-based sampling, Malay and Tamil versions in Singapore, analysis and reporting, and the U.S. wave. Gallup can scope any of these on request.</p>
+    <div class="assume"><strong>Pricing assumptions.</strong> Prices reflect current partner quotes for a questionnaire of up to 25 minutes, 1,200 completed interviews per country among adults 18 and older, and the fielding windows shown. Changes to length, sample size, languages or timing would change cost. If the AgeLab already has a French version from its earlier Canadian wave, Gallup can use it and lower the translation cost.</div>
+  </div>
+</section>
+
+
+<section class="section" id="quality">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How Gallup approaches representativeness with online panels</h2>
+      <p class="section-sub">The AgeLab asked how Gallup thinks about representativeness when samples come from opt-in online panels. Gallup treats it as two separate questions, and answers both before any data are delivered.</p>
+    </div>
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-card-head"><span>Question one</span><h3>Is each response from a real, attentive person?</h3></div>
+        <ul class="ticks">
+          <li>Panel partners that Gallup tests and reviews on an ongoing basis, with duplicate and location checks at entry</li>
+          <li>A soft-launch review of the first completes in each country before full fieldwork</li>
+          <li>Speed checks against the median completion time, and checks for straight-lining across question grids</li>
+          <li>Attention and consistency checks written into the questionnaire, with the AgeLab&rsquo;s approval</li>
+          <li>Open-ended answers read by a Gallup analyst, including for text that appears machine-generated</li>
+          <li>Profile checks against what is known about each market, which catch implausible patterns that pass automated rules</li>
+        </ul>
+      </div>
+      <div class="q-card">
+        <div class="q-card-head"><span>Question two</span><h3>Do the cleaned data line up with the population?</h3></div>
+        <ul class="ticks">
+          <li>Quotas on age, gender and region during fieldwork, so the sample stays balanced as it fills</li>
+          <li>Weighting to official figures from the Statistics Bureau of Japan, Statistics Canada and the Singapore Department of Statistics</li>
+          <li>Weighting variables agreed with the AgeLab, typically age by gender, region and education, plus ethnicity in Singapore</li>
+          <li>The source and year of every weighting target documented, since a weight is only as good as the figure behind it</li>
+          <li>Extreme weights trimmed, with the design effect reported for each country</li>
+        </ul>
+      </div>
+    </div>
+    <div class="define">
+      <h3>What &ldquo;representative&rdquo; means in this proposal</h3>
+      <div>
+        <p>Each country&rsquo;s final file matches official population figures on the weighting variables and contains only responses that passed Gallup&rsquo;s review. Because the samples come from opt-in online panels, they are not probability samples, and Gallup&rsquo;s documentation will describe them that way.</p>
+        <p>Gallup will share more detailed documentation of these procedures with the AgeLab team directly.</p>
+      </div>
+    </div>
+    <div class="side-notes">
+      <div class="side-note">
+        <h4>A note for a study of later life</h4>
+        <p>In every market, online panels reach the oldest adults less easily than younger ones. Gallup will track how fully each age group fills during fieldwork, including adults 75 and older, and flag any group that depends on large weights. If fill rates call for it, Gallup can scope telephone interviews for harder-to-reach groups.</p>
+      </div>
+      <div class="side-note">
+        <h4>A probability-based option</h4>
+        <p>Gallup can also field standalone probability-based surveys through the infrastructure behind the Gallup World Poll. As discussed, that approach costs substantially more per country and takes longer, so it is not priced here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ahead">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Planning for 2028 and 2029</h2>
+      <p class="section-sub">The AgeLab plans to repeat the 2027 countries in 2028, add one or two countries that year, and complete its list in 2029. This proposal prices 2027 only. Using the same panel approach, quality checks and weighting rules each year keeps results comparable over time.</p>
+    </div>
+    <div class="years">
+      <div class="year now"><div class="year-n">2027</div><div class="year-t">Japan, Canada and Singapore</div><div class="year-d">Priced in this proposal.</div></div>
+      <div class="year"><div class="year-n">2028</div><div class="year-t">Repeat, then expand</div><div class="year-d">The 2027 countries again, plus one or two new countries.</div></div>
+      <div class="year"><div class="year-n">2029</div><div class="year-t">Remaining countries</div><div class="year-d">The rest of the AgeLab&rsquo;s list.</div></div>
+    </div>
+    <p class="source-note" style="max-width:780px;margin-top:1.2rem;">When the AgeLab shares its full country list, Gallup will confirm feasibility for each country at no cost. Online panel coverage is not limited to Gallup World Poll countries; for countries where the AgeLab may want probability-based data later, see the <a href="https://www.gallup.com/178667/gallup-world-poll-work.aspx" target="_blank" rel="noopener">World Poll methodology</a>.</p>
+  </div>
+</section>
+
+<section class="finale">
+  <div class="wrap">
+    <h2>Gallup&rsquo;s global research</h2>
+    <p class="lead">Gallup has fielded the World Poll every year since 2005 and uses the partner network built for it to run custom studies in any subset of countries.</p>
+    <div class="facts">
+      <div class="fact"><div class="n">140+ countries, 145+ languages</div><div class="l">Covered by the Gallup World Poll, which Gallup has conducted annually since 2005.</div></div>
+      <div class="fact"><div class="n">Measurement across cultures</div><div class="l">Through the Global Wellbeing Initiative, Gallup and the Japan-based Wellbeing for Planet Earth Foundation added World Poll items on balance and harmony, first fielded in 2020, to address the concern that standard wellbeing measures reflect mostly Western ideas.</div></div>
+      <div class="fact"><div class="n">Quality reviewed by hand</div><div class="l">Gallup analysts review online samples before delivery, and Gallup holds its own published U.S. estimates to probability-based samples.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="next">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Next steps</h2>
+    </div>
+    <ol class="steps">
+      <li><h4>Confirm scope</h4><p>The AgeLab confirms the scope and fielding dates for 2027.</p></li>
+      <li><h4>Share the questionnaire</h4><p>The final English questionnaire, by early January, so Japanese translation can begin.</p></li>
+      <li><h4>Finalize the agreement</h4><p>Gallup works with MIT&rsquo;s contracting team on an agreement covering 2027.</p></li>
+      <li><h4>Kick off</h4><p>Gallup confirms dates for each country and delivers the Japanese translation for review.</p></li>
+    </ol>
+    <div class="contact">
+      <p><strong>Justin Lall</strong>, Principal, Gallup<br><a href="mailto:justin_lall@gallup.com">justin_lall@gallup.com</a></p>
+      <a class="btn btn-primary" href="mailto:justin_lall@gallup.com?subject=MIT%20AgeLab%20x%20Gallup%3A%202027%20proposal">Email Gallup</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="mark-gallup">Gallup<sup>&reg;</sup></div><br>
+    Scope and pricing are subject to final confirmation of the questionnaire, languages and fielding dates.<br>
+    Copyright &copy; 2026 Gallup, Inc. All rights reserved. Confidential and proprietary.
+  </div>
+</footer>
+
+
+
+<script>
+var CORE=[
+  {t:'Project management and survey programming',d:'Kickoff and status calls; a master survey built once and versioned for each country and language; hosting; test links and AgeLab review before each launch',p:16512},
+  {t:'Translation',d:'Japanese, Canadian French and Simplified Chinese, each delivered for AgeLab and consultant review before fielding',p:11760},
+  {t:'Sample and fieldwork',d:'1,200 completed interviews per country among adults 18+, with a soft launch, quota monitoring and replacement of removed cases',p:33200},
+  {t:'Quality review',d:'Speed, straight-lining, attention and consistency checks, plus analyst review of open-ended answers and flagged cases',p:15000},
+  {t:'Weighting',d:'Targets from each country\u2019s national statistics office, with trimming and a design effect for each country',p:15000},
+  {t:'Data delivery and documentation',d:'SPSS (.sav) files with variable and value labels, codebooks and a methodology summary for each country',p:9000}
+];
+function fmt(n){return '$'+n.toLocaleString('en-US');}
+function renderCore(){
+  var total=CORE.reduce(function(s,c){return s+c.p;},0);
+  document.getElementById('coreLines').innerHTML=CORE.map(function(c){
+    return '<div class="core-line"><div><div class="n">'+c.t+'</div><div class="d">'+c.d+'</div></div><div class="p num">'+fmt(c.p)+'</div></div>';
+  }).join('');
+  document.getElementById('coreTotal').textContent=fmt(total);
+  document.getElementById('coreInline').textContent=fmt(total);
+}
+function exportPDF(){window.print();}
+renderCore();
+</script>
+</body>
+</html>
