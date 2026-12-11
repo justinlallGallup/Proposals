@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mapping the Missing Middle | Phase I Framework Proposal | Gallup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Gallup Visual Identity Style Guide v1.3
+   Green 400 #009d4f primary | Green 500 #00754a small text | Pale Green #e4f2e1 behind data
+   Grays 00 #f1f1f1, 100 #cfd2d3, 200 #b0b3b2, 300 #878a8b, 400 #53575a, 500 #24272a, 600 #000 */
+:root {
+  --green: #009d4f;
+  --green-deep: #00754a;
+  --green-bright: #16c64f;
+  --green-pale: #e4f2e1;
+  --green-line: #c9e3c4;
+  --gray-00: #f1f1f1;
+  --gray-50: #f7f7f7;
+  --gray-100: #cfd2d3;
+  --gray-200: #b0b3b2;
+  --gray-300: #878a8b;
+  --gray-400: #53575a;
+  --gray-500: #24272a;
+  --ink: #000000;
+  --paper: #ffffff;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Public Sans', Aptos, Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --wide: 1140px;
+  --read: 720px;
+  --gutter: 2.25rem;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+body {
+  font-family: var(--sans); font-size: 17px; line-height: 1.65;
+  color: var(--gray-500); background: var(--paper);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+::selection { background: var(--green-pale); color: var(--ink); }
+a { color: var(--green-deep); }
+button { font-family: var(--sans); }
+:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+.read { max-width: var(--read); }
+.read p + p { margin-top: 1.1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.95);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-100);
+}
+.head-row { display: flex; align-items: center; gap: 1.25rem; height: 62px; }
+.mark-gallup {
+  font-family: Georgia, 'Times New Roman', serif; font-weight: 700;
+  font-size: 1.02rem; letter-spacing: 0.24em; color: var(--gray-400); line-height: 1;
+}
+.head-divider { width: 1px; height: 24px; background: var(--gray-100); }
+.head-title { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.head-nav { display: flex; gap: 1.15rem; margin-left: auto; }
+.head-nav a {
+  font-size: 0.8rem; font-weight: 600; color: var(--gray-400); text-decoration: none;
+  padding: 0.3rem 0; border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.head-nav a:hover { color: var(--ink); }
+.head-nav a.is-active { color: var(--green-deep); border-bottom-color: var(--green); }
+.btn-print {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.78rem; font-weight: 700; color: var(--gray-500);
+  background: var(--paper); border: 1px solid var(--gray-100); border-radius: 6px;
+  padding: 0.5rem 0.85rem; cursor: pointer; white-space: nowrap;
+}
+.btn-print:hover { background: var(--gray-00); }
+.btn-print svg { width: 14px; height: 14px; }
+
+/* ---------- Hero ---------- */
+.hero { border-top: 6px solid var(--green); padding: 4.5rem 0 3.5rem; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(2.7rem, 6.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.02em;
+  color: var(--ink); max-width: 13ch;
+  font-variation-settings: 'opsz' 144;
+}
+.hero-sub {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.3; color: var(--gray-400);
+  margin-top: 1.1rem; max-width: 36ch;
+}
+.hero-lede { font-size: 1.12rem; line-height: 1.72; color: var(--gray-500); max-width: 62ch; margin-top: 1.9rem; }
+.hero-meta {
+  display: grid; grid-template-columns: repeat(3, max-content); gap: 0 3rem;
+  margin-top: 2.2rem; padding-top: 1.3rem; border-top: 1px solid var(--gray-100); max-width: 640px;
+}
+.hero-meta dt { font-size: 0.78rem; color: var(--gray-300); }
+.hero-meta dd { font-size: 0.95rem; font-weight: 600; color: var(--gray-500); margin-top: 0.1rem; }
+
+/* ---------- Sections ---------- */
+.block { padding: 5.25rem 0; border-top: 1px solid var(--gray-100); }
+.block.tint { background: var(--gray-50); }
+.block h2 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing: -0.012em;
+  color: var(--ink); max-width: 28ch; margin-bottom: 1.4rem;
+}
+.block h2::before { content: ''; display: block; width: 44px; height: 4px; background: var(--green); margin-bottom: 1.3rem; }
+.block h3.sub {
+  font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.2; color: var(--ink);
+  margin: 3.2rem 0 0.8rem;
+}
+.lead { font-size: 1.12rem; line-height: 1.72; }
+.note { font-size: 0.88rem; color: var(--gray-400); line-height: 1.6; }
+
+/* ---------- Figures ---------- */
+.fig { margin: 2.8rem 0 0.5rem; }
+.fig-cap { font-size: 0.84rem; line-height: 1.55; color: var(--gray-400); margin-top: 1rem; max-width: 80ch; }
+.fig-cap b { color: var(--gray-500); font-weight: 700; }
+
+/* Figure 1: tiers */
+.tiers { border: 1px solid var(--gray-100); border-radius: 14px; overflow: hidden; background: var(--paper); }
+.tier { display: grid; grid-template-columns: 290px 1fr; gap: 1.5rem; align-items: center; padding: 1.35rem 1.6rem; }
+.tier + .tier { border-top: 1px solid var(--gray-100); }
+.tier h3 { font-family: var(--serif); font-weight: 600; font-size: 1.18rem; color: var(--ink); line-height: 1.2; }
+.tier p { font-size: 0.88rem; line-height: 1.55; color: var(--gray-400); margin-top: 0.3rem; }
+.tier-vis { width: 100%; height: auto; display: block; }
+.tier-mid { background: var(--green-pale); box-shadow: inset 5px 0 0 var(--green); }
+.tier-mid h3 { color: var(--green-deep); }
+.tier-mid p { color: var(--gray-500); }
+#midVis circle { transition: transform 1.5s cubic-bezier(.22,.7,.18,1); }
+
+/* Existing resources strip */
+.exist { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); margin-top: 2.2rem; }
+.exist > div { padding: 1.1rem 1.1rem 0.2rem 0; }
+.exist > div + div { padding-left: 1.1rem; border-left: 1px solid var(--gray-100); }
+.exist h4 { font-size: 0.9rem; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 0.45rem; }
+.exist p { font-size: 0.83rem; line-height: 1.55; color: var(--gray-400); }
+.exist-close { margin-top: 1.8rem; }
+
+/* Figure 3: layers of the finished resource */
+.layers { display: grid; }
+.layer { display: grid; grid-template-columns: 240px 1fr 230px; gap: 1.6rem; align-items: center; padding: 1.35rem 1.6rem; border: 1px solid var(--gray-100); border-radius: 14px; background: var(--paper); }
+.layer.build { background: var(--green-pale); border-color: var(--green-line); box-shadow: inset 5px 0 0 var(--green); }
+.layer-name h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: var(--ink); line-height: 1.2; }
+.layer.build .layer-name h3 { color: var(--green-deep); }
+.layer-name p { font-size: 0.85rem; line-height: 1.5; color: var(--gray-400); margin-top: 0.3rem; }
+.chiprow { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chiprow li { font-size: 0.8rem; line-height: 1.3; padding: 0.4rem 0.65rem; border-radius: 6px; background: var(--gray-00); color: var(--gray-500); }
+.layer.build .chiprow li { background: var(--paper); border: 1px solid var(--green-line); }
+.layer-st p { font-size: 0.8rem; line-height: 1.45; color: var(--gray-400); margin-top: 0.45rem; }
+.st { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.28rem 0.65rem; border-radius: 999px; }
+.st-build { background: var(--green-deep); color: #fff; }
+.st-test { background: var(--paper); color: var(--green-deep); border: 1.5px solid var(--green); }
+.layer-up { display: flex; align-items: center; gap: 0.5rem; height: 42px; padding-left: 2rem; color: var(--green-deep); font-size: 0.76rem; font-weight: 700; }
+.layer-up svg { width: 20px; height: 20px; transform: rotate(-90deg); color: var(--green); }
+
+/* Pull statement */
+.pull {
+  margin: 2.4rem 0; padding: 1.8rem 0 1.8rem 2rem; border-left: 4px solid var(--green);
+  font-family: var(--serif); font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.35; color: var(--ink);
+  max-width: 34ch;
+}
+
+/* Figure 2: compare */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.cmp-panel { border: 1px solid var(--gray-100); border-radius: 14px; padding: 1.7rem 1.7rem 1.6rem; background: var(--paper); }
+.cmp-panel h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 1.4rem; }
+.cmp-maint { background: var(--green-pale); border-color: var(--green-line); }
+.loop { display: grid; grid-template-columns: 1fr 46px 1fr; grid-template-rows: auto 52px auto; align-items: center; }
+.loop-cell {
+  background: var(--gray-00); border: 1px solid var(--gray-100); border-radius: 10px;
+  padding: 0.85rem 0.95rem; font-size: 0.88rem; line-height: 1.45; color: var(--gray-500);
+  min-height: 92px; display: flex; align-items: center;
+}
+.loop-ar { display: flex; align-items: center; justify-content: center; color: var(--gray-300); }
+.loop-ar svg { width: 26px; height: 26px; }
+.loop-hub { display: flex; align-items: center; justify-content: center; color: var(--gray-300); }
+.loop-hub svg { width: 30px; height: 30px; }
+.loop-foot { margin-top: 1.2rem; font-size: 0.86rem; color: var(--gray-400); display: flex; gap: 0.5rem; align-items: center; }
+.loop.good .loop-cell { background: var(--paper); border-color: var(--green-line); }
+.loop.good .loop-ar, .loop.good .loop-hub { color: var(--green); }
+
+.stairs { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; align-items: end; }
+.stairs li { background: var(--paper); border: 1px solid var(--green-line); border-top: 4px solid var(--green); border-radius: 8px; padding: 0.85rem 0.8rem 0.9rem; }
+.stairs li:nth-child(1) { min-height: 150px; }
+.stairs li:nth-child(2) { min-height: 190px; }
+.stairs li:nth-child(3) { min-height: 230px; }
+.stairs li:nth-child(4) { min-height: 270px; }
+.stairs b { display: block; font-size: 0.86rem; color: var(--ink); line-height: 1.3; margin-bottom: 0.35rem; }
+.stairs span { font-size: 0.8rem; line-height: 1.45; color: var(--gray-400); display: block; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 3rem; }
+.pair h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.25; }
+.pair p { font-size: 0.98rem; line-height: 1.68; }
+
+/* Proposal statement */
+.statement { background: var(--paper); border: 1px solid var(--gray-100); border-radius: 14px; padding: 2.2rem 2.4rem; margin-top: 0.6rem; }
+.statement p { font-family: var(--serif); font-size: 1.18rem; line-height: 1.62; color: var(--ink); max-width: 68ch; }
+.statement p + p { margin-top: 1rem; }
+.define { margin-top: 1.6rem; font-size: 0.92rem; color: var(--gray-400); max-width: 72ch; }
+.define b { color: var(--gray-500); }
+
+.principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 2.6rem; border-top: 1px solid var(--gray-100); }
+.principles > div { padding: 1.3rem 1.3rem 0 0; }
+.principles > div + div { padding-left: 1.3rem; border-left: 1px solid var(--gray-100); }
+.principles h4 { font-family: var(--serif); font-weight: 600; font-size: 1.08rem; color: var(--ink); line-height: 1.25; margin-bottom: 0.45rem; }
+.principles p { font-size: 0.88rem; line-height: 1.58; color: var(--gray-400); }
+
+.testq { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; margin-top: 2.8rem; border-radius: 14px; overflow: hidden; border: 1px solid var(--gray-100); }
+.testq > div { padding: 1.6rem 1.8rem; }
+.testq .yes { background: var(--ink); color: #fff; }
+.testq .no { background: var(--gray-00); }
+.testq small { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+.testq .yes small { color: var(--green-bright); }
+.testq .no small { color: var(--gray-400); }
+.testq p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.4; }
+.testq .yes p + p { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(255,255,255,0.22); }
+.testq .no p { color: var(--gray-400); }
+
+/* Figure 3: architecture */
+.arch { display: grid; grid-template-columns: 1fr 30px 1.2fr 30px 1fr 30px 1.15fr; align-items: stretch; }
+.arch-col { border: 1px solid var(--gray-100); border-radius: 12px; padding: 1.2rem 1.15rem 1.25rem; background: var(--paper); }
+.arch-col h4 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; }
+.arch-col > p { font-size: 0.8rem; line-height: 1.5; color: var(--gray-400); margin-bottom: 0.85rem; }
+.arch-core { background: var(--green-pale); border-color: var(--green-line); }
+.arch-arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+.arch-arrow svg { width: 22px; height: 22px; }
+.chips { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.chips li { font-size: 0.8rem; line-height: 1.35; padding: 0.42rem 0.6rem; border-radius: 6px; background: var(--gray-00); color: var(--gray-500); }
+.arch-core .chips li { background: var(--paper); border: 1px solid var(--green-line); display: flex; justify-content: space-between; gap: 0.5rem; }
+.arch-core .chips li i { font-style: normal; color: var(--green-deep); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.qs { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.qs li { font-family: var(--serif); font-size: 0.92rem; line-height: 1.38; color: var(--ink); padding-left: 0.8rem; border-left: 2px solid var(--green); }
+
+/* Figure 4: components spec */
+.spec { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.6rem; border-top: 2px solid var(--ink); }
+.spec > div { display: block; padding: 1.15rem 0 1.2rem; border-bottom: 1px solid var(--gray-100); }
+.spec h4 { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); line-height: 1.25; margin-bottom: 0.35rem; }
+.spec p { font-size: 0.9rem; line-height: 1.6; color: var(--gray-400); }
+
+/* Figure 5: record explorer (signature) */
+.explorer { display: grid; grid-template-columns: 0.82fr 1.4fr; gap: 2rem; align-items: start; }
+.ex-controls { position: sticky; top: 140px; }
+.ex-controls h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.4rem; }
+.ex-controls > p { font-size: 0.9rem; color: var(--gray-400); line-height: 1.55; margin-bottom: 1rem; }
+.lens-btns { display: flex; flex-direction: column; gap: 0.5rem; }
+.lens-btn {
+  text-align: left; font-size: 0.95rem; font-weight: 600; color: var(--gray-500);
+  background: var(--paper); border: 1px solid var(--gray-100); border-radius: 8px;
+  padding: 0.75rem 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+}
+.lens-btn:hover { border-color: var(--gray-300); }
+.lens-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lens-btn .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--gray-200); flex-shrink: 0; }
+.lens-btn[aria-pressed="true"] .dot { background: var(--green-bright); border-color: var(--green-bright); }
+.lens-explain { margin-top: 1rem; padding: 1.1rem 1.15rem; border-radius: 10px; background: var(--green-pale); font-size: 0.9rem; line-height: 1.6; color: var(--gray-500); min-height: 7.5rem; }
+.lens-explain b { display: block; color: var(--green-deep); margin-bottom: 0.3rem; }
+.legend { margin-top: 1.2rem; display: grid; gap: 0.45rem; }
+.legend div { display: grid; grid-template-columns: 172px 1fr; align-items: center; gap: 0.6rem; font-size: 0.82rem; line-height: 1.4; color: var(--gray-400); }
+.legend .ev { justify-self: start; }
+
+.ev { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 700; line-height: 1.2; padding: 0.26rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.ev-conf { background: var(--green-deep); color: #fff; border: 1px solid var(--green-deep); }
+.ev-self { background: var(--paper); color: var(--green-deep); border: 1.5px solid var(--green); }
+.ev-stated { background: var(--gray-00); color: var(--gray-500); border: 1px solid var(--gray-200); }
+.ev-unk { background: transparent; color: var(--gray-400); border: 1.5px dashed var(--gray-300); }
+
+.rec { border: 1px solid var(--gray-100); border-radius: 14px; background: var(--paper); box-shadow: 0 1px 0 var(--gray-100), 0 18px 40px -28px rgba(0,0,0,0.35); overflow: hidden; }
+.rec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.4rem; border-bottom: 1px solid var(--gray-100); background: var(--gray-50); }
+.rec-name { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; color: var(--ink); line-height: 1.15; }
+.rec-sub { font-size: 0.85rem; color: var(--gray-400); margin-top: 0.15rem; }
+.rec-flag { font-size: 0.72rem; font-weight: 700; color: var(--gray-400); border: 1px solid var(--gray-100); background: var(--paper); border-radius: 999px; padding: 0.26rem 0.6rem; white-space: nowrap; }
+.rec-row { display: grid; grid-template-columns: 132px 1fr; gap: 1rem; padding: 0.95rem 1.4rem; }
+.rec-row + .rec-row { border-top: 1px solid var(--gray-00); }
+.rec-k { font-size: 0.78rem; font-weight: 700; color: var(--gray-400); line-height: 1.35; padding-top: 0.2rem; }
+.rec-v { font-size: 0.9rem; line-height: 1.5; color: var(--gray-500); display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.rec-v.stack { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+.x { transition: opacity .25s ease, box-shadow .25s ease; border-radius: 8px; }
+.unit { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 600; padding: 0.3rem 0.6rem; border-radius: 6px; background: var(--gray-00); color: var(--gray-500); }
+.unit.parent { background: var(--gray-500); color: #fff; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.acts { display: grid; gap: 0.4rem; }
+.act { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,0.8fr) 164px; gap: 0.7rem; align-items: center; padding: 0.55rem 0.65rem; border: 1px solid var(--gray-00); border-radius: 8px; }
+.act-h { font-size: 0.7rem; font-weight: 700; color: var(--gray-300); border: none; padding-top: 0; padding-bottom: 0; }
+.act .what { font-weight: 600; font-size: 0.86rem; }
+.act .who { font-size: 0.82rem; padding: 0.15rem 0.4rem; justify-self: start; }
+.act .when { font-size: 0.8rem; color: var(--gray-400); }
+.src { font-size: 0.76rem; color: var(--gray-300); }
+.rec[data-mode] .x { opacity: 0.28; }
+.rec[data-mode="unit"] .x[data-hl~="unit"],
+.rec[data-mode="ev"] .x[data-hl~="ev"],
+.rec[data-mode="unk"] .x[data-hl~="unk"] { opacity: 1; box-shadow: 0 0 0 2px var(--green), 0 0 0 6px rgba(0,157,79,0.14); }
+
+/* Figure 6: decision flow */
+.flow-wrap { border: 1px solid var(--gray-100); border-radius: 14px; background: var(--paper); padding: 1.6rem 1.7rem 1.7rem; }
+.flow-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.flow-pick span { font-size: 0.85rem; font-weight: 600; color: var(--gray-400); margin-right: 0.3rem; }
+.pick-btn { font-size: 0.82rem; font-weight: 600; color: var(--gray-500); background: var(--gray-00); border: 1px solid var(--gray-100); border-radius: 999px; padding: 0.42rem 0.85rem; cursor: pointer; }
+.pick-btn:hover { border-color: var(--gray-300); }
+.pick-btn[aria-pressed="true"] { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
+.flow-text { margin: 1rem 0 1.4rem; padding: 0.9rem 1.1rem; border-radius: 10px; background: var(--gray-50); border-left: 4px solid var(--gray-200); font-size: 0.92rem; line-height: 1.55; color: var(--gray-500); min-height: 3.4rem; }
+.flow-text.on { border-left-color: var(--green); background: var(--green-pale); }
+.flow-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) 74px minmax(0, 1fr); align-items: center; }
+.f-node { border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.9rem; line-height: 1.45; transition: opacity .25s ease, box-shadow .25s ease, background .25s ease; }
+.f-start { grid-column: 1; background: var(--gray-500); color: #fff; font-weight: 600; }
+.f-q { grid-column: 1; background: var(--paper); border: 1.5px solid var(--gray-500); color: var(--ink); font-weight: 600; position: relative; padding-left: 2.6rem; }
+.f-q::before { content: '?'; position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%) rotate(45deg); width: 22px; height: 22px; background: var(--gray-500); color: #fff; font-size: 0; border-radius: 3px; }
+.f-q::after { content: '?'; position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); width: 22px; text-align: center; color: #fff; font-size: 0.78rem; font-weight: 700; }
+.f-out { grid-column: 3; font-size: 0.86rem; }
+.f-out b { display: block; font-size: 0.8rem; margin-bottom: 0.15rem; }
+.f-out.o-unk { border: 1.5px dashed var(--gray-300); color: var(--gray-500); background: var(--paper); }
+.f-out.o-hold { border: 1px solid var(--gray-200); background: var(--gray-00); color: var(--gray-500); }
+.f-out.o-stated { border: 1px solid var(--gray-200); background: var(--gray-00); color: var(--gray-500); }
+.f-out.o-self { border: 1.5px solid var(--green); background: var(--paper); color: var(--gray-500); }
+.f-out.o-self b { color: var(--green-deep); }
+.f-out.o-conf { grid-column: 1; background: var(--green-deep); color: #fff; border: 1px solid var(--green-deep); }
+.f-no { grid-column: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gray-400); font-size: 0.72rem; font-weight: 700; transition: opacity .25s ease, color .25s ease; }
+.f-no svg { width: 60px; height: 14px; }
+.f-yes { grid-column: 1; display: flex; align-items: center; gap: 0.5rem; height: 40px; padding-left: 1.4rem; color: var(--gray-400); font-size: 0.72rem; font-weight: 700; transition: opacity .25s ease, color .25s ease; }
+.f-yes svg { width: 14px; height: 34px; }
+.f-gap { grid-column: 2 / 4; }
+.f-foot { margin-top: 1.3rem; font-size: 0.84rem; color: var(--gray-400); }
+.flow-grid.tracing .f-node, .flow-grid.tracing .f-no, .flow-grid.tracing .f-yes { opacity: 0.25; }
+.flow-grid.tracing .on-path { opacity: 1; }
+.flow-grid.tracing .f-q.on-path { box-shadow: 0 0 0 3px rgba(0,157,79,0.22); border-color: var(--green-deep); }
+.flow-grid.tracing .f-out.on-path { box-shadow: 0 0 0 3px var(--green), 0 0 0 8px rgba(0,157,79,0.14); }
+.flow-grid.tracing .f-no.on-path, .flow-grid.tracing .f-yes.on-path { color: var(--green-deep); }
+
+/* Figure 7: swimlanes */
+.lanes { display: grid; grid-template-columns: 150px repeat(3, 1fr); gap: 0.7rem 1.5rem; }
+.ln-corner { }
+.ln-stage { padding: 0.2rem 0.2rem 0.6rem; border-bottom: 2px solid var(--ink); }
+.ln-stage b { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--ink); line-height: 1.2; }
+.ln-stage span { font-size: 0.8rem; color: var(--gray-400); }
+.ln-label { font-size: 0.82rem; font-weight: 700; color: var(--gray-500); display: flex; align-items: center; padding-right: 0.5rem; line-height: 1.3; }
+.ln-cell { position: relative; border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.86rem; line-height: 1.5; min-height: 100px; display: flex; flex-direction: column; justify-content: center; }
+.ln-cell .tag { display: none; font-size: 0.7rem; font-weight: 700; margin-bottom: 0.3rem; }
+.ln-dec { background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink); }
+.ln-dec::before { content: ''; position: absolute; top: -7px; left: 1rem; width: 12px; height: 12px; background: var(--ink); transform: rotate(45deg); }
+.ln-res { background: var(--green-pale); border: 1px solid var(--green-line); color: var(--gray-500); }
+.ln-fld { background: var(--gray-00); border: 1px solid var(--gray-100); color: var(--gray-500); }
+.ln-res.has-next::after {
+  content: ''; position: absolute; right: -1.35rem; top: 50%; width: 1.2rem; height: 14px; transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath d='M1 7h16M12 2l5 5-5 5' fill='none' stroke='%23009d4f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.ln-fld::before { content: ''; position: absolute; top: -0.7rem; left: 50%; width: 0; height: 0.7rem; border-left: 2px dotted var(--gray-300); }
+.mini-loop { display: grid; grid-template-columns: 1fr 26px 1fr; grid-template-rows: auto 20px auto; align-items: center; margin: 0.3rem 0 0.2rem; }
+.mini-loop .mc { background: var(--paper); border: 1px solid var(--green-line); border-radius: 6px; font-size: 0.78rem; font-weight: 600; text-align: center; padding: 0.35rem 0.3rem; color: var(--gray-500); }
+.mini-loop .ma { display: flex; justify-content: center; align-items: center; color: var(--green); }
+.mini-loop .ma svg { width: 16px; height: 16px; }
+.mini-cap { font-size: 0.78rem; color: var(--green-deep); font-weight: 600; margin-top: 0.4rem; text-align: center; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem; margin-top: 3.2rem; }
+.how h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.55rem; line-height: 1.25; }
+.how p { font-size: 0.93rem; line-height: 1.68; }
+.how p + p { margin-top: 0.8rem; }
+.how .fact { font-weight: 700; color: var(--green-deep); }
+
+/* Figure 8: Gantt */
+.gantt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--gray-100); border-radius: 14px; background: var(--paper); }
+.gantt { display: grid; grid-template-columns: 250px repeat(8, minmax(56px, 1fr)); min-width: 760px; padding: 1.2rem 1.4rem 1.3rem; row-gap: 0.4rem; }
+.g-mh { font-size: 0.75rem; font-weight: 700; color: var(--gray-400); text-align: center; padding-bottom: 0.45rem; border-bottom: 1px solid var(--gray-100); }
+.g-mh.first { text-align: left; }
+.g-label { font-size: 0.84rem; color: var(--gray-500); display: flex; align-items: center; padding-right: 0.8rem; line-height: 1.3; min-height: 32px; }
+.g-bar { height: 22px; align-self: center; border-radius: 5px; margin: 0 3px; }
+.g-res { background: var(--green); }
+.g-fld { background: var(--gray-400); }
+.g-ses { background: var(--gray-400); height: 22px; width: 22px; border-radius: 50%; justify-self: center; margin: 0; }
+.g-dec { align-self: center; justify-self: end; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); margin-right: -7px; }
+.g-stage { font-size: 0.72rem; font-weight: 700; color: var(--green-deep); padding: 0.3rem 0.4rem; border-radius: 5px; background: var(--green-pale); text-align: center; margin: 0.2rem 2px 0.4rem; }
+.scroll-hint { display: none; font-size: 0.78rem; color: var(--gray-400); margin-top: 0.6rem; }
+.g-legend { display: flex; flex-wrap: wrap; gap: 1.3rem; margin-top: 0.9rem; font-size: 0.8rem; color: var(--gray-400); }
+.g-legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.g-legend i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; }
+
+/* Deliverables */
+.deliv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.6rem; margin-top: 1rem; }
+.deliv > div { display: grid; grid-template-columns: 28px 1fr; gap: 0.9rem; padding: 1.15rem 0; border-bottom: 1px solid var(--gray-100); }
+.deliv svg { width: 22px; height: 22px; color: var(--green); margin-top: 0.15rem; }
+.deliv h4 { font-family: var(--serif); font-weight: 600; font-size: 1.08rem; color: var(--ink); line-height: 1.25; margin-bottom: 0.25rem; }
+.deliv p { font-size: 0.9rem; line-height: 1.58; color: var(--gray-400); }
+.outside { margin-top: 3rem; border: 1.5px dashed var(--gray-200); border-radius: 14px; padding: 1.7rem 1.9rem; }
+.outside h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.9rem; }
+.outside ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2.4rem; }
+.outside li { font-size: 0.9rem; line-height: 1.55; padding-left: 1.4rem; position: relative; color: var(--gray-500); }
+.outside li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 10px; height: 2px; background: var(--gray-300); }
+.outside li span { color: var(--gray-400); }
+
+/* Choices */
+.choices { margin-top: 1.6rem; border-top: 2px solid var(--ink); }
+.choice { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--gray-100); }
+.choice h4 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--ink); line-height: 1.25; }
+.choice p { font-size: 0.95rem; line-height: 1.62; max-width: 68ch; }
+.choice .opts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.choice .opts span { font-size: 0.76rem; font-weight: 600; color: var(--gray-500); background: var(--paper); border: 1px dashed var(--gray-200); border-radius: 999px; padding: 0.25rem 0.65rem; }
+.choices-close { margin-top: 1.8rem; font-weight: 600; color: var(--ink); }
+
+/* Figure 9: path */
+.path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: end; }
+.path-step { border-radius: 14px; padding: 1.5rem 1.4rem 1.4rem; display: flex; flex-direction: column; }
+.path-step:nth-child(1) { min-height: 330px; background: var(--paper); border: 1px solid var(--gray-100); }
+.path-step:nth-child(2) { min-height: 375px; background: var(--green-pale); border: 1px solid var(--green-line); }
+.path-step:nth-child(3) { min-height: 420px; background: var(--ink); color: #fff; }
+.path-step small { font-size: 0.78rem; font-weight: 700; margin-bottom: 0.5rem; }
+.path-step:nth-child(1) small { color: var(--gray-400); }
+.path-step:nth-child(2) small { color: var(--green-deep); }
+.path-step:nth-child(3) small { color: var(--green-bright); }
+.path-step h4 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.6rem; }
+.path-step p { font-size: 0.9rem; line-height: 1.58; }
+.path-step:nth-child(3) p { color: var(--gray-100); }
+.path-meta { margin-top: auto; padding-top: 1.2rem; display: grid; gap: 0.85rem; }
+.path-meta b { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--gray-400); }
+.path-step:nth-child(3) .path-meta b { color: var(--gray-200); }
+.path-meta span { font-family: var(--serif); font-size: 1rem; line-height: 1.38; display: block; }
+.path-q { margin-top: auto; padding-top: 1.2rem; }
+.path-q b { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.35rem; }
+.path-step:nth-child(1) .path-q b { color: var(--gray-200); }
+.path-step:nth-child(2) .path-q b, .path-step:nth-child(3) .path-q b { color: var(--gray-400); }
+.path-q span { font-family: var(--serif); font-size: 1.02rem; line-height: 1.38; display: block; }
+.path-note { margin-top: 1.8rem; }
+
+/* Why Gallup */
+.why { background: var(--ink); color: #fff; padding: 5.25rem 0; }
+.why h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.95rem, 3.6vw, 2.7rem); line-height: 1.12; color: #fff; max-width: 22ch; margin-bottom: 1.4rem; }
+.why h2::before { content: ''; display: block; width: 44px; height: 4px; background: var(--green-bright); margin-bottom: 1.3rem; }
+.why .lead { color: var(--gray-100); max-width: 66ch; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 2.6rem; border-top: 1px solid rgba(255,255,255,0.22); }
+.why-grid > div { padding: 1.4rem 1.6rem 0 0; }
+.why-grid > div + div { padding-left: 1.6rem; border-left: 1px solid rgba(255,255,255,0.16); }
+.why-grid h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: #fff; margin-bottom: 0.5rem; }
+.why-grid p { font-size: 0.92rem; line-height: 1.65; color: var(--gray-200); }
+
+/* Footer */
+.footer { padding: 3rem 0 3.4rem; border-top: 1px solid var(--gray-100); }
+.foot-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+.foot-contact b { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); }
+.foot-contact span { display: block; font-size: 0.9rem; color: var(--gray-400); }
+.foot-contact a { font-size: 0.95rem; font-weight: 600; display: inline-block; margin-top: 0.5rem; }
+.sources h4 { font-size: 0.82rem; font-weight: 700; color: var(--gray-500); margin-bottom: 0.5rem; }
+.sources ol { padding-left: 1.1rem; }
+.sources li { font-size: 0.8rem; line-height: 1.55; color: var(--gray-400); margin-bottom: 0.3rem; }
+.legal { margin-top: 2.2rem; font-size: 0.76rem; color: var(--gray-300); line-height: 1.6; }
+.legal .mark-gallup { font-size: 0.82rem; display: block; margin-bottom: 0.6rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .head-nav { display: none; }
+  .head-title { margin-right: auto; }
+}
+@media (max-width: 1040px) {
+  .exist { grid-template-columns: repeat(2, 1fr); border-top: none; }
+  .exist > div, .exist > div + div { padding: 1rem 0 1rem; border-left: none; border-top: 1px solid var(--gray-100); }
+  .exist > div:nth-child(even) { padding-left: 1.2rem; border-left: 1px solid var(--gray-100); }
+  .principles { grid-template-columns: 1fr 1fr; }
+  .principles > div, .principles > div + div { padding: 1.2rem 1.2rem 1.2rem 0; border-left: none; border-bottom: 1px solid var(--gray-100); }
+  .principles > div:nth-child(even) { padding-left: 1.2rem; border-left: 1px solid var(--gray-100); }
+  .arch { grid-template-columns: 1fr; gap: 0; }
+  .arch-arrow { height: 36px; }
+  .arch-arrow svg { transform: rotate(90deg); }
+  .explorer { grid-template-columns: 1fr; }
+  .ex-controls { position: static; }
+  .how { grid-template-columns: 1fr; gap: 1.8rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-grid > div, .why-grid > div + div { padding: 1.3rem 0; border-left: none; border-bottom: 1px solid rgba(255,255,255,0.16); }
+}
+@media (max-width: 900px) {
+  .compare, .pair, .testq { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 1fr; gap: 0.9rem; padding: 1.2rem 1.2rem; }
+  .layer-up { padding-left: 1.2rem; }
+  .tier { grid-template-columns: 1fr; gap: 0.9rem; }
+  .lanes { grid-template-columns: 1fr; gap: 0.55rem; }
+  .ln-corner, .ln-label { display: none; }
+  .ln-cell .tag { display: block; }
+  .ln-dec .tag { color: var(--ink); }
+  .ln-res .tag { color: var(--green-deep); }
+  .ln-fld .tag { color: var(--gray-400); }
+  .ln-res.has-next::after, .ln-fld::before { display: none; }
+  .ln-stage { margin-top: 1.2rem; }
+  .ln-stage.s1 { order: 1; margin-top: 0; } .c-d1 { order: 2; } .c-r1 { order: 3; } .c-f1 { order: 4; }
+  .ln-stage.s2 { order: 5; } .c-d2 { order: 6; } .c-r2 { order: 7; } .c-f2 { order: 8; }
+  .ln-stage.s3 { order: 9; } .c-d3 { order: 10; } .c-r3 { order: 11; } .c-f3 { order: 12; }
+  .ln-cell { min-height: 0; }
+  .ln-dec::before { display: none; }
+  .path { grid-template-columns: 1fr; }
+  .path-step:nth-child(n) { min-height: 0; }
+  .deliv, .spec { grid-template-columns: 1fr; }
+  .outside ul { grid-template-columns: 1fr; }
+  .choice { grid-template-columns: 1fr; gap: 0.5rem; }
+  .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 1.2rem; }
+  body { font-size: 16px; }
+  .head-row { height: 56px; gap: 0.8rem; }
+  .head-title { font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; }
+  .btn-print span { display: none; }
+  .head-divider { display: none; }
+  .hero { padding: 3rem 0 2.5rem; }
+  .hero-meta { grid-template-columns: 1fr 1fr; gap: 0.9rem 1.5rem; }
+  .block, .why { padding: 3.6rem 0; }
+  .exist { grid-template-columns: 1fr; }
+  .exist > div:nth-child(even) { padding-left: 0; border-left: none; }
+  .principles { grid-template-columns: 1fr; }
+  .principles > div:nth-child(even) { padding-left: 0; border-left: none; }
+  .stairs { grid-template-columns: 1fr; }
+  .stairs li:nth-child(n) { min-height: 0; }
+  .stairs li:nth-child(2) { margin-left: 0.8rem; }
+  .stairs li:nth-child(3) { margin-left: 1.6rem; }
+  .stairs li:nth-child(4) { margin-left: 2.4rem; }
+  .cmp-panel, .flow-wrap { padding: 1.3rem 1.1rem; }
+  .loop { grid-template-columns: 1fr 34px 1fr; }
+  .loop-cell { font-size: 0.82rem; padding: 0.7rem; min-height: 104px; }
+  .statement { padding: 1.5rem 1.3rem; }
+  .statement p { font-size: 1.06rem; }
+  .rec-row { grid-template-columns: 1fr; gap: 0.45rem; padding: 0.9rem 1.1rem; }
+  .rec-head { padding: 1.1rem; flex-direction: column; gap: 0.6rem; }
+  .act { grid-template-columns: 1fr auto; gap: 0.25rem 0.6rem; }
+  .act .what { grid-column: 1 / -1; }
+  .act-h { display: none; }
+  .flow-grid { grid-template-columns: 1fr; }
+  .f-start, .f-q, .f-out, .f-out.o-conf, .f-no, .f-yes, .f-gap { grid-column: 1; }
+  .f-no { flex-direction: row; justify-content: flex-start; gap: 0.4rem; padding: 0.35rem 0 0.35rem 1.4rem; }
+  .f-no svg { display: none; }
+  .f-no span, .f-yes span { text-transform: lowercase; }
+  .f-no span::before, .f-yes span::before { content: 'If '; text-transform: none; }
+  .gantt { grid-template-columns: 168px repeat(8, minmax(54px, 1fr)); min-width: 620px; padding: 1rem 1rem 1.1rem; }
+  .g-label { font-size: 0.78rem; }
+  .scroll-hint { display: block; }
+  .f-out:not(.o-conf) { margin-left: 1.4rem; }
+  .f-gap { display: none; }
+  .testq > div { padding: 1.3rem 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #midVis circle, .x, .f-node, .f-no, .f-yes { transition: none !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  @page { margin: 0.6in; }
+  html { scroll-padding-top: 0; }
+  body { font-size: 11pt; }
+  .site-header, .btn-print, .flow-pick, .lens-btns { display: none !important; }
+  .hero { padding: 0 0 1.5rem; }
+  .block, .why { padding: 1.6rem 0; }
+  .block.tint, .tier-mid, .cmp-maint, .arch-core, .testq .yes, .ln-res, .ln-fld, .g-res, .g-fld, .g-ses, .g-dec, .g-stage,
+  .why, .path-step, .ev, .unit.parent, .f-start, .f-out.o-conf, .stairs li, .lens-explain, .statement { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fig, .cmp-panel, .arch-col, .rec, .flow-wrap, .gantt-scroll, .path-step, .choice, .deliv > div, .spec > div, .outside, .testq, .lanes { break-inside: avoid; }
+  .ex-controls { position: static; }
+  .explorer { grid-template-columns: 1fr; }
+  .gantt-scroll { overflow: visible; }
+  .gantt { min-width: 0; }
+  .rec[data-mode] .x { opacity: 1; box-shadow: none; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 2.8v4h-4M5.8 21.2v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap head-row">
+    <div class="mark-gallup">GALLUP</div>
+    <div class="head-divider"></div>
+    <div class="head-title">Mapping the Missing Middle</div>
+    <nav class="head-nav" aria-label="Sections">
+      <a href="#context">Context</a>
+      <a href="#need">Need</a>
+      <a href="#endgoal">End goal</a>
+      <a href="#proposal">Proposal</a>
+      <a href="#framework">Framework</a>
+      <a href="#approach">Approach</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#choices">Choices</a>
+      <a href="#next">Next</a>
+    </nav>
+    <button class="btn-print" type="button" id="printBtn" aria-label="Save as PDF">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Save as PDF</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Mapping the Missing Middle</h1>
+    <p class="hero-sub">Phase I: A shared framework for understanding civil society organizations</p>
+    <p class="hero-lede">Americans’ views are measured continuously, and institutions and elites are studied closely. The organizations in between, where people organize and resources move, are cataloged in registries but rarely described in depth: what they do, where, and how that changes. That picture usually comes from one-off studies that use different definitions and age quickly. Gallup proposes a first phase to develop and test a shared framework for describing those organizations: who they are, what they do, where they work, how they operate, and how their activity changes over time.</p>
+    <dl class="hero-meta">
+      <div><dt>Prepared for</dt><dd>Rob Griffin</dd></div>
+      <div><dt>Prepared by</dt><dd>Gallup</dd></div>
+      <div><dt>Date</dt><dd>December 2026</dd></div>
+    </dl>
+
+    <figure class="fig" aria-labelledby="cap1">
+      <div class="tiers">
+        <div class="tier">
+          <div><h3>Institutions and elites</h3><p>Studied closely through expert indices, elite surveys, and official records.</p></div>
+          <svg class="tier-vis" viewBox="0 0 640 80" aria-hidden="true" focusable="false"><line x1="30" y1="40" x2="610" y2="40" stroke="#cfd2d3" stroke-width="1.5"/><rect x="49" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="123" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="197" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="271" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="345" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="419" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="493" y="29" width="22" height="22" rx="3" fill="#53575a"/><rect x="567" y="29" width="22" height="22" rx="3" fill="#53575a"/></svg>
+        </div>
+        <div class="tier tier-mid">
+          <div><h3>Organizations</h3><p>Where people organize and resources move. Cataloged in registries, but what they do is described mostly in one-off studies.</p></div>
+          <svg class="tier-vis" id="midVis" viewBox="0 0 640 110" aria-hidden="true" focusable="false"><circle cx="69.5" cy="38.0" r="6" fill="#00754a" data-sx="212.2" data-sy="23.6"/><circle cx="86.5" cy="38.0" r="6" fill="#00754a" data-sx="412.4" data-sy="16.5"/><circle cx="103.5" cy="38.0" r="6" fill="#00754a" data-sx="342.0" data-sy="42.9"/><circle cx="120.5" cy="38.0" r="6" fill="#00754a" data-sx="49.5" data-sy="55.7"/><circle cx="69.5" cy="55.0" r="6" fill="#00754a" data-sx="36.9" data-sy="49.0"/><circle cx="86.5" cy="55.0" r="6" fill="#00754a" data-sx="56.8" data-sy="18.2"/><circle cx="103.5" cy="55.0" r="6" fill="#00754a" data-sx="273.8" data-sy="84.4"/><circle cx="120.5" cy="55.0" r="6" fill="#00754a" data-sx="89.8" data-sy="30.1"/><circle cx="69.5" cy="72.0" r="6" fill="#00754a" data-sx="398.0" data-sy="95.3"/><circle cx="86.5" cy="72.0" r="6" fill="#00754a" data-sx="367.2" data-sy="45.7"/><circle cx="103.5" cy="72.0" r="6" fill="#00754a" data-sx="611.5" data-sy="14.2"/><circle cx="120.5" cy="72.0" r="6" fill="#00754a" data-sx="539.4" data-sy="36.1"/><circle cx="216.0" cy="46.5" r="6" fill="#009d4f" data-sx="102.3" data-sy="20.6"/><circle cx="233.0" cy="46.5" r="6" fill="#009d4f" data-sx="202.8" data-sy="83.5"/><circle cx="250.0" cy="46.5" r="6" fill="#009d4f" data-sx="124.6" data-sy="62.3"/><circle cx="267.0" cy="46.5" r="6" fill="#009d4f" data-sx="405.0" data-sy="43.5"/><circle cx="284.0" cy="46.5" r="6" fill="#009d4f" data-sx="349.2" data-sy="15.7"/><circle cx="216.0" cy="63.5" r="6" fill="#009d4f" data-sx="50.5" data-sy="28.5"/><circle cx="233.0" cy="63.5" r="6" fill="#009d4f" data-sx="430.4" data-sy="48.5"/><circle cx="250.0" cy="63.5" r="6" fill="#009d4f" data-sx="206.3" data-sy="62.7"/><circle cx="267.0" cy="63.5" r="6" fill="#009d4f" data-sx="291.3" data-sy="37.0"/><circle cx="284.0" cy="63.5" r="6" fill="#009d4f" data-sx="500.2" data-sy="72.9"/><circle cx="379.5" cy="38.0" r="6" fill="#24272a" data-sx="163.4" data-sy="61.7"/><circle cx="396.5" cy="38.0" r="6" fill="#24272a" data-sx="335.4" data-sy="88.8"/><circle cx="413.5" cy="38.0" r="6" fill="#24272a" data-sx="460.4" data-sy="35.9"/><circle cx="430.5" cy="38.0" r="6" fill="#24272a" data-sx="613.9" data-sy="20.6"/><circle cx="379.5" cy="55.0" r="6" fill="#24272a" data-sx="269.9" data-sy="78.1"/><circle cx="396.5" cy="55.0" r="6" fill="#24272a" data-sx="107.0" data-sy="54.0"/><circle cx="413.5" cy="55.0" r="6" fill="#24272a" data-sx="38.0" data-sy="70.1"/><circle cx="430.5" cy="55.0" r="6" fill="#24272a" data-sx="481.9" data-sy="61.6"/><circle cx="379.5" cy="72.0" r="6" fill="#24272a" data-sx="549.8" data-sy="38.2"/><circle cx="396.5" cy="72.0" r="6" fill="#24272a" data-sx="439.5" data-sy="63.5"/><circle cx="529.5" cy="46.5" r="6" fill="#878a8b" data-sx="368.9" data-sy="51.1"/><circle cx="546.5" cy="46.5" r="6" fill="#878a8b" data-sx="528.1" data-sy="95.0"/><circle cx="563.5" cy="46.5" r="6" fill="#878a8b" data-sx="304.1" data-sy="69.8"/><circle cx="580.5" cy="46.5" r="6" fill="#878a8b" data-sx="51.1" data-sy="73.1"/><circle cx="529.5" cy="63.5" r="6" fill="#878a8b" data-sx="410.0" data-sy="99.4"/><circle cx="546.5" cy="63.5" r="6" fill="#878a8b" data-sx="517.0" data-sy="35.6"/><circle cx="563.5" cy="63.5" r="6" fill="#878a8b" data-sx="250.1" data-sy="70.2"/><circle cx="580.5" cy="63.5" r="6" fill="#878a8b" data-sx="27.8" data-sy="51.6"/></svg>
+        </div>
+        <div class="tier">
+          <div><h3>The public</h3><p>Measured continuously. Gallup has tracked Americans’ confidence in major institutions since 1973.</p></div>
+          <svg class="tier-vis" viewBox="0 0 640 80" aria-hidden="true" focusable="false"><circle cx="14.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="27.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="41.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="54.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="68.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="82.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="95.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="109.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="122.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="136.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="150.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="163.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="177.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="190.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="204.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="218.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="231.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="245.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="258.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="272.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="286.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="299.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="313.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="326.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="340.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="354.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="367.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="381.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="394.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="408.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="422.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="435.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="449.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="462.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="476.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="490.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="503.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="517.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="530.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="544.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="558.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="571.6" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="585.2" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="598.8" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="612.4" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="626.0" cy="19.0" r="3" fill="#b0b3b2"/><circle cx="14.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="27.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="41.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="54.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="68.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="82.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="95.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="109.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="122.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="136.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="150.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="163.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="177.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="190.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="204.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="218.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="231.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="245.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="258.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="272.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="286.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="299.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="313.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="326.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="340.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="354.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="367.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="381.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="394.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="408.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="422.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="435.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="449.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="462.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="476.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="490.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="503.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="517.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="530.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="544.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="558.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="571.6" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="585.2" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="598.8" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="612.4" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="626.0" cy="33.0" r="3" fill="#b0b3b2"/><circle cx="14.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="27.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="41.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="54.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="68.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="82.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="95.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="109.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="122.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="136.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="150.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="163.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="177.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="190.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="204.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="218.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="231.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="245.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="258.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="272.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="286.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="299.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="313.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="326.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="340.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="354.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="367.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="381.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="394.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="408.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="422.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="435.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="449.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="462.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="476.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="490.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="503.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="517.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="530.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="544.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="558.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="571.6" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="585.2" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="598.8" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="612.4" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="626.0" cy="47.0" r="3" fill="#b0b3b2"/><circle cx="14.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="27.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="41.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="54.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="68.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="82.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="95.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="109.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="122.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="136.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="150.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="163.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="177.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="190.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="204.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="218.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="231.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="245.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="258.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="272.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="286.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="299.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="313.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="326.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="340.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="354.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="367.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="381.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="394.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="408.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="422.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="435.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="449.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="462.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="476.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="490.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="503.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="517.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="530.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="544.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="558.0" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="571.6" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="585.2" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="598.8" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="612.4" cy="61.0" r="3" fill="#b0b3b2"/><circle cx="626.0" cy="61.0" r="3" fill="#b0b3b2"/></svg>
+        </div>
+      </div>
+      <figcaption class="fig-cap" id="cap1"><b>Figure 1.</b> The missing middle. Phase I aims to give the organizational layer a consistent structure that can be maintained over time. Illustrative.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= CONTEXT ================= -->
+<section class="block" id="context">
+  <div class="wrap">
+    <h2>Why the middle layer matters</h2>
+    <div class="read">
+      <p class="lead">Much of American public life runs through organizations: nonprofits, associations, local chapters, coalitions, and the funders that support them. Candid counts more than 1.9 million registered nonprofits in the United States, before counting the chapters, coalitions, and informal groups that never appear in registration records. Giving USA estimates that charitable giving in the United States reached $617.2 billion in 2025, including $117.15 billion from foundations.</p>
+      <p>The two ends of the system receive sustained attention. The public is surveyed continuously, and institutions and elites are examined through expert assessments, interviews, and official records. The layer in between, where people organize and where money and effort are channeled, is understood far less systematically. What is known about its activity tends to come from studies commissioned by one organization at a time, built for its purposes, and rarely maintained.</p>
+      <p>The field already has valuable resources to build on, and Phase I would build on them rather than replace them.</p>
+    </div>
+
+    <div class="exist" role="list" aria-label="Existing resources Phase I would build on">
+      <div role="listitem"><h4>National Taxonomy of Exempt Entities</h4><p>The standard classification of registered nonprofits by primary purpose, developed by the National Center for Charitable Statistics and used by the IRS.</p></div>
+      <div role="listitem"><h4>Candid’s Philanthropy Classification System</h4><p>A taxonomy that expanded on NTEE to describe subjects, populations, support strategies, transaction types, and organization types.</p></div>
+      <div role="listitem"><h4>Public filings</h4><p>IRS Form 990 records that report finances, governance, and program descriptions for many registered organizations.</p></div>
+      <div role="listitem"><h4>Expert-coded measures</h4><p>Assessments such as V&#8209;Dem’s indicators of civil society, which evaluate countries rather than individual organizations.</p></div>
+      <div role="listitem"><h4>Commissioned landscapes</h4><p>Field and regional maps produced for individual funders, often rich in local knowledge.</p></div>
+    </div>
+    <div class="read exist-close">
+      <p>These resources describe who organizations are, what they were established to do, and how grants move among them. Phase I concentrates on a complementary question: what organizations in a given field are doing, where, by what means, and how that is changing, with each description tied to its evidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE NEED ================= -->
+<section class="block tint" id="need">
+  <div class="wrap">
+    <h2>The question funders keep returning to</h2>
+    <div class="read">
+      <p class="lead">The practical need is concrete. A funder considering work in a particular state may need to know which organizations there use a given approach, and whether that approach has become more or less common over time. The object of measurement is the organization and what it does, not only the views of the people who work there.</p>
+    </div>
+    <p class="pull">Given an area in which I want to work or fund, what organizations and approaches exist, and what evidence do we have about them?</p>
+    <div class="read">
+      <p>Today that question is usually answered by commissioning a new landscape study. Each is organized around one funder’s strategy and definitions, and each is soon seen as outdated, so the next funder begins again. As a result the field rarely gets past the first rung of the ladder: identifying who is doing the work. A maintained resource, refreshed on a known schedule and built on shared definitions, would let each new question build on the last.</p>
+    </div>
+
+    <figure class="fig" aria-labelledby="cap2">
+      <div class="compare">
+        <div class="cmp-panel">
+          <h3>How landscapes are produced today</h3>
+          <div class="loop" role="list" aria-label="The landscape cycle">
+            <div class="loop-cell" role="listitem" style="grid-column:1;grid-row:1">A funder commissions a landscape study</div>
+            <div class="loop-ar" style="grid-column:2;grid-row:1" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+            <div class="loop-cell" role="listitem" style="grid-column:3;grid-row:1">Built around that funder’s strategy and definitions</div>
+            <div class="loop-ar" style="grid-column:3;grid-row:2" aria-hidden="true"><svg style="transform:rotate(90deg)"><use href="#i-arrow"/></svg></div>
+            <div class="loop-cell" role="listitem" style="grid-column:3;grid-row:3">Published once and rarely maintained</div>
+            <div class="loop-ar" style="grid-column:2;grid-row:3" aria-hidden="true"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></div>
+            <div class="loop-cell" role="listitem" style="grid-column:1;grid-row:3">Seen as outdated within a year or two</div>
+            <div class="loop-ar" style="grid-column:1;grid-row:2" aria-hidden="true"><svg style="transform:rotate(270deg)"><use href="#i-arrow"/></svg></div>
+            <div class="loop-hub" style="grid-column:2;grid-row:2" aria-hidden="true"><svg><use href="#i-repeat"/></svg></div>
+          </div>
+          <p class="loop-foot">Each new funder begins the cycle again, with new definitions.</p>
+        </div>
+        <div class="cmp-panel cmp-maint">
+          <h3>What a maintained resource would allow</h3>
+          <ol class="stairs">
+            <li><b>Shared definitions</b><span>A common way to describe organizations and their activities</span></li>
+            <li><b>Maintained records</b><span>Each organization described once and updated as evidence changes</span></li>
+            <li><b>A known schedule</b><span>Users can count on the resource being current next year</span></li>
+            <li><b>Questions that build</b><span>Each new question starts from prior work rather than from scratch</span></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption class="fig-cap" id="cap2"><b>Figure 2.</b> One-off landscapes compared with a maintained resource.</figcaption>
+    </figure>
+
+    <div class="pair">
+      <div>
+        <h3>Shared definitions, many lenses</h3>
+        <p>Funders and organizations will not adopt a single theory of change, and they should not have to. The framework would establish a common descriptive core while leaving room for different ways of analyzing the same evidence: by issue, function, tactic, geography, or relationship.</p>
+      </div>
+      <div>
+        <h3>Useful, not only available</h3>
+        <p>Good information does not create demand on its own, and a resource of this kind is only worth maintaining if enough people rely on it. Phase I would show how the framework answers questions people recognize, and test whether demand is broad enough to justify a larger build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= END GOAL ================= -->
+<section class="block" id="endgoal">
+  <div class="wrap">
+    <h2>What the finished resource would&nbsp;be</h2>
+    <div class="read">
+      <p class="lead">The long-term aim is a maintained resource that helps funders, and others who work with civil society, understand the part of the organizational layer that matters to them. It would have three layers, each depending on the one beneath it.</p>
+    </div>
+
+    <figure class="fig" aria-labelledby="cap3">
+      <div class="layers">
+        <div class="layer">
+          <div class="layer-name"><h3>Access</h3><p>A way for users to ask about the part of the landscape that interests them</p></div>
+          <ul class="chiprow">
+            <li>Published briefs</li>
+            <li>Analyst-run queries</li>
+            <li>A self-serve query tool</li>
+          </ul>
+          <div class="layer-st"><span class="st st-test">Tested in Phase I</span><p>Priority questions answered from test records; the right form chosen based on demand</p></div>
+        </div>
+        <div class="layer-up" aria-hidden="true"><svg><use href="#i-arrow"/></svg><span>Queried and summarized</span></div>
+        <div class="layer build">
+          <div class="layer-name"><h3>Framework</h3><p>Definitions and tags that make the evidence usable for tracking trends and running analysis</p></div>
+          <ul class="chiprow">
+            <li>Identity and structure</li>
+            <li>Issue areas and objectives</li>
+            <li>Functions and roles</li>
+            <li>Tactics and activities</li>
+            <li>Geography and scope</li>
+            <li>Resources and relationships</li>
+            <li>Time and change</li>
+            <li>Evidence and uncertainty</li>
+          </ul>
+          <div class="layer-st"><span class="st st-build">Built in Phase I</span><p>Developed, applied to real organizations, and revised in two rounds</p></div>
+        </div>
+        <div class="layer-up" aria-hidden="true"><svg><use href="#i-arrow"/></svg><span>Tagged and structured</span></div>
+        <div class="layer">
+          <div class="layer-name"><h3>Evidence base</h3><p>As comprehensive a collection of public information on organizations as the evidence allows, maintained over time</p></div>
+          <ul class="chiprow">
+            <li>Registries such as IRS and Candid records</li>
+            <li>Websites and newsletters</li>
+            <li>Reports and public filings</li>
+            <li>Social media channels</li>
+            <li>News coverage</li>
+            <li>Field experts and local informants</li>
+          </ul>
+          <div class="layer-st"><span class="st st-test">Tested in Phase I</span><p>Assembled for one field, with coverage and visibility measured</p></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap" id="cap3"><b>Figure 3.</b> The three layers of a finished resource. Phase I builds the framework and tests the other two layers at small scale, so later decisions about scope and investment rest on evidence rather than assumption.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PROPOSAL ================= -->
+<section class="block" id="proposal">
+  <div class="wrap">
+    <h2>Phase I: develop and test a shared framework</h2>
+    <div class="statement">
+      <p>Gallup proposes an initial research and development phase to establish a practical, shared framework for describing civil society organizations and the activities they undertake. The framework would provide consistent definitions and indicators for organizations’ areas of focus, functions, tactics, geographic reach, and relationships, while allowing different users to apply their own analytical questions.</p>
+      <p>Through focused stakeholder research, structured working sessions, and application to a bounded set of real organizations, Gallup would develop and test the framework, establish standards for supporting evidence, assess who would use the resource and how it could be sustained, and outline build options sized to that demand. The framework would have value on its own as a shared resource and would provide the foundation for a maintained organizational landscape, whether implemented through human research, AI-assisted classification, or a combination of methods.</p>
+    </div>
+    <p class="define"><b>Civil society organizations,</b> as used here, include registered nonprofits, associations, local chapters, coalitions, and fiscally sponsored initiatives through which people act together on shared concerns. Where exactly that boundary should sit is one of the questions Phase I would test.</p>
+
+    <div class="principles">
+      <div><h4>Broad in design, bounded in testing</h4><p>Built with philanthropy’s wider needs in mind, then tested in one field, covering national organizations alongside one or two place-based slices.</p></div>
+      <div><h4>A common core with room for many lenses</h4><p>Consistent definitions and evidence standards that support different analytical questions rather than a single view of the field.</p></div>
+      <div><h4>Open about implementation</h4><p>Designed to be applied through human research, AI-assisted classification, or both, with Phase I testing which works where.</p></div>
+      <div><h4>Built to be used</h4><p>Judged by whether it answers recognizable questions for the people who would rely on it, and whether enough of them would.</p></div>
+    </div>
+
+
+    <div class="testq">
+      <div class="yes"><small>The two questions Phase I answers</small><p>Can a useful, credible, repeatable description of this organizational space be built?</p><p>Who would use it, and who would sustain it?</p></div>
+      <div class="no"><small>What Phase I measures rather than promises</small><p>How close to comprehensive the evidence can get.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FRAMEWORK ================= -->
+<section class="block tint" id="framework">
+  <div class="wrap">
+    <h2>What the framework would contain</h2>
+    <div class="read">
+      <p class="lead">Framework development here means more than a conceptual model. Phase I would produce definitions, data fields, coding rules, evidence standards, and worked examples that another research team could apply consistently. The structure below is a starting point for development and testing, not a settled taxonomy.</p>
+    </div>
+
+    <figure class="fig" aria-labelledby="cap4">
+      <div class="spec">
+        <div><h4>Organizational identity and structure</h4><p>What counts as an organization; how to distinguish independent entities, local chapters, affiliates, programs, and fiscally sponsored initiatives; and how each receives a consistent identifier.</p></div>
+        <div><h4>Issue areas and stated objectives</h4><p>The subjects an organization addresses and what it says it is trying to accomplish, allowing multiple classifications rather than forcing one label.</p></div>
+        <div><h4>Functions and roles</h4><p>The role an organization plays in its field, such as research, service provision, organizing, advocacy, funding, or coordination. These categories are illustrative and would be tested.</p></div>
+        <div><h4>Tactics and activities</h4><p>The specific methods an organization uses, defined so that a stated intention is distinguished from a documented activity.</p></div>
+        <div><h4>Geography and scope</h4><p>Where an organization is based, where it operates, whether its scope is local, state, multistate, or national, and which level of government or institution it seeks to influence. Headquarters location does not stand in for operating geography, and national policy work is not tied to a place.</p></div>
+        <div><h4>Resources and relationships</h4><p>Funding, partnerships, coalition memberships, and affiliations, where supporting information is available.</p></div>
+        <div><h4>Time and change</h4><p>When an activity occurred, when a source was published or collected, and how changes in classification are recorded.</p></div>
+        <div><h4>Evidence and uncertainty</h4><p>The source behind each classification, whether it is self-reported or independently documented, the coder’s confidence, and what remains unknown.</p></div>
+      </div>
+      <figcaption class="fig-cap" id="cap4"><b>Figure 4.</b> Proposed framework components, to be developed and tested in Phase I. Where possible, records would link to identifiers and codes the field already uses, such as EINs and NTEE classifications.</figcaption>
+    </figure>
+
+    <h3 class="sub">Three distinctions that make the record credible</h3>
+    <div class="read">
+      <p>Most of the framework’s credibility rests on three design choices: separating an organization from the activities of its parts, separating what organizations say from what the evidence shows, and separating missing information from absence of activity. The illustrative record below shows each one at work.</p>
+    </div>
+
+    <figure class="fig" aria-labelledby="cap5">
+      <div class="explorer">
+        <div class="ex-controls">
+          <h3>Explore a record</h3>
+          <p>Select a distinction to see how the record handles it.</p>
+          <div class="lens-btns" role="group" aria-label="Distinctions">
+            <button type="button" class="lens-btn" data-mode="unit" aria-pressed="false">Organization or activity <span class="dot" aria-hidden="true"></span></button>
+            <button type="button" class="lens-btn" data-mode="ev" aria-pressed="false">Stated or documented <span class="dot" aria-hidden="true"></span></button>
+            <button type="button" class="lens-btn" data-mode="unk" aria-pressed="false">Unknown or absent <span class="dot" aria-hidden="true"></span></button>
+          </div>
+          <div class="lens-explain" id="lensExplain" aria-live="polite">
+            <b>A record built from evidence</b>
+            Every entry in the record carries its source, the date it was collected, and an evidence level. Select a distinction above to see the rule behind it.
+          </div>
+          <div class="legend" aria-label="Evidence levels">
+            <div><span class="ev ev-conf">Documented, confirmed</span> Independent source confirms it took place</div>
+            <div><span class="ev ev-self">Documented, self-reported</span> The organization’s own dated account</div>
+            <div><span class="ev ev-stated">Stated</span> An aim or self-description</div>
+            <div><span class="ev ev-unk">Not observed</span> No public source found</div>
+          </div>
+        </div>
+
+        <div class="rec" id="rec">
+          <div class="rec-head">
+            <div><div class="rec-name">Organization A</div><div class="rec-sub">Regional civic participation organization</div></div>
+            <span class="rec-flag">Fictional example</span>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Identity and structure</div>
+            <div class="rec-v">
+              <span class="x unit parent" data-hl="unit">Organization A, independent nonprofit</span>
+              <span class="x unit" data-hl="unit">North County chapter</span>
+              <span class="x unit" data-hl="unit">South County chapter</span>
+              <span class="x unit" data-hl="unit">Youth Civic Project, fiscally sponsored</span>
+            </div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Issue areas and objectives</div>
+            <div class="rec-v stack">
+              <div class="line"><span class="x unit">Voting access</span><span class="x unit">Civic education</span></div>
+              <div class="line"><span class="x">Objective: increase turnout in local elections</span><span class="x ev ev-stated" data-hl="ev">Stated</span><span class="x src">Mission page</span></div>
+            </div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Functions and roles</div>
+            <div class="rec-v"><span class="x unit">Organizing</span><span class="x unit">Service provision</span><span class="x unit">Coordination</span></div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Tactics and activities</div>
+            <div class="rec-v stack">
+              <div class="acts">
+                <div class="act act-h" aria-hidden="true"><span>Activity</span><span>Carried out by</span><span>When</span><span>Evidence</span></div>
+                <div class="act">
+                  <span class="x what">Voter registration events</span>
+                  <span class="x who" data-hl="unit">North County chapter</span>
+                  <span class="x when">Spring 2026</span>
+                  <span class="x" data-hl="ev"><span class="ev ev-conf">Documented, confirmed</span><br><span class="src">Local news report</span></span>
+                </div>
+                <div class="act">
+                  <span class="x what">Candidate forums</span>
+                  <span class="x who" data-hl="unit">Organization A</span>
+                  <span class="x when">Fall 2025</span>
+                  <span class="x" data-hl="ev"><span class="ev ev-self">Documented, self-reported</span><br><span class="src">Newsletter</span></span>
+                </div>
+                <div class="act">
+                  <span class="x what">County budget advocacy</span>
+                  <span class="x who" data-hl="unit">Organization A</span>
+                  <span class="x when">No date given</span>
+                  <span class="x" data-hl="ev"><span class="ev ev-stated">Stated</span><br><span class="src">Mission page</span></span>
+                </div>
+                <div class="act">
+                  <span class="x what">Civics workshops in schools</span>
+                  <span class="x who" data-hl="unit">Youth Civic Project</span>
+                  <span class="x when">2025 to 2026 school year</span>
+                  <span class="x" data-hl="ev"><span class="ev ev-self">Documented, self-reported</span><br><span class="src">Annual report</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Geography</div>
+            <div class="rec-v stack">
+              <div class="line"><span class="x">Based in a mid-sized city</span></div>
+              <div class="line"><span class="x">Operates in North and South counties</span><span class="x ev ev-conf" data-hl="ev">Documented, confirmed</span></div>
+              <div class="line"><span class="x">Seeks to influence county and state policy</span><span class="x ev ev-stated" data-hl="ev">Stated</span><span class="x src">Mission page</span></div>
+              <div class="line"><span class="x" data-hl="unk">East County, listed as a service area</span><span class="x ev ev-unk" data-hl="unk ev">Not observed in public sources</span><span class="x src" data-hl="unk">Flagged for local review</span></div>
+            </div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Resources and relationships</div>
+            <div class="rec-v stack">
+              <div class="line"><span class="x">Member of a statewide voting coalition</span><span class="x ev ev-conf" data-hl="ev">Documented, confirmed</span></div>
+              <div class="line"><span class="x">Funders named in annual report</span><span class="x ev ev-self" data-hl="ev">Documented, self-reported</span></div>
+              <div class="line"><span class="x" data-hl="unk">Annual budget</span><span class="x ev ev-unk" data-hl="unk ev">Not observed in public sources</span></div>
+            </div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-k">Time and change</div>
+            <div class="rec-v"><span class="x">First recorded January 2026. Latest change May 2026: voter registration events added.</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="fig-cap" id="cap5"><b>Figure 5.</b> An illustrative record for a fictional organization. Fields, labels, and evidence levels are proposed starting points for Phase I to test.</figcaption>
+    </figure>
+
+    <figure class="fig" aria-labelledby="cap6">
+      <div class="flow-wrap">
+        <div class="flow-pick" role="group" aria-label="Trace an example">
+          <span>Trace an example:</span>
+          <button type="button" class="pick-btn" data-ex="a" aria-pressed="false">News report</button>
+          <button type="button" class="pick-btn" data-ex="b" aria-pressed="false">Newsletter</button>
+          <button type="button" class="pick-btn" data-ex="c" aria-pressed="false">Mission page</button>
+          <button type="button" class="pick-btn" data-ex="d" aria-pressed="false">Coalition listing</button>
+          <button type="button" class="pick-btn" data-ex="e" aria-pressed="false">No source</button>
+        </div>
+        <div class="flow-text" id="flowText" aria-live="polite">Select an example to trace it through the rules, or read the flow from the top.</div>
+        <div class="flow-grid" id="flowGrid">
+          <div class="f-node f-start" id="f-start">For each piece of information about an organization</div>
+          <div class="f-gap" aria-hidden="true"></div>
+          <div class="f-yes" id="y0" aria-hidden="true"><svg viewBox="0 0 14 34"><path d="M7 1v28M2.5 24.5L7 30l4.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <div class="f-node f-q" id="q1">Is there a public source for this field?</div>
+          <div class="f-no" id="n1"><span>No</span><svg viewBox="0 0 60 14" aria-hidden="true"><path d="M2 7h52M48 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="f-node f-out o-unk" id="o1"><b>Not observed in public sources</b>Flagged for local informant review. Never coded as inactive.</div>
+          <div class="f-yes" id="y1"><svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 1v28M2.5 24.5L7 30l4.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yes</span></div>
+
+          <div class="f-node f-q" id="q2">Can it be tied to a specific unit: the organization, a chapter, an affiliate, or a program?</div>
+          <div class="f-no" id="n2"><span>No</span><svg viewBox="0 0 60 14" aria-hidden="true"><path d="M2 7h52M48 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="f-node f-out o-hold" id="o2"><b>Held for review</b>Not coded until it is clear who carried out the work.</div>
+          <div class="f-yes" id="y2"><svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 1v28M2.5 24.5L7 30l4.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yes, assigned to that unit</span></div>
+
+          <div class="f-node f-q" id="q3">Does the source describe something that took place, with a date or concrete detail?</div>
+          <div class="f-no" id="n3"><span>No</span><svg viewBox="0 0 60 14" aria-hidden="true"><path d="M2 7h52M48 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="f-node f-out o-stated" id="o3"><b>Coded as stated</b>An aim or self-description, recorded as such.</div>
+          <div class="f-yes" id="y3"><svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 1v28M2.5 24.5L7 30l4.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yes</span></div>
+
+          <div class="f-node f-q" id="q4">Is it confirmed by a source other than the organization itself?</div>
+          <div class="f-no" id="n4"><span>No</span><svg viewBox="0 0 60 14" aria-hidden="true"><path d="M2 7h52M48 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="f-node f-out o-self" id="o4"><b>Documented, self-reported</b>A dated, specific account from the organization.</div>
+          <div class="f-yes" id="y4"><svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 1v28M2.5 24.5L7 30l4.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yes</span></div>
+
+          <div class="f-node f-out o-conf" id="o5"><b>Documented, confirmed</b>Independently confirmed that it took place.</div>
+        </div>
+        <p class="f-foot">Every coded entry records its source, collection date, and coder confidence.</p>
+      </div>
+      <figcaption class="fig-cap" id="cap6"><b>Figure 6.</b> Proposed starting logic for turning a source into a classification. Phase I would test and refine these rules. Examples are fictional.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="block" id="approach">
+  <div class="wrap">
+    <h2>How Phase I would work</h2>
+    <div class="read">
+      <p class="lead">Phase I moves from grounding to building and testing to demonstration. The middle stage is deliberately iterative: the framework goes through two full rounds of drafting, application to real organizations, measurement, and revision before it is considered ready. Decisions at three points keep the work tied to what the field needs.</p>
+    </div>
+
+    <figure class="fig" aria-labelledby="cap7">
+      <div class="lanes">
+        <div class="ln-corner" aria-hidden="true"></div>
+        <div class="ln-stage s1"><b>Ground the work</b><span>Months 1 to 2</span></div>
+        <div class="ln-stage s2"><b>Build and test</b><span>Months 3 to 6</span></div>
+        <div class="ln-stage s3"><b>Demonstrate and plan</b><span>Months 7 to 8</span></div>
+
+        <div class="ln-label">Joint decisions</div>
+        <div class="ln-cell ln-dec c-d1"><span class="tag">Joint decision</span>Agree on the field, the national and place-based test slices, and three to five priority questions</div>
+        <div class="ln-cell ln-dec c-d2"><span class="tag">Joint decision</span>Review the framework after the first test round</div>
+        <div class="ln-cell ln-dec c-d3"><span class="tag">Joint decision</span>Review findings and choose a build option</div>
+
+        <div class="ln-label">Gallup research</div>
+        <div class="ln-cell ln-res c-r1 has-next"><span class="tag">Gallup research</span>Review existing classification systems and prior landscape studies; define the unit of analysis</div>
+        <div class="ln-cell ln-res c-r2 has-next"><span class="tag">Gallup research</span>
+          <div class="mini-loop" aria-label="Draft, apply, measure, revise">
+            <div class="mc" style="grid-column:1;grid-row:1">Draft</div>
+            <div class="ma" style="grid-column:2;grid-row:1" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+            <div class="mc" style="grid-column:3;grid-row:1">Apply</div>
+            <div class="ma" style="grid-column:3;grid-row:2" aria-hidden="true"><svg style="transform:rotate(90deg)"><use href="#i-arrow"/></svg></div>
+            <div class="mc" style="grid-column:3;grid-row:3">Measure</div>
+            <div class="ma" style="grid-column:2;grid-row:3" aria-hidden="true"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></div>
+            <div class="mc" style="grid-column:1;grid-row:3">Revise</div>
+            <div class="ma" style="grid-column:1;grid-row:2" aria-hidden="true"><svg style="transform:rotate(270deg)"><use href="#i-arrow"/></svg></div>
+          </div>
+          <div class="mini-cap">Two full rounds</div>
+        </div>
+        <div class="ln-cell ln-res c-r3"><span class="tag">Gallup research</span>Answer the priority questions with test records; assess demand and size the build options</div>
+
+        <div class="ln-label">Field input</div>
+        <div class="ln-cell ln-fld c-f1"><span class="tag">Field input</span>Structured conversations with funders and other likely users: intermediaries, researchers, journalists, policy staff, and organizations</div>
+        <div class="ln-cell ln-fld c-f2"><span class="tag">Field input</span>Working sessions built around coding real organizations; expert and local informant review of the test records</div>
+        <div class="ln-cell ln-fld c-f3"><span class="tag">Field input</span>Prospective users react to real answers from the test records</div>
+      </div>
+      <figcaption class="fig-cap" id="cap7"><b>Figure 7.</b> Phase I process map. Field input feeds each stage of the research; joint decisions mark the points where scope and direction are confirmed.</figcaption>
+    </figure>
+
+    <div class="how">
+      <div>
+        <h3>Field input that produces evidence</h3>
+        <p>Input from the field shapes the framework in a limited, defined way. Its main value is in finding gaps: what people assume others know, what they wish existed, and where current landscapes fall short.</p>
+        <p>Gallup recommends <span class="fact">approximately 30 to 40 structured conversations</span> with funders and with likely users beyond philanthropy: intermediaries and field networks, researchers, journalists, policy staff, and organizations themselves. Consistent questions walk through how each finds and assesses organizations today. Because open discussion tends to repeat familiar positions, the <span class="fact">two working sessions</span> are built around concrete tasks: coding real organizations, resolving disagreements, and testing definitions against cases participants know. People who help build the framework also have a stake in its credibility.</p>
+      </div>
+      <div>
+        <h3>Testing in a bounded field</h3>
+        <p>The framework would be applied to <span class="fact">roughly 150 to 250 organizations</span> in one field: national organizations working on federal policy alongside organizations in one or two places, so the framework is tested at both levels. The test set starts from registry lists, such as IRS and Candid records for the field, and then adds chapters, coalitions, and unregistered groups found through other sources. The difference shows what registries miss.</p>
+        <p>A share of records would be coded independently by two researchers to measure agreement. A limited AI-assisted pass would apply the same rules to a subset, and its results would be compared with human coding.</p>
+        <p>For each place-based slice, a few people who know the local field well would review the records, and field experts would do the same for national organizations. Their review gives an evidence-based estimate of how much of the field’s activity is visible in public sources, and so how close to comprehensive a maintained evidence base could get.</p>
+      </div>
+      <div>
+        <h3>Testing demand and sizing the build</h3>
+        <p>Using the test records, Gallup would answer the agreed priority questions and put the results in front of prospective users. Demand is tested this way, with real answers, rather than by asking whether people would want a hypothetical tool, because people are often better at judging a working answer than at describing what they would need.</p>
+        <p>The findings feed a demand and sustainability assessment and a set of build options sized to it: who would use the resource and for what, which models could fund its upkeep, what each option takes to maintain, and how the framework would be stewarded as a shared resource.</p>
+      </div>
+    </div>
+
+    <figure class="fig" aria-labelledby="cap8">
+      <div class="gantt-scroll" tabindex="0" aria-label="Indicative timeline, scrollable">
+        <div class="gantt" role="img" aria-label="Indicative eight-month timeline for Phase I">
+          <div class="g-mh first" style="grid-column:1;grid-row:1">Activity</div>
+          <div class="g-mh" style="grid-column:2;grid-row:1">Month 1</div>
+          <div class="g-mh" style="grid-column:3;grid-row:1">Month 2</div>
+          <div class="g-mh" style="grid-column:4;grid-row:1">Month 3</div>
+          <div class="g-mh" style="grid-column:5;grid-row:1">Month 4</div>
+          <div class="g-mh" style="grid-column:6;grid-row:1">Month 5</div>
+          <div class="g-mh" style="grid-column:7;grid-row:1">Month 6</div>
+          <div class="g-mh" style="grid-column:8;grid-row:1">Month 7</div>
+          <div class="g-mh" style="grid-column:9;grid-row:1">Month 8</div>
+
+          <div class="g-stage" style="grid-column:2 / span 2;grid-row:2">Ground the work</div>
+          <div class="g-stage" style="grid-column:4 / span 4;grid-row:2">Build and test</div>
+          <div class="g-stage" style="grid-column:8 / span 2;grid-row:2">Demonstrate and plan</div>
+
+          <div class="g-label" style="grid-column:1;grid-row:3">Agree on scope, field, and priority questions</div>
+          <div class="g-bar g-res" style="grid-column:2 / span 1;grid-row:3"></div>
+          <div class="g-dec" style="grid-column:2;grid-row:3"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:4">Review existing systems and prior landscapes</div>
+          <div class="g-bar g-res" style="grid-column:2 / span 2;grid-row:4"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:5">Structured conversations</div>
+          <div class="g-bar g-fld" style="grid-column:2 / span 2;grid-row:5"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:6">Build the test set from registries and other sources</div>
+          <div class="g-bar g-res" style="grid-column:3 / span 2;grid-row:6"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:7">Draft the framework</div>
+          <div class="g-bar g-res" style="grid-column:4 / span 1;grid-row:7"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:8">First test round</div>
+          <div class="g-bar g-res" style="grid-column:4 / span 2;grid-row:8"></div>
+          <div class="g-dec" style="grid-column:5;grid-row:8"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:9">Working sessions</div>
+          <div class="g-ses" style="grid-column:5;grid-row:9"></div>
+          <div class="g-ses" style="grid-column:6;grid-row:9"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:10">Revise the framework</div>
+          <div class="g-bar g-res" style="grid-column:6 / span 1;grid-row:10"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:11">Second test round</div>
+          <div class="g-bar g-res" style="grid-column:6 / span 2;grid-row:11"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:12">Expert and local informant review</div>
+          <div class="g-bar g-fld" style="grid-column:7 / span 1;grid-row:12"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:13">Demonstration and user review</div>
+          <div class="g-bar g-res" style="grid-column:8 / span 1;grid-row:13"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:14">Demand and sustainability assessment</div>
+          <div class="g-bar g-res" style="grid-column:8 / span 2;grid-row:14"></div>
+
+          <div class="g-label" style="grid-column:1;grid-row:15">Build options and final framework</div>
+          <div class="g-bar g-res" style="grid-column:9 / span 1;grid-row:15"></div>
+          <div class="g-dec" style="grid-column:9;grid-row:15"></div>
+        </div>
+      </div>
+      <p class="scroll-hint">Scroll sideways to see all eight months.</p>
+      <div class="g-legend">
+        <span><i style="background:var(--green)"></i>Gallup research</span>
+        <span><i style="background:var(--gray-400)"></i>Field input</span>
+        <span><i style="background:var(--gray-400);width:12px;height:12px;border-radius:50%"></i>Working session</span>
+        <span><i style="background:var(--ink);width:10px;height:10px;transform:rotate(45deg);border-radius:0"></i>Joint decision</span>
+      </div>
+      <figcaption class="fig-cap" id="cap8"><b>Figure 8.</b> Indicative timeline of approximately eight months from agreement on scope. Timing would be confirmed once the field, test slices, and depth of field input are set.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= DELIVERABLES ================= -->
+<section class="block tint" id="deliverables">
+  <div class="wrap">
+    <h2>What Phase I would deliver</h2>
+    <div class="read">
+      <p class="lead">Phase I delivers a tested framework, the evidence behind it, and a clear view of how much is worth building next.</p>
+    </div>
+    <div class="deliv">
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>The framework and codebook</h4><p>Definitions, data fields, and coding rules, documented so another team could apply them consistently.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>Evidence standards</h4><p>How sources are weighed, how stated and documented activity are distinguished, and how uncertainty and missing information are recorded.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>Worked examples and test records</h4><p>Records for the organizations in the test set, including difficult cases and how they were resolved.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>Feasibility and coverage findings</h4><p>Agreement between coders, where the rules held and where they broke, how human and AI-assisted coding compared, what registries miss, and how much of the field is visible in public sources.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>A demonstration of use</h4><p>Answers to the agreed priority questions, with reactions from prospective users inside and outside philanthropy.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>Demand and sustainability assessment</h4><p>Who would use the resource and for which questions, and which models could fund its upkeep, such as pooled funder support, subscriptions, or support as a public good.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>Build options sized to demand</h4><p>Three tiers, from an annual snapshot to a continuously updated evidence base with a query tool, each with what it takes to maintain and the demand that would justify it.</p></div></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><div><h4>A public summary of the framework</h4><p>A concise account for the wider field, so the framework can be adopted and examined as a shared resource.</p></div></div>
+    </div>
+
+    <div class="outside">
+      <h3>Outside the scope of Phase I</h3>
+      <ul>
+        <li>A survey of funders’ or grantees’ attitudes. <span>Field input shapes the framework; it does not measure opinion.</span></li>
+        <li>An evaluation of which grants or organizations are most effective.</li>
+        <li>Simulated or modeled stand-ins for organizations or their staff. <span>Every classification traces to a documented source.</span></li>
+        <li>A comprehensive map of civil society. <span>Phase I measures how close to comprehensive the evidence can get.</span></li>
+        <li>A commitment to build a technology platform. <span>Implementation options are assessed, not presupposed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHOICES ================= -->
+<section class="block" id="choices">
+  <div class="wrap">
+    <h2>Choices to make together</h2>
+    <div class="read">
+      <p class="lead">Several decisions shape Phase I and are best made jointly, drawing on Rob Griffin’s knowledge of the field and its debates. The examples below are possibilities, not agreed boundaries.</p>
+    </div>
+    <div class="choices">
+      <div class="choice">
+        <h4>The field</h4>
+        <div><p>Organizations working on civic participation and democratic practice are one natural candidate, given the interest in the democracy field that prompted this work. Another field would serve equally well if it better matches funders’ needs.</p></div>
+      </div>
+      <div class="choice">
+        <h4>The test slices</h4>
+        <div><p>National organizations plus one or two places. National policy work is not tied to a place, while many funders ask place-based questions, so the test should cover both.</p>
+          <div class="opts"><span>National organizations plus one state</span><span>National organizations plus a metro area and a rural region</span></div></div>
+      </div>
+      <div class="choice">
+        <h4>Who the resource is for</h4>
+        <div><p>Philanthropy is the starting audience. Phase I would test whether intermediaries, researchers, journalists, policy staff, and organizations themselves would also use it, which bears directly on whether a larger build is justified.</p></div>
+      </div>
+      <div class="choice">
+        <h4>Priority questions</h4>
+        <div><p>Three to five questions the test must answer, phrased the way funders and organizations actually ask them. These become the benchmark for whether Phase I succeeded.</p></div>
+      </div>
+      <div class="choice">
+        <h4>Who takes part</h4>
+        <div><p>The mix of program officers, organization leaders, intermediaries, and researchers in the conversations and working sessions, and whether sessions meet in person.</p></div>
+      </div>
+      <div class="choice">
+        <h4>Stewardship</h4>
+        <div><p>How the framework would be published, who governs revisions, and how it stays useful to the field beyond any single funder.</p></div>
+      </div>
+    </div>
+    <p class="choices-close">Once these choices are settled, Gallup would confirm a detailed scope, timeline, and investment for Phase I.</p>
+  </div>
+</section>
+
+<!-- ================= BEYOND PHASE I ================= -->
+<section class="block tint" id="next">
+  <div class="wrap">
+    <h2>Where Phase I could lead</h2>
+    <div class="read">
+      <p class="lead">Phase I stands on its own: a tested framework is useful to the field whether or not more is built. It also produces the evidence to decide how much to build. The options below range from light to substantial, and the right one depends on what Phase I finds about demand.</p>
+    </div>
+    <figure class="fig" aria-labelledby="cap9">
+      <div class="path">
+        <div class="path-step">
+          <small>Lighter build</small>
+          <h4>An annual snapshot</h4>
+          <p>The framework applied to the field once a year and published as a dataset and briefs, so change is visible year to year.</p>
+          <div class="path-meta">
+            <div><b>To maintain</b><span>An annual collection and coding cycle</span></div>
+            <div><b>Justified when</b><span>Demand is real but occasional, or concentrated among a few funders</span></div>
+          </div>
+        </div>
+        <div class="path-step">
+          <small>Moderate build</small>
+          <h4>A maintained dataset with analyst support</h4>
+          <p>Records updated on a set schedule, with Gallup analysts answering questions on request.</p>
+          <div class="path-meta">
+            <div><b>To maintain</b><span>Rolling updates and a standing analyst team</span></div>
+            <div><b>Justified when</b><span>Several funders and intermediaries bring recurring questions</span></div>
+          </div>
+        </div>
+        <div class="path-step">
+          <small>Fuller build</small>
+          <h4>A continuously updated evidence base with a query tool</h4>
+          <p>Ongoing collection, AI-assisted classification checked by people, and a self-serve way to ask questions.</p>
+          <div class="path-meta">
+            <div><b>To maintain</b><span>A collection pipeline, quality review, and product support</span></div>
+            <div><b>Justified when</b><span>Use is broad and recurring, across philanthropy and beyond</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="fig-cap" id="cap9"><b>Figure 9.</b> Build options beyond Phase I. Each tier takes more to maintain and is justified only by broader demand.</figcaption>
+    </figure>
+    <div class="read path-note">
+      <p>At any tier, coverage could extend to additional fields and places, and records could be linked where appropriate to Gallup’s measures of the public, connecting what organizations do with what Americans think and experience. Questions about why funding decisions are made, or what they achieve, could follow. The field holds different views on how efficacy should be judged, and any such work would take those views as its starting point.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY GALLUP ================= -->
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>Why Gallup</h2>
+    <p class="lead">Gallup’s work rests on measurement: deciding what to count, writing rules others can apply, and holding those rules steady long enough for change to show. That discipline has sustained Gallup’s measures of American public opinion since 1935 and of confidence in institutions since 1973. Phase I applies it to the organizational layer.</p>
+    <div class="why-grid">
+      <div><h3>Measurement design</h3><p>Codebooks, coding of open-ended material, and reliability testing are routine parts of Gallup research, and they are the core of what a shared framework requires.</p></div>
+      <div><h3>Independence</h3><p>A framework meant to be shared across funders benefits from a steward with no stake in any one strategy, theory of change, or set of grantees.</p></div>
+      <div><h3>A connection to the public</h3><p>Gallup’s population data could, in later phases, link what organizations do with what Americans think and experience, connecting the middle layer to the ends.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-contact">
+        <b>Justin Lall</b>
+        <span>Principal, Gallup</span>
+        <a href="mailto:justin_lall@gallup.com">justin_lall@gallup.com</a>
+      </div>
+      <div class="sources">
+        <h4>Sources</h4>
+        <ol>
+          <li>Candid, “U.S. social sector: Organizations,” count of registered nonprofits in the United States.</li>
+          <li>Giving USA Foundation, <i>Giving USA 2026: The Annual Report on Philanthropy for the Year 2025</i>, researched and written by the Indiana University Lilly Family School of Philanthropy.</li>
+          <li>Candid, Philanthropy Classification System, taxonomy.candid.org.</li>
+          <li>Varieties of Democracy (V-Dem) Institute, civil society indicators.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="legal">
+      <span class="mark-gallup">GALLUP</span>
+      Prepared by Gallup for Rob Griffin, December 2026. Scope, sequencing, and investment are subject to joint scoping discussions.<br>
+      Copyright © 2026 Gallup, Inc. All rights reserved. Confidential and proprietary.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Print */
+  var pb = document.getElementById('printBtn');
+  if (pb) { pb.addEventListener('click', function () { window.print(); }); }
+
+  /* Figure 1: scattered organizations settle into structure */
+  var dots = document.querySelectorAll('#midVis circle');
+  if (dots.length && !reduced) {
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var dx = parseFloat(d.getAttribute('data-sx')) - parseFloat(d.getAttribute('cx'));
+      var dy = parseFloat(d.getAttribute('data-sy')) - parseFloat(d.getAttribute('cy'));
+      d.style.transition = 'none';
+      d.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    }
+    var svg = document.getElementById('midVis');
+    if (svg) { svg.getBoundingClientRect(); }
+    var settle = function () {
+      for (var j = 0; j < dots.length; j++) {
+        dots[j].style.transition = '';
+        dots[j].style.transitionDelay = (j % 10) * 35 + Math.floor(j / 10) * 60 + 'ms';
+        dots[j].style.transform = 'translate(0px,0px)';
+      }
+    };
+    window.setTimeout(settle, 700);
+  }
+  window.addEventListener('beforeprint', function () {
+    for (var k = 0; k < dots.length; k++) { dots[k].style.transition = 'none'; dots[k].style.transform = 'none'; }
+  });
+
+  /* Figure 5: record explorer */
+  var lensText = {
+    unit: ['Organization or activity', 'An organization may run several programs, use different tactics in different places, or work through local chapters. Each activity is attributed to the unit that carried it out, so voter registration is recorded for the North County chapter and school workshops for the sponsored project.'],
+    ev: ['Stated or documented', 'Organizations describe themselves partly through the lens of what they believe funders want. Their materials are useful evidence, but a stated aim is recorded differently from an activity documented with a date, and from one confirmed by an independent source.'],
+    unk: ['Unknown or absent', 'Limited public documentation is not evidence of inactivity. Where no source is found, the record says so and flags the gap for local review, rather than recording the organization as inactive in East County or as having no budget.']
+  };
+  var defaultLens = document.getElementById('lensExplain') ? document.getElementById('lensExplain').innerHTML : '';
+  var rec = document.getElementById('rec');
+  var lensBtns = document.querySelectorAll('.lens-btn');
+  for (var b = 0; b < lensBtns.length; b++) {
+    lensBtns[b].addEventListener('click', function () {
+      var mode = this.getAttribute('data-mode');
+      var on = this.getAttribute('aria-pressed') !== 'true';
+      for (var c = 0; c < lensBtns.length; c++) { lensBtns[c].setAttribute('aria-pressed', 'false'); }
+      var box = document.getElementById('lensExplain');
+      if (on) {
+        this.setAttribute('aria-pressed', 'true');
+        rec.setAttribute('data-mode', mode);
+        box.innerHTML = '<b>' + lensText[mode][0] + '</b>' + lensText[mode][1];
+      } else {
+        rec.removeAttribute('data-mode');
+        box.innerHTML = defaultLens;
+      }
+    });
+  }
+
+  /* Figure 6: decision flow examples */
+  var examples = {
+    a: { path: ['f-start','y0','q1','y1','q2','y2','q3','y3','q4','y4','o5'],
+         text: '<b>Example:</b> A local news story reports that the North County chapter held voter registration events in April. <b>Result:</b> documented and independently confirmed, and attributed to the chapter rather than the parent organization.' },
+    b: { path: ['f-start','y0','q1','y1','q2','y2','q3','y3','q4','n4','o4'],
+         text: '<b>Example:</b> The organization’s own newsletter describes three candidate forums it hosted last fall. <b>Result:</b> documented, self-reported. The account is dated and specific, but comes only from the organization.' },
+    c: { path: ['f-start','y0','q1','y1','q2','y2','q3','n3','o3'],
+         text: '<b>Example:</b> The mission page says the organization works to make county budgets more transparent. <b>Result:</b> coded as stated. It describes an aim, not an activity with a date or detail.' },
+    d: { path: ['f-start','y0','q1','y1','q2','n2','o2'],
+         text: '<b>Example:</b> A coalition website lists “Organization A and partners” as hosts of a get-out-the-vote drive. <b>Result:</b> held for review. The source does not make clear which organization, or which unit, did the work.' },
+    e: { path: ['f-start','y0','q1','n1','o1'],
+         text: '<b>Example:</b> East County appears as a service area, but no public source describes work there. <b>Result:</b> not observed in public sources and flagged for local review. It is not coded as inactive.' }
+  };
+  var grid = document.getElementById('flowGrid');
+  var ftext = document.getElementById('flowText');
+  var defaultFlow = ftext ? ftext.innerHTML : '';
+  var picks = document.querySelectorAll('.pick-btn');
+  for (var p = 0; p < picks.length; p++) {
+    picks[p].addEventListener('click', function () {
+      var key = this.getAttribute('data-ex');
+      var on = this.getAttribute('aria-pressed') !== 'true';
+      for (var q = 0; q < picks.length; q++) { picks[q].setAttribute('aria-pressed', 'false'); }
+      var nodes = grid.querySelectorAll('.on-path');
+      for (var r = 0; r < nodes.length; r++) { nodes[r].classList.remove('on-path'); }
+      if (on) {
+        this.setAttribute('aria-pressed', 'true');
+        grid.classList.add('tracing');
+        var ids = examples[key].path;
+        for (var s = 0; s < ids.length; s++) {
+          var el = document.getElementById(ids[s]);
+          if (el) { el.classList.add('on-path'); }
+        }
+        ftext.innerHTML = examples[key].text;
+        ftext.classList.add('on');
+      } else {
+        grid.classList.remove('tracing');
+        ftext.innerHTML = defaultFlow;
+        ftext.classList.remove('on');
+      }
+    });
+  }
+
+  /* Active section in header nav */
+  var links = document.querySelectorAll('.head-nav a');
+  if ('IntersectionObserver' in window && links.length) {
+    var map = {};
+    for (var t = 0; t < links.length; t++) { map[links[t].getAttribute('href').slice(1)] = links[t]; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var u = 0; u < entries.length; u++) {
+        if (entries[u].isIntersecting) {
+          for (var v = 0; v < links.length; v++) { links[v].classList.remove('is-active'); }
+          var a = map[entries[u].target.id];
+          if (a) { a.classList.add('is-active'); }
+        }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    for (var key2 in map) {
+      var sec = document.getElementById(key2);
+      if (sec) { io.observe(sec); }
+    }
+  }
+})();
+</script>
+</body>
+</html>
