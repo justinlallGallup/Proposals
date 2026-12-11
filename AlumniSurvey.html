@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallup Alumni Survey: Gallup Validated Benchmarks</title>
+<meta name="claude:search" content="A Gallup proposal website for the Gallup Alumni Survey, a service in which Gallup surveys a university’s alumni and benchmarks every result against its national database of college graduates. Visitors read the survey’s background and validated modules, build a study with a price estimator, and view an illustrative scorecard and public report. Green and white Gallup branding with serif headlines and campus versus national comparison charts. Also known as the Gallup-Purdue Index, an alumni outcomes benchmark or an alumni survey pricing page.">
+<meta name="description" content="Gallup surveys your alumni with validated Gallup measures and benchmarks every result against the national Gallup Alumni Survey database.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #000000;
+  --text: #24272a;
+  --muted: #53575a;
+  --soft: #878a8b;
+  --line: #cfd2d3;
+  --line-soft: #e3e5e5;
+  --wash: #f1f1f1;
+  --surface: #ffffff;
+  --surface-2: #f6f7f7;
+  --green: #009d4f;
+  --green-deep: #00754a;
+  --green-text: #00754a;
+  --green-pale: #e4f2e1;
+  --green-wash: #f2f9f0;
+  --on-green: #ffffff;
+  --lower: #b4480f;
+  --lower-pale: #fbeadf;
+  --band-bg: #000000;
+  --band-text: #ffffff;
+  --band-muted: #b0b3b2;
+  --band-line: #3a3d40;
+  --band-accent: #3fd47a;
+  --band-bar: #16c64f;
+  --band-link: #7fe3a8;
+  --doc-bg: #ffffff;
+  --doc-ink: #000000;
+  --doc-text: #24272a;
+  --doc-muted: #53575a;
+  --doc-line: #cfd2d3;
+  --doc-wash: #f1f1f1;
+  --doc-green: #009d4f;
+  --doc-green-deep: #00754a;
+  --doc-green-pale: #e4f2e1;
+  --doc-green-mid: #a7dbb0;
+  --doc-gray-bar: #b0b3b2;
+  --doc-lower: #b4480f;
+  --doc-lower-pale: #fbeadf;
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', Aptos, 'Aktiv Grotesk', Arial, 'Helvetica Neue', sans-serif;
+  --wrap: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #000000;
+    --ink: #ffffff;
+    --text: #e6e8e8;
+    --muted: #b0b3b2;
+    --soft: #8d9091;
+    --line: #3d4043;
+    --line-soft: #2b2e30;
+    --wash: #17191b;
+    --surface: #1c1e20;
+    --surface-2: #151719;
+    --green: #16c64f;
+    --green-deep: #3fd47a;
+    --green-text: #56d98d;
+    --green-pale: #0e2b1b;
+    --green-wash: #0b1f14;
+    --on-green: #000000;
+    --lower: #f39a5f;
+    --lower-pale: #3a2114;
+    --band-bg: #1c1e20;
+    --band-text: #ffffff;
+    --band-muted: #b0b3b2;
+    --band-line: #3d4043;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #000000;
+  --ink: #ffffff;
+  --text: #e6e8e8;
+  --muted: #b0b3b2;
+  --soft: #8d9091;
+  --line: #3d4043;
+  --line-soft: #2b2e30;
+  --wash: #17191b;
+  --surface: #1c1e20;
+  --surface-2: #151719;
+  --green: #16c64f;
+  --green-deep: #3fd47a;
+  --green-text: #56d98d;
+  --green-pale: #0e2b1b;
+  --green-wash: #0b1f14;
+  --on-green: #000000;
+  --lower: #f39a5f;
+  --lower-pale: #3a2114;
+  --band-bg: #1c1e20;
+  --band-text: #ffffff;
+  --band-muted: #b0b3b2;
+  --band-line: #3d4043;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 7.5rem); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 60; background: var(--paper);
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--green-text); text-underline-offset: 0.18em; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--green-pale); color: var(--ink); }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.hdr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.85rem; padding-bottom: 0.6rem; }
+.brand { display: flex; align-items: center; gap: 0.95rem; text-decoration: none; color: inherit; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.24em; color: var(--muted); line-height: 1; }
+.wordmark sup { font-size: 0.42em; letter-spacing: 0; vertical-align: super; }
+.brand-rule { width: 1px; height: 24px; background: var(--line); }
+.brand-name { font-weight: 600; font-size: 0.92rem; color: var(--ink); line-height: 1.15; }
+.brand-name span { display: block; font-weight: 400; font-size: 0.74rem; color: var(--muted); }
+.hdr-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--green-deep); color: var(--on-green); text-decoration: none;
+  font-weight: 600; font-size: 0.86rem; padding: 0.55rem 1rem; border-radius: 999px; white-space: nowrap;
+}
+.hdr-cta:hover { background: var(--green); }
+.subnav { overflow-x: auto; scrollbar-width: none; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav ul { list-style: none; display: flex; gap: 1.5rem; padding-bottom: 0.65rem; }
+.subnav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; white-space: nowrap; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+.subnav a:hover, .subnav a.on { color: var(--ink); border-bottom-color: var(--green); }
+
+/* Type */
+h1, h2 { font-family: var(--font-display); font-weight: 600; color: var(--ink); letter-spacing: -0.01em; font-optical-sizing: auto; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.35rem); line-height: 1.06; letter-spacing: -0.018em; }
+h2 { font-size: clamp(1.85rem, 3.4vw, 2.7rem); line-height: 1.1; }
+h3 { font-size: 1.08rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.lede { font-size: 1.15rem; line-height: 1.65; color: var(--muted); max-width: 44rem; }
+.kicker { display: inline-block; font-size: 0.9rem; font-weight: 600; color: var(--green-text); margin-bottom: 0.9rem; }
+.section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.section + .section { border-top: 1px solid var(--line-soft); }
+.sec-head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.sec-head h2 { margin-bottom: 1rem; }
+.sec-head p { color: var(--muted); font-size: 1.07rem; }
+.note { font-size: 0.82rem; color: var(--soft); line-height: 1.55; }
+.note a { color: inherit; }
+
+/* Hero */
+.hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 5rem); border-top: 4px solid var(--green); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero h1 { margin-bottom: 1.4rem; max-width: 19ch; font-size: clamp(2.4rem, 4.7vw, 3.85rem); }
+.hero .lede { margin-bottom: 2rem; }
+.offer {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.6rem; align-items: center;
+  border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 4px 12px 12px 4px;
+  padding: 1.2rem 1.4rem; background: var(--surface); max-width: 38rem; margin-bottom: 1.8rem;
+}
+.offer-name { font-weight: 600; color: var(--ink); grid-column: 1 / -1; font-size: 0.98rem; }
+.offer-price { font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; color: var(--green-text); line-height: 1; letter-spacing: -0.02em; }
+.offer-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.3rem; border-radius: 999px; text-decoration: none; border: 1px solid transparent; }
+.btn-primary { background: var(--green-deep); color: var(--on-green); }
+.btn-primary:hover { background: var(--green); }
+.btn-quiet { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn-quiet:hover { border-color: var(--green); }
+
+/* Dumbbell motif */
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem 1.5rem 1.2rem; }
+.bench-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+.bench-title { font-weight: 600; color: var(--ink); font-size: 0.98rem; line-height: 1.35; }
+.tag-ill { flex: none; font-size: 0.72rem; font-weight: 600; color: var(--muted); background: var(--wash); border-radius: 999px; padding: 0.2rem 0.6rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.key { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.key-c { background: var(--green); }
+.key-n { background: var(--paper); border: 2px solid var(--soft); }
+.db { display: grid; grid-template-columns: 8.4rem 1fr 4.6rem; align-items: center; gap: 0.9rem; padding: 0.62rem 0; border-top: 1px solid var(--line-soft); }
+.db:first-of-type { border-top: 0; }
+.db-label { font-size: 0.88rem; color: var(--text); line-height: 1.3; }
+.db-track { position: relative; height: 22px; }
+.db-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.db-gap { position: absolute; top: calc(50% - 2px); height: 4px; border-radius: 2px; background: var(--green-pale); left: calc(var(--lo) * 1%); width: calc((var(--hi) - var(--lo)) * 1%); transform-origin: var(--origin, left) center; }
+.db-gap.is-lower { background: var(--lower-pale); }
+.db-dot { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; }
+.db-dot.n { left: calc(var(--n) * 1%); background: var(--paper); border: 2px solid var(--soft); }
+.db-dot.c { left: calc(var(--c) * 1%); background: var(--green); box-shadow: 0 0 0 3px var(--surface); }
+.db-dot.c.is-lower { background: var(--lower); }
+.db-val { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.95rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.db-val small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--soft); }
+.axis { display: grid; grid-template-columns: 8.4rem 1fr 4.6rem; gap: 0.9rem; font-size: 0.7rem; color: var(--soft); margin-top: 0.2rem; }
+.axis-ticks { display: flex; justify-content: space-between; }
+.hero-anim .db-dot.c { left: calc(var(--n) * 1%); }
+.hero-anim .db-gap { transform: scaleX(0); }
+.hero-anim.go .db-dot.c { left: calc(var(--c) * 1%); transition: left 1.1s cubic-bezier(.2,.7,.2,1) .35s; }
+.hero-anim.go .db-gap { transform: scaleX(1); transition: transform 1.1s cubic-bezier(.2,.7,.2,1) .35s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-anim .db-dot.c, .hero-anim.go .db-dot.c { left: calc(var(--c) * 1%); transition: none; }
+  .hero-anim .db-gap, .hero-anim.go .db-gap { transform: none; transition: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Outcomes */
+.outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.outcome { padding: 1.6rem 1.6rem 1.8rem 0; }
+.outcome + .outcome { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+.outcome-tag { font-family: var(--font-display); font-size: 1.55rem; color: var(--ink); line-height: 1.15; margin-bottom: 0.4rem; }
+.outcome-sub { font-size: 0.85rem; font-weight: 600; color: var(--green-text); margin-bottom: 0.7rem; }
+.outcome p { font-size: 0.97rem; color: var(--muted); }
+.origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.origin p { color: var(--text); margin-bottom: 1rem; }
+
+/* Research diagram */
+.research { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.research h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; margin-bottom: 0.5rem; }
+.research > p { color: var(--muted); max-width: 44rem; margin-bottom: 1.8rem; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 0.9fr); align-items: stretch; }
+.six { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.six-group { padding: 1.1rem 1.3rem; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.six-group + .six-group { border-top: 1px dashed var(--line); }
+.six-group h4 { font-size: 0.82rem; font-weight: 700; color: var(--green-text); margin-bottom: 0.5rem; letter-spacing: 0.01em; }
+.six-group li { list-style: none; font-size: 0.93rem; line-height: 1.4; padding: 0.35rem 0 0.35rem 1.4rem; position: relative; color: var(--text); }
+.six-group li::before { content: ""; position: absolute; left: 0; top: 0.72rem; width: 0.7rem; height: 2px; background: var(--green); }
+.flow-arrow { display: flex; align-items: center; justify-content: center; }
+.flow-arrow svg { width: 60px; height: 100%; min-height: 120px; overflow: visible; }
+.flow-arrow path { fill: none; stroke: var(--green); stroke-width: 2; }
+.flow-arrow .head { fill: var(--green); stroke: none; }
+.results { display: grid; gap: 0.7rem; }
+.res { border: 1px solid var(--line); border-radius: 12px; padding: 0.95rem 1.1rem; background: var(--surface); }
+.res b { display: block; color: var(--ink); font-size: 0.97rem; font-weight: 600; margin-bottom: 0.15rem; }
+.res span { font-size: 0.88rem; color: var(--muted); line-height: 1.45; display: block; }
+.findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 2rem; border-top: 1px solid var(--line); }
+.finding { padding: 1.3rem 1.4rem 0 0; }
+.finding + .finding { padding-left: 1.4rem; border-left: 1px solid var(--line-soft); }
+.finding .big { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--green-text); margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
+.finding p { font-size: 0.92rem; color: var(--muted); }
+.finding cite { display: block; font-style: normal; font-size: 0.76rem; color: var(--soft); margin-top: 0.45rem; }
+
+/* Band (Gallup black) */
+.band { background: var(--band-bg); color: var(--band-text); }
+.band h2, .band h3 { color: var(--band-text); }
+.band .sec-head p, .band p { color: var(--band-muted); }
+.band .kicker { color: var(--band-accent); }
+.band a { color: var(--band-link); }
+.natdb { margin-top: clamp(3.5rem, 7vw, 5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 2px solid var(--ink); }
+.natdb > h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.8vw, 2.15rem); line-height: 1.15; margin-bottom: 0.7rem; max-width: 40rem; }
+.natdb-lede { color: var(--muted); max-width: 44rem; margin-bottom: 2rem; }
+.db-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.fact { padding: 1.4rem 1.5rem 0 0; }
+.fact + .fact { padding-left: 1.5rem; border-left: 1px solid var(--line-soft); }
+.fact b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; color: var(--ink); margin-bottom: 0.35rem; line-height: 1.2; }
+.fact p { font-size: 0.93rem; color: var(--muted); }
+.tl { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.8rem; padding-top: 1.6rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0.42rem; height: 2px; background: var(--line); }
+.tl-item { position: relative; }
+.natdb .tl:last-child { margin-bottom: 0; }
+.tl-item::before { content: ""; position: absolute; top: -1.46rem; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--paper); }
+.tl-item.ongoing::before { background: var(--paper); border: 2px solid var(--green); }
+.tl-year { font-family: var(--font-display); font-size: 1.4rem; color: var(--ink); line-height: 1.1; }
+.tl-item p { font-size: 0.84rem; line-height: 1.45; margin-top: 0.3rem; color: var(--muted); }
+.np { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.np h4, .cohorts h4 { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; color: var(--ink); line-height: 1.2; margin-bottom: 0.7rem; }
+.np p, .cohorts p { color: var(--muted); }
+.np-bars { display: grid; gap: 1rem; }
+.np-bar { display: grid; grid-template-columns: 1fr 3.2rem; gap: 0.3rem 1rem; align-items: end; }
+.np-bar span { font-size: 0.92rem; color: var(--text); }
+.np-bar b { grid-row: span 2; font-family: var(--font-display); font-weight: 500; font-size: 1.7rem; text-align: right; color: var(--green-text); line-height: 1; font-variant-numeric: tabular-nums; }
+.np-track { height: 8px; background: var(--wash); border-radius: 4px; overflow: hidden; }
+.np-track i { display: block; height: 100%; background: var(--green); border-radius: 4px; }
+.cohorts { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); padding-top: 1.8rem; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); }
+.funnel { display: grid; gap: 0.45rem; }
+.funnel div { border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.9rem; color: var(--ink); background: var(--surface); display: flex; justify-content: space-between; gap: 1rem; }
+.funnel div span { color: var(--muted); font-size: 0.82rem; text-align: right; }
+.funnel div:nth-child(2) { margin-left: 4%; border-color: var(--green); background: var(--green-wash); }
+.funnel div:nth-child(3) { margin-left: 8%; border-style: dashed; }
+.funnel div:nth-child(4) { margin-left: 12%; border-style: dashed; }
+.funnel div:nth-child(5) { margin-left: 16%; border-style: dashed; }
+
+/* Modules */
+.mod-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.mod { background: var(--surface); padding: 1.25rem 1.2rem 1.15rem; display: flex; flex-direction: column; gap: 0.55rem; position: relative; }
+.mod.sel { background: var(--green-wash); }
+.mod-top { display: flex; justify-content: space-between; gap: 0.6rem; align-items: flex-start; }
+.mod h3 { font-size: 1rem; }
+.mod-domain { font-size: 0.76rem; font-weight: 600; color: var(--green-text); }
+.core-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--on-green); background: var(--green-deep); border-radius: 4px; padding: 0.05rem 0.4rem; margin-left: 0.4rem; vertical-align: 1px; }
+.mod p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.mod q { display: block; font-size: 0.84rem; color: var(--text); line-height: 1.45; quotes: "“" "”"; padding-left: 0.7rem; border-left: 2px solid var(--line); font-style: italic; }
+.mod .items { display: grid; gap: 0.45rem; margin-top: auto; padding-top: 0.4rem; }
+.tok { font-style: normal; font-weight: 600; font-size: 0.78em; background: var(--wash); color: var(--text); padding: 0.05em 0.4em; border-radius: 4px; white-space: nowrap; }
+.tog { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; background: var(--surface); }
+.tog svg { width: 14px; height: 14px; stroke: var(--soft); stroke-width: 2.4; fill: none; }
+.mod.sel .tog { background: var(--green-deep); border-color: var(--green-deep); }
+.mod.sel .tog svg { stroke: var(--on-green); }
+.mod-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 1.1rem; }
+.pill-count { font-size: 0.92rem; color: var(--muted); }
+.pill-count b { color: var(--ink); }
+.std-note { margin-top: 1rem; }
+.ref { text-decoration: none; margin-left: 1px; }
+.ref sup, sup.refs { font-size: 0.68em; font-weight: 600; color: var(--green-text); }
+sup.refs { margin-left: 1px; }
+sup.refs a { color: inherit; text-decoration: none; }
+.band .ref sup { color: var(--band-link); }
+/* Process swimlane */
+.lanes { display: grid; grid-template-columns: 9rem repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.lane-h { padding: 1rem 1rem; font-size: 0.82rem; font-weight: 700; color: var(--muted); border-top: 1px solid var(--line-soft); display: flex; align-items: center; background: var(--surface-2); }
+.step-h { padding: 1rem 1rem 0.9rem; border-left: 1px solid var(--line-soft); position: relative; }
+.step-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-deep); color: var(--on-green); font-size: 0.8rem; font-weight: 700; margin-bottom: 0.45rem; font-variant-numeric: tabular-nums; }
+.step-h b { display: block; color: var(--ink); font-size: 1rem; }
+.step-h span { font-size: 0.78rem; color: var(--soft); }
+.step-h:not(:last-child)::after { content: ""; position: absolute; right: -7px; top: 1.45rem; width: 12px; height: 12px; border-top: 2px solid var(--green); border-right: 2px solid var(--green); transform: rotate(45deg); background: transparent; z-index: 2; }
+.cell { position: relative; padding: 0.9rem 1rem; border-left: 1px solid var(--line-soft); border-top: 1px solid var(--line-soft); font-size: 0.88rem; line-height: 1.45; color: var(--text); }
+.cell.empty { background: repeating-linear-gradient(135deg, transparent 0 7px, var(--line-soft) 7px 8px); }
+.cell.gallup { background: var(--green-wash); }
+.cell.deliver { background: var(--green-pale); font-weight: 600; color: var(--ink); }
+.corner { background: var(--surface-2); }
+.branch { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: center; margin-top: 1.4rem; }
+.branch-lbl { font-size: 0.9rem; color: var(--muted); max-width: 13rem; }
+.branch-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px dashed var(--green); color: var(--ink); font-size: 0.86rem; font-weight: 500; padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; background: var(--surface); }
+.chip:hover { border-style: solid; }
+.gantt { margin-top: clamp(2.5rem, 5vw, 3.2rem); }
+.gantt h3 { margin-bottom: 0.9rem; }
+.g-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; padding: 0.35rem 0; }
+.g-row > span { font-size: 0.86rem; color: var(--text); }
+.g-track { position: relative; height: 18px; background: var(--wash); border-radius: 4px; }
+.g-bar { position: absolute; top: 0; bottom: 0; left: calc((var(--s) - 1) / 18 * 100%); width: calc((var(--e) - var(--s) + 1) / 18 * 100%); background: var(--green); border-radius: 4px; }
+.g-bar.dash { background: var(--green-wash); border: 1.5px dashed var(--green); }
+.g-axis { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; margin-top: 0.3rem; }
+.g-ticks { display: grid; grid-template-columns: repeat(18, 1fr); font-size: 0.7rem; color: var(--soft); }
+.g-ticks span { text-align: left; padding-left: 2px; border-left: 1px solid var(--line); }
+
+/* Configurator */
+.base-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; border: 2px solid var(--green-deep); border-radius: 16px; padding: clamp(1.3rem, 3vw, 1.9rem); background: var(--green-wash); margin-bottom: 2.2rem; }
+.base-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.7rem; margin-bottom: 0.3rem; }
+.base-card > div > p { color: var(--muted); font-size: 0.97rem; margin-bottom: 0.9rem; max-width: 40rem; }
+.base-price { text-align: right; }
+.base-price b { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.3rem); color: var(--green-text); line-height: 1; letter-spacing: -0.02em; }
+.base-price span { font-size: 0.82rem; color: var(--muted); }
+.incl { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 1.5rem; }
+.incl li { position: relative; padding-left: 1.6rem; font-size: 0.93rem; line-height: 1.45; color: var(--text); }
+.incl li svg { position: absolute; left: 0; top: 0.2rem; width: 16px; height: 16px; stroke: var(--green-text); fill: none; stroke-width: 2.4; }
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1.8rem; position: relative; }
+.path::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 21px; height: 2px; background: var(--line); }
+.p-node { position: relative; text-align: center; padding: 0 0.4rem; }
+.p-dot { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 0.55rem; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--line); font-weight: 700; color: var(--soft); font-size: 0.9rem; position: relative; z-index: 1; font-variant-numeric: tabular-nums; transition: background .25s, border-color .25s, color .25s; }
+.p-node.on .p-dot { background: var(--green-deep); border-color: var(--green-deep); color: var(--on-green); }
+.p-node b { display: block; color: var(--ink); font-size: 0.98rem; }
+.p-node span { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.35; max-width: 14rem; margin: 0.15rem auto 0; }
+.config { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.4rem; }
+.presets > span { font-size: 0.9rem; color: var(--muted); margin-right: 0.3rem; }
+.preset { border: 1px solid var(--line); border-radius: 999px; padding: 0.42rem 0.95rem; font-size: 0.88rem; font-weight: 500; background: var(--surface); }
+.preset:hover { border-color: var(--green); }
+.preset[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.stage { margin-bottom: 1.8rem; }
+.stage-h { display: flex; align-items: baseline; gap: 0.7rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); margin-bottom: 0.2rem; }
+.stage-h h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; }
+.stage-h span { font-size: 0.86rem; color: var(--muted); }
+.opt { padding: 1.05rem 0; border-bottom: 1px solid var(--line-soft); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.opt-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.opt-top h4 { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.opt-top .opt-price { font-size: 0.92rem; font-weight: 700; color: var(--green-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.opt-top .opt-price.zero { color: var(--soft); font-weight: 500; }
+.opt p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; max-width: 46rem; }
+.levels { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.lvl { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.05rem; text-align: left; border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.85rem; background: var(--surface); min-width: 8.5rem; transition: border-color .15s, background .15s; }
+.lvl:hover { border-color: var(--green); }
+.lvl b { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.lvl span { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lvl[aria-pressed="true"] { border-color: var(--green-deep); background: var(--green-pale); box-shadow: inset 0 0 0 1px var(--green-deep); }
+.lvl.none[aria-pressed="true"] { border-color: var(--soft); background: var(--wash); box-shadow: none; }
+.lvl.none { min-width: 0; }
+.mchips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mchip { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.8rem 0.35rem 0.55rem; font-size: 0.84rem; background: var(--surface); }
+.mchip i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; }
+.mchip i svg { width: 10px; height: 10px; stroke: transparent; stroke-width: 3; fill: none; }
+.mchip[aria-pressed="true"] { border-color: var(--green-deep); background: var(--green-pale); }
+.mchip[aria-pressed="true"] i { background: var(--green-deep); border-color: var(--green-deep); }
+.mchip[aria-pressed="true"] i svg { stroke: var(--on-green); }
+.mchip em { font-style: normal; font-size: 0.7rem; font-weight: 700; color: var(--green-text); margin-left: 0.1rem; }
+.mmeta { font-size: 0.84rem; color: var(--muted); }
+.mmeta b { color: var(--ink); }
+.summary { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 7.6rem); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.sum-h { padding: 1.1rem 1.3rem; border-bottom: 1px solid var(--line-soft); }
+.sum-h h3 { font-size: 1rem; }
+.sum-h p { font-size: 0.82rem; color: var(--muted); }
+.sum-lines { padding: 0.6rem 1.3rem; max-height: 22rem; overflow-y: auto; }
+.sum-line { display: flex; justify-content: space-between; gap: 1rem; padding: 0.42rem 0; font-size: 0.86rem; border-bottom: 1px dashed var(--line-soft); }
+.sum-line:last-child { border-bottom: 0; }
+.sum-line span { color: var(--text); line-height: 1.35; }
+.sum-line span small { display: block; color: var(--soft); font-size: 0.76rem; font-weight: 400; }
+.sum-line b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sum-line.base span { font-weight: 600; }
+.sum-empty { font-size: 0.84rem; color: var(--soft); padding: 0.5rem 0; }
+.sum-total { padding: 1rem 1.3rem 1.2rem; background: var(--surface-2); border-top: 1px solid var(--line); }
+.sum-total .row { display: flex; justify-content: space-between; align-items: baseline; }
+.sum-total .row span { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.sum-total .row b { font-family: var(--font-display); font-weight: 500; font-size: 2rem; color: var(--green-text); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.sum-total p { font-size: 0.76rem; color: var(--soft); margin: 0.35rem 0 0.9rem; }
+.sum-actions { display: grid; gap: 0.5rem; }
+.sum-actions .btn { width: 100%; font-size: 0.9rem; padding: 0.7rem 1rem; }
+.reset { font-size: 0.84rem; font-weight: 600; color: var(--muted); padding: 0.3rem; text-decoration: underline; text-underline-offset: 0.18em; }
+.reset:hover { color: var(--ink); }
+.mobile-total { display: none; }
+
+/* Scorecard (document) */
+.doc { background: var(--doc-bg); color: var(--doc-text); border: 1px solid var(--doc-line); border-radius: 6px; box-shadow: 0 1px 0 var(--doc-line), 0 18px 40px -22px rgba(0, 0, 0, 0.35); }
+.sc { overflow: hidden; }
+.sc-head { display: grid; grid-template-columns: auto 1fr auto; gap: 1.2rem; align-items: center; padding: 1.3rem 1.6rem; border-bottom: 3px solid var(--doc-green); }
+.sc-head .wm { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.22em; color: var(--doc-muted); font-size: 0.95rem; }
+.sc-head h3 { color: var(--doc-ink); font-size: 1.05rem; }
+.sc-head p { font-size: 0.82rem; color: var(--doc-muted); line-height: 1.4; }
+.sc-ill { font-size: 0.72rem; font-weight: 700; color: var(--doc-lower); border: 1.5px solid var(--doc-lower); border-radius: 4px; padding: 0.2rem 0.5rem; white-space: nowrap; }
+.tabs { display: flex; gap: 0.2rem; padding: 0 1.6rem; border-bottom: 1px solid var(--doc-line); background: var(--doc-wash); overflow-x: auto; }
+.tab { padding: 0.8rem 0.9rem 0.7rem; font-size: 0.88rem; font-weight: 600; color: var(--doc-muted); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--doc-ink); border-bottom-color: var(--doc-green); }
+.tab small { font-weight: 500; color: var(--doc-muted); margin-left: 0.3rem; }
+.panel { padding: 1.4rem 1.6rem 1.6rem; }
+.panel[hidden] { display: none; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem; margin-bottom: 1.6rem; }
+.tile { border: 1px solid var(--doc-line); border-radius: 8px; padding: 0.85rem 0.9rem; }
+.tile-l { font-size: 0.78rem; color: var(--doc-muted); line-height: 1.3; min-height: 2.05rem; }
+.tile-v { font-family: var(--font-display); font-size: 2rem; color: var(--doc-ink); line-height: 1.05; margin-top: 0.3rem; font-variant-numeric: tabular-nums; }
+.tile-n { font-size: 0.78rem; color: var(--doc-muted); }
+.sig { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.74rem; font-weight: 700; border-radius: 4px; padding: 0.12rem 0.45rem; margin-top: 0.45rem; white-space: nowrap; }
+.sig.hi { background: var(--doc-green-pale); color: var(--doc-green-deep); }
+.sig.lo { background: var(--doc-lower-pale); color: var(--doc-lower); }
+.sig.eq { background: var(--doc-wash); color: var(--doc-muted); }
+.sc-mod { margin-top: 1.2rem; }
+.sc-mod h4 { font-size: 0.86rem; font-weight: 700; color: var(--doc-ink); padding-bottom: 0.4rem; border-bottom: 1.5px solid var(--doc-ink); display: flex; justify-content: space-between; }
+.sc-mod h4 span { font-weight: 500; color: var(--doc-muted); font-size: 0.78rem; }
+.sc-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 2.8rem 2.8rem 4.4rem; gap: 0.8rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--doc-line); font-size: 0.86rem; }
+.sc-row .it { color: var(--doc-text); line-height: 1.35; }
+.sc-row .v { text-align: right; font-variant-numeric: tabular-nums; }
+.sc-row .v.c { font-weight: 700; color: var(--doc-ink); }
+.sc-row .v.n { color: var(--doc-muted); }
+.sc-row .sig { margin: 0; justify-self: end; }
+.sc-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 2.8rem 2.8rem 4.4rem; gap: 0.8rem; font-size: 0.72rem; color: var(--doc-muted); font-weight: 600; padding: 0.2rem 0; }
+.sc-cols span:nth-child(3), .sc-cols span:nth-child(4), .sc-cols span:nth-child(5) { text-align: right; }
+.sc .db-track::before { background: var(--doc-line); }
+.sc .db-dot.n { background: var(--doc-bg); border-color: var(--doc-muted); }
+.sc .db-dot.c { background: var(--doc-green); box-shadow: 0 0 0 3px var(--doc-bg); }
+.sc .db-dot.c.is-lower { background: var(--doc-lower); }
+.sc .db-gap { background: var(--doc-green-pale); }
+.sc .db-gap.is-lower { background: var(--doc-lower-pale); }
+.sc-legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin-top: 1.2rem; font-size: 0.78rem; color: var(--doc-muted); align-items: center; }
+.sc-legend > span:not(.sig) { display: inline-flex; align-items: center; gap: 0.4rem; }
+.sc-legend .key-n { background: var(--doc-bg); border-color: var(--doc-muted); }
+.sc-legend .key-c { background: var(--doc-green); }
+.dt-wrap { overflow-x: auto; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 640px; }
+table.dt th { text-align: left; font-size: 0.74rem; color: var(--doc-muted); font-weight: 700; padding: 0.5rem 0.6rem; border-bottom: 1.5px solid var(--doc-ink); background: var(--doc-bg); position: sticky; top: 0; }
+table.dt th.r, table.dt td.r { text-align: right; font-variant-numeric: tabular-nums; }
+table.dt td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--doc-line); color: var(--doc-text); vertical-align: top; }
+table.dt td:first-child { width: 44%; }
+table.dt td:nth-child(2) { white-space: nowrap; }
+table.dt tr.grp td { background: var(--doc-wash); font-weight: 700; color: var(--doc-ink); font-size: 0.8rem; }
+table.dt td.d-hi { color: var(--doc-green-deep); font-weight: 700; }
+table.dt td.d-lo { color: var(--doc-lower); font-weight: 700; }
+.dt-scroll { max-height: 30rem; overflow-y: auto; border: 1px solid var(--doc-line); border-radius: 6px; }
+.heat { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 0.85rem; min-width: 620px; }
+.heat th { font-size: 0.74rem; color: var(--doc-muted); font-weight: 700; text-align: center; padding: 0.3rem; line-height: 1.25; }
+.heat th:first-child { text-align: left; }
+.heat td { text-align: center; padding: 0.65rem 0.4rem; border-radius: 6px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--doc-ink); }
+.heat td:first-child { text-align: left; font-weight: 600; background: transparent; color: var(--doc-text); }
+.heat td.h2 { background: var(--doc-green-mid); } .heat td.h1 { background: var(--doc-green-pale); } .heat td.h0 { background: var(--doc-wash); } .heat td.l1 { background: var(--doc-lower-pale); }
+.heat tr.natl td { font-weight: 500; color: var(--doc-muted); background: transparent; padding-top: 0.8rem; }
+.addon-flag { display: flex; gap: 0.6rem; align-items: center; font-size: 0.84rem; color: var(--doc-text); background: var(--doc-green-pale); border-radius: 8px; padding: 0.65rem 0.9rem; margin-bottom: 1rem; }
+.addon-flag b { color: var(--doc-green-deep); }
+.sc-foot { padding: 0.9rem 1.6rem 1.1rem; border-top: 1px solid var(--doc-line); font-size: 0.76rem; color: var(--doc-muted); line-height: 1.5; background: var(--doc-wash); }
+
+/* Report mock */
+.rp-wrap { position: relative; }
+.rp-strip { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem 0.2rem 1.6rem; scrollbar-width: thin; }
+.page { flex: none; width: 360px; aspect-ratio: 8.5 / 11; scroll-snap-align: start; background: var(--doc-bg); color: var(--doc-text); border: 1px solid var(--doc-line); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.45); position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 1.6rem 1.5rem 1.2rem; font-size: 11px; line-height: 1.5; }
+.page .pg-run { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--doc-muted); border-bottom: 1px solid var(--doc-line); padding-bottom: 0.45rem; margin-bottom: 1.1rem; }
+.page .pg-no { position: absolute; bottom: 0.9rem; right: 1.5rem; font-size: 8.5px; color: var(--doc-muted); }
+.page h5 { font-family: var(--font-display); font-weight: 500; color: var(--doc-ink); font-size: 21px; line-height: 1.1; margin-bottom: 0.7rem; }
+.page p { color: var(--doc-text); margin-bottom: 0.6rem; }
+.cover { background: var(--doc-green-deep); color: #ffffff; border-color: var(--doc-green-deep); padding: 1.8rem 1.6rem; }
+.cover .c-wm { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.24em; font-size: 11px; color: #ffffff; opacity: 0.92; }
+.cover .c-art { margin: auto 0 1.2rem; }
+.cover .c-art line { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; }
+.cover .c-art .g { stroke: #ffffff; stroke-width: 3; stroke-linecap: round; }
+.cover .c-art circle.w { fill: #ffffff; }
+.cover .c-art circle.o { fill: var(--doc-green-deep); stroke: #ffffff; stroke-width: 1.6; }
+.cover .c-title { font-family: var(--font-display); font-size: 36px; line-height: 1.02; letter-spacing: -0.02em; color: #ffffff; margin-bottom: 0.7rem; }
+.cover .c-sub { font-size: 12px; line-height: 1.45; color: #e4f2e1; margin-bottom: 1.3rem; max-width: 22ch; }
+.cover .c-foot { display: flex; justify-content: space-between; font-size: 9px; color: #e4f2e1; border-top: 1px solid rgba(255, 255, 255, 0.35); padding-top: 0.6rem; }
+.kf { display: grid; gap: 0.9rem; }
+.kf div { display: grid; grid-template-columns: 4.4rem 1fr; gap: 0.7rem; align-items: start; border-top: 1px solid var(--doc-line); padding-top: 0.7rem; }
+.kf b { font-family: var(--font-display); font-weight: 500; font-size: 30px; line-height: 1; color: var(--doc-green-deep); font-variant-numeric: tabular-nums; }
+.kf span { font-size: 10.5px; line-height: 1.45; color: var(--doc-text); }
+.pg-chart { display: grid; gap: 0.45rem; margin: 0.4rem 0 0.7rem; }
+.pc-row span { display: block; font-size: 9.5px; color: var(--doc-text); margin-bottom: 0.15rem; line-height: 1.3; }
+.pc-bars { display: grid; gap: 2px; }
+.pc-bars i { display: block; height: 7px; border-radius: 2px; font-style: normal; }
+.pc-bars i.c { background: var(--doc-green); }
+.pc-bars i.n { background: var(--doc-gray-bar); }
+.pc-leg { display: flex; gap: 0.9rem; font-size: 8.5px; color: var(--doc-muted); }
+.pc-leg span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.pc-leg i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.commit { display: grid; gap: 0.7rem; margin-bottom: 0.9rem; }
+.commit div { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; }
+.commit div > b { font-family: var(--font-display); font-size: 17px; color: var(--doc-green-deep); line-height: 1; }
+.commit div p { margin: 0; font-size: 10.5px; }
+.commit div p strong { color: var(--doc-ink); display: block; font-size: 11px; }
+.meth { margin-top: auto; background: var(--doc-wash); border-radius: 4px; padding: 0.6rem 0.7rem; font-size: 8.8px; line-height: 1.45; color: var(--doc-muted); }
+.pull { font-family: var(--font-display); font-size: 13px; line-height: 1.3; color: var(--doc-ink); border-left: 3px solid var(--doc-green); padding-left: 0.6rem; margin: 0.2rem 2rem 0 0; }
+.rp-ctrl { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 0.6rem; }
+.rp-ctrl button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+.rp-ctrl button:hover { border-color: var(--green); }
+.rp-ctrl svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 2; fill: none; }
+.rp-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.2rem; }
+.rp-notes h3 { margin-bottom: 0.3rem; font-size: 1rem; }
+.rp-notes p { font-size: 0.92rem; color: var(--muted); }
+
+/* Uses */
+.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.use { padding: 1.5rem 1.5rem 1.6rem 0; border-bottom: 1px solid var(--line-soft); }
+.use:nth-child(3n+2), .use:nth-child(3n) { padding-left: 1.5rem; border-left: 1px solid var(--line-soft); }
+.use svg { width: 26px; height: 26px; stroke: var(--green-text); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.8rem; }
+.use h3 { margin-bottom: 0.35rem; }
+.use p { font-size: 0.93rem; color: var(--muted); }
+
+/* Why */
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--band-line); }
+.why > div { padding: 1.6rem 2rem 1.8rem 0; border-bottom: 1px solid var(--band-line); }
+.why > div:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--band-line); padding-right: 0; }
+.why h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; margin-bottom: 0.5rem; }
+.why p { font-size: 0.97rem; }
+.inst { margin-top: 2.4rem; }
+.inst h3 { font-size: 1rem; margin-bottom: 0.8rem; color: var(--band-text); }
+.inst ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.inst li { border: 1px solid var(--band-line); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.86rem; color: var(--band-text); }
+.inst .note { color: var(--band-muted); margin-top: 0.9rem; }
+
+/* FAQ */
+.faq { max-width: 50rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 1.1rem 2.5rem 1.1rem 0; position: relative; font-weight: 600; color: var(--ink); font-size: 1.02rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 0.3rem; top: 1.45rem; width: 10px; height: 10px; border-right: 2px solid var(--green-text); border-bottom: 2px solid var(--green-text); transform: rotate(45deg); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(-135deg); top: 1.7rem; }
+.faq details p { padding: 0 0 1.2rem; color: var(--muted); font-size: 0.97rem; max-width: 44rem; }
+
+/* Contact & footer */
+#contact { border-top: 0; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; border-top: 4px solid var(--green); padding-top: 2.2rem; }
+.contact h2 { margin-bottom: 0.8rem; max-width: 20ch; }
+.contact p { color: var(--muted); max-width: 40rem; }
+.person { text-align: right; }
+.person b { display: block; color: var(--ink); font-size: 1.05rem; }
+.person span { display: block; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.9rem; }
+footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line-soft); }
+.sources { display: grid; grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr); gap: 2rem; }
+.sources h3 { font-size: 0.92rem; }
+.sources ol { padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.sources li { font-size: 0.8rem; color: var(--soft); line-height: 1.5; }
+.sources li a { color: var(--muted); }
+.legal { margin-top: 1.8rem; font-size: 0.76rem; color: var(--soft); }
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .config { grid-template-columns: minmax(0, 1fr); }
+  .summary { position: static; }
+  .mobile-total { display: flex; position: sticky; bottom: 0; z-index: 20; margin-top: 1rem; justify-content: space-between; align-items: center; gap: 1rem; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 0.8rem 1.1rem calc(0.8rem + env(safe-area-inset-bottom, 0px)); }
+  .mobile-total span { font-size: 0.86rem; }
+  .mobile-total b { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .mobile-total a { color: var(--paper); font-size: 0.84rem; font-weight: 600; }
+  .lanes { grid-template-columns: 7.5rem repeat(5, minmax(9rem, 1fr)); }
+  .lanes-scroll { overflow-x: auto; }
+}
+@media (max-width: 860px) {
+  .hero-grid, .origin, .np, .cohorts, .sources, .contact { grid-template-columns: minmax(0, 1fr); }
+  .person { text-align: left; }
+  .outcomes, .findings, .db-facts, .uses, .why, .rp-notes { grid-template-columns: minmax(0, 1fr); }
+  .outcome, .outcome + .outcome, .finding, .finding + .finding, .fact, .fact + .fact { padding-left: 0; border-left: 0; padding-right: 0; }
+  .outcome + .outcome, .finding + .finding, .fact + .fact { border-top: 1px solid var(--line); }
+  .use, .use:nth-child(3n+2), .use:nth-child(3n) { padding-left: 0; border-left: 0; padding-right: 0; }
+  .why > div, .why > div:nth-child(even) { padding-left: 0; padding-right: 0; border-left: 0; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .flow-arrow { height: 64px; }
+  .flow-arrow svg { transform: rotate(90deg); min-height: 0; height: 60px; }
+  .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.6rem; }
+  .tl::before { display: none; }
+  .tl-item { border-top: 2px solid var(--band-line); padding-top: 1rem; }
+  .tl-item::before { top: -8px; }
+  .incl { grid-template-columns: minmax(0, 1fr); }
+  .base-card { grid-template-columns: minmax(0, 1fr); }
+  .base-price { text-align: left; order: -1; }
+  .path { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.2rem; }
+  .path::before { display: none; }
+  .sc-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .sc-head .wm { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .hdr-cta { display: none; }
+  .mod-grid { grid-template-columns: minmax(0, 1fr); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db, .axis { grid-template-columns: 6.6rem 1fr 3.6rem; gap: 0.6rem; }
+  .sc-row, .sc-cols { grid-template-columns: minmax(0, 1fr) 2.4rem 2.4rem 4rem; }
+  .sc-row .db-track, .sc-cols span:nth-child(2) { display: none; }
+  .panel, .sc-head, .sc-foot { padding-left: 1rem; padding-right: 1rem; }
+  .tabs { padding: 0 0.6rem; }
+  .page { width: 300px; padding: 1.3rem 1.2rem 1rem; }
+  .cover .c-title { font-size: 31px; }
+  .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-row, .g-axis { grid-template-columns: 6.5rem 1fr; }
+  .funnel div:nth-child(n) { margin-left: 0; }
+  .branch { grid-template-columns: minmax(0, 1fr); }
+  .offer { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Print */
+@media print {
+  :root { padding: 0; }
+  body::before, .site-header, .rp-ctrl, .presets, .sum-actions, .mobile-total, .tabs, .btns { display: none !important; }
+  body { font-size: 11pt; }
+  .section { padding: 1.6rem 0; break-inside: auto; }
+  .band, .cover, .base-card, .p-node.on .p-dot, .sig, .heat td, .np-track i, .db-gap, .db-dot, .g-bar, .cell.gallup, .cell.deliver { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .panel[hidden] { display: block !important; }
+  .rp-strip { flex-wrap: wrap; overflow: visible; }
+  .page, .mod, .opt, .tile, .res, .use, .why > div, .faq details { break-inside: avoid; }
+  .faq details { display: block; }
+  .faq details > p { display: block; }
+  .summary { position: static; }
+  .dt-scroll { max-height: none; overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="Gallup Alumni Survey home">
+      <span class="wordmark">GALLUP<sup>&reg;</sup></span>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-name">Gallup Alumni Survey<span>Validated benchmarks for colleges and universities</span></span>
+    </a>
+    <a class="hdr-cta" href="#build">Build your study</a>
+  </div>
+  <nav class="wrap subnav" aria-label="Sections">
+    <ul>
+      <li><a href="#survey">The survey</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#build">Pricing</a></li>
+      <li><a href="#scorecard">Sample scorecard</a></li>
+      <li><a href="#report">Public report</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Gallup Alumni Survey, formerly the Gallup-Purdue Index</span>
+      <h1>See how your graduates compare with college graduates nationwide.</h1>
+      <p class="lede">Gallup surveys your alumni with the same validated items it uses in its national study of more than 90,000 U.S. college graduates, then benchmarks every result against that national database. You see where your graduates lead, where they trail and which college experiences make the difference.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#build">Build your study</a>
+        <a class="btn btn-quiet" href="#scorecard">View the sample scorecard</a>
+      </div>
+    </div>
+    <figure class="bench hero-anim" id="heroBench" aria-label="Illustrative comparison of an institution’s graduates with national graduates on five measures">
+      <div class="bench-top">
+        <figcaption class="bench-title">Your graduates compared with U.S. graduates of the same years</figcaption>
+        <span class="tag-ill">Illustrative</span>
+      </div>
+      <div class="legend"><span><i class="key key-c"></i>Your graduates</span><span><i class="key key-n"></i>National</span></div>
+      <div class="db" data-n="33" data-c="41" data-max="60"><span class="db-label">Engaged at work</span><div class="db-track"><i class="db-gap"></i><i class="db-dot n"></i><i class="db-dot c"></i></div><span class="db-val">41%<small>33%</small></span></div>
+      <div class="db" data-n="54" data-c="57" data-max="60"><span class="db-label">Thriving in life</span><div class="db-track"><i class="db-gap"></i><i class="db-dot n"></i><i class="db-dot c"></i></div><span class="db-val">57%<small>54%</small></span></div>
+      <div class="db" data-n="17" data-c="26" data-max="60"><span class="db-label">Emotionally attached</span><div class="db-track"><i class="db-gap"></i><i class="db-dot n"></i><i class="db-dot c"></i></div><span class="db-val">26%<small>17%</small></span></div>
+      <div class="db" data-n="38" data-c="44" data-max="60"><span class="db-label">Education worth the cost</span><div class="db-track"><i class="db-gap"></i><i class="db-dot n"></i><i class="db-dot c"></i></div><span class="db-val">44%<small>38%</small></span></div>
+      <div class="db" data-n="25" data-c="19" data-max="60"><span class="db-label">Had a mentor</span><div class="db-track"><i class="db-gap"></i><i class="db-dot n"></i><i class="db-dot c"></i></div><span class="db-val">19%<small>25%</small></span></div>
+      <div class="axis" aria-hidden="true"><span></span><div class="axis-ticks"><span>0%</span><span>20%</span><span>40%</span><span>60%</span></div><span></span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="survey">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Background</span>
+      <h2>Great jobs. Great lives.</h2>
+      <p>Most measures of graduate success stop at job placement and first salary. The Gallup Alumni Survey asks a broader question: are graduates engaged in their work, thriving in their lives and still connected to the institution that prepared them? And which experiences in college predict those outcomes?</p>
+    </div>
+
+    <div class="outcomes">
+      <div class="outcome">
+        <div class="outcome-tag">Great jobs</div>
+        <div class="outcome-sub">Workplace engagement</div>
+        <p>Employment, type of work and whether graduates are engaged at work, measured with items from Gallup’s Q12 employee engagement research. Engagement goes beyond job satisfaction: it captures whether people do what they do best, like what they do and feel connected to their work.</p>
+      </div>
+      <div class="outcome">
+        <div class="outcome-tag">Great lives</div>
+        <div class="outcome-sub">Wellbeing</div>
+        <p>Gallup’s Life Evaluation Index and the five elements of wellbeing: career, social, financial, community and physical. Graduates are classified as thriving, struggling or suffering, the same framework Gallup uses to study wellbeing in the U.S. and around the world.</p>
+      </div>
+      <div class="outcome">
+        <div class="outcome-tag">Great experiences</div>
+        <div class="outcome-sub">College experience and attachment</div>
+        <p>How graduates look back on support, mentoring and applied learning in college, and whether they remain emotionally attached to their alma mater, adapted from Gallup’s research on customer engagement.</p>
+      </div>
+    </div>
+
+    <div class="origin">
+      <div>
+        <p>Gallup and Purdue University launched the study in 2014 as the Gallup-Purdue Index, with support from Lumina Foundation. The inaugural national survey interviewed more than 30,000 graduates, and Purdue surveyed its own alumni at the same time to compare against the nation.<a class="ref" href="#src-2"><sup>2</sup></a></p>
+        <p>The national study has continued since, now as the Gallup Alumni Survey, and individual institutions and university systems have used it to measure their graduates against the national benchmark.<a class="ref" href="#src-1"><sup>1</sup></a></p>
+      </div>
+      <div>
+        <p>The central finding has held up: where graduates went to college matters less than how they experienced it. Support from faculty and mentors, and experiences like long projects and internships, relate more strongly to engagement and wellbeing after college than the type of institution a graduate attended.<a class="ref" href="#src-3"><sup>3</sup></a></p>
+        <p>That makes the survey useful for improvement, not only for reporting. It points institutions to experiences they can change.</p>
+      </div>
+    </div>
+
+    <div class="research">
+      <h3>What the research shows</h3>
+      <p>Gallup’s national data connect six college experiences, the “Big Six,” to how graduates are doing years later.</p>
+      <div class="flow">
+        <div class="six" aria-label="The Big Six college experiences">
+          <div class="six-group">
+            <h4>Support</h4>
+            <ul>
+              <li>A professor who made them excited about learning</li>
+              <li>Professors who cared about them as a person</li>
+              <li>A mentor who encouraged them to pursue their goals and dreams</li>
+            </ul>
+          </div>
+          <div class="six-group">
+            <h4>Experiential learning</h4>
+            <ul>
+              <li>A project that took a semester or more to complete</li>
+              <li>An internship or job where they applied classroom learning</li>
+              <li>Extreme involvement in extracurricular activities and organizations</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 60 120" preserveAspectRatio="none"><path d="M4 60 H48"/><path class="head" d="M46 52 L58 60 L46 68 Z"/></svg>
+        </div>
+        <div class="results">
+          <div class="res"><b>Engagement at work</b><span>Graduates whose professors cared about them, made them excited to learn and encouraged their dreams had more than double the odds of being engaged at work.<a class="ref" href="#src-2"><sup>2</sup></a></span></div>
+          <div class="res"><b>Mentoring</b><span>Graduates are almost twice as likely to be engaged at work if they had a mentor who encouraged their goals and dreams.<a class="ref" href="#src-4"><sup>4</sup></a></span></div>
+          <div class="res"><b>Wellbeing</b><span>Graduates are 1.4 times as likely to be thriving in all five elements of wellbeing if a professor cared about them as a person.<a class="ref" href="#src-4"><sup>4</sup></a></span></div>
+          <div class="res"><b>Preparation for life</b><span>Graduates who had all six experiences were far more likely to say college prepared them well for life after graduation.<a class="ref" href="#src-3"><sup>3</sup></a></span></div>
+        </div>
+      </div>
+      <div class="findings">
+        <div class="finding"><div class="big num">3%</div><p>of graduates in the inaugural study strongly agreed they had all six experiences.</p><cite>2014 Gallup-Purdue Index</cite></div>
+        <div class="finding"><div class="big num">82%</div><p>of graduates with all six strongly agreed college prepared them well for life outside it.</p><cite>2014 Gallup-Purdue Index</cite></div>
+        <div class="finding"><div class="big num">5%</div><p>of graduates with none of the six said the same.</p><cite>2014 Gallup-Purdue Index</cite></div>
+      </div>
+    </div>
+
+    <div class="natdb" id="database">
+      <h3>The national database: a benchmark built over more than a decade</h3>
+      <p class="natdb-lede">Every Gallup Alumni Survey result for your institution sits beside the same measure for college graduates nationwide. The national comparison comes from Gallup’s ongoing national study, which uses the same items your alumni answer.<a class="ref" href="#src-1"><sup>1</sup></a></p>
+    <div class="db-facts">
+      <div class="fact"><b>More than 90,000 graduates</b><p>U.S. adults with a bachelor’s degree or higher have taken part in the national study, along with about 1,500 associate degree holders.</p></div>
+      <div class="fact"><b>Drawn from Gallup’s national studies</b><p>Participants come from Gallup’s studies of U.S. adults, including the Gallup Panel and the U.S. Gallup Poll, and complete the survey on the web.</p></div>
+      <div class="fact"><b>Weighted to the population</b><p>National samples are weighted by gender, age, race, Hispanic ethnicity, education and region, using Current Population Survey targets for degree holders.</p></div>
+    </div>
+    <div class="tl" aria-label="National study administrations">
+      <div class="tl-item"><div class="tl-year">2014</div><p>Inaugural study with Purdue University and Lumina Foundation; more than 30,000 graduates.</p></div>
+      <div class="tl-item"><div class="tl-year">2015</div><p>Student debt, college experiences and whether college was worth the cost.</p></div>
+      <div class="tl-item"><div class="tl-year">2016</div><p>How graduates used and valued career services.</p></div>
+      <div class="tl-item"><div class="tl-year">2018</div><p>Mentoring: who mentors students and why it matters.<a class="ref" href="#src-6"><sup>6</sup></a></p></div>
+      <div class="tl-item"><div class="tl-year">2019</div><p>Fifth national administration.</p></div>
+      <div class="tl-item ongoing"><div class="tl-year">2021 to 2025</div><p>Recent rounds, most recently in November 2025.<a class="ref" href="#src-5"><sup>5</sup></a></p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What the survey measures</span>
+      <h2>Validated modules, benchmarked item by item</h2>
+      <p>The base package includes up to five modules. The four core modules, covering work, wellbeing, the college experience and attachment, are preselected, which leaves room for one more at no added cost. Each module is built from Gallup-validated items with a national comparison, so every result on your scorecard sits next to the national figure.</p>
+    </div>
+    <div class="mod-grid" id="modGrid"></div>
+    <div class="mod-status">
+      <span class="pill-count" id="modCount"></span>
+      <a class="btn btn-quiet" href="#build">Continue to the study builder</a>
+    </div>
+    <p class="note std-note">Standard demographic and enrollment questions, such as graduation year, degree and first-generation status, are part of every survey and do not count toward the five modules. Each national benchmark comes from the most recent national administration that asked the item.</p>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How it works</span>
+      <h2>From your alumni list to a national comparison</h2>
+      <p>Your institution makes a few decisions and shares contact records. Gallup handles the survey from invitation to scorecard, so alumni hear from an independent research organization.</p>
+    </div>
+    <div class="lanes-scroll">
+      <div class="lanes" role="table" aria-label="Who does what at each step">
+        <div class="corner" role="columnheader"></div>
+        <div class="step-h" role="columnheader"><span class="step-n">1</span><b>Scope</b><span>Weeks 1 to 2</span></div>
+        <div class="step-h" role="columnheader"><span class="step-n">2</span><b>Prepare</b><span>Weeks 2 to 4</span></div>
+        <div class="step-h" role="columnheader"><span class="step-n">3</span><b>Field</b><span>Weeks 5 to 8</span></div>
+        <div class="step-h" role="columnheader"><span class="step-n">4</span><b>Benchmark</b><span>Weeks 9 to 11</span></div>
+        <div class="step-h" role="columnheader"><span class="step-n">5</span><b>Deliver</b><span>Weeks 12 to 13</span></div>
+
+        <div class="lane-h" role="rowheader">Your institution</div>
+        <div class="cell" role="cell">Choose modules, graduation years and any add-ons.</div>
+        <div class="cell" role="cell">Share alumni contact records with Gallup securely. Send an optional heads-up to alumni.</div>
+        <div class="cell" role="cell">Encourage participation through alumni channels, if you choose.</div>
+        <div class="cell empty" role="cell"><span class="sr">No action needed</span></div>
+        <div class="cell" role="cell">Review results with Gallup and choose next steps.</div>
+
+        <div class="lane-h" role="rowheader">Gallup</div>
+        <div class="cell gallup" role="cell">Confirm the design and the national comparison cohort.</div>
+        <div class="cell gallup" role="cell">Program the survey and prepare invitations sent from a Gallup address.</div>
+        <div class="cell gallup" role="cell">Invite alumni by email and send reminders over about four weeks.</div>
+        <div class="cell gallup" role="cell">Clean the data, match the national cohort and test each difference for statistical significance.</div>
+        <div class="cell deliver" role="cell">Scorecard and data tables comparing every item with the national benchmark.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Pricing</span>
+      <h2>Start with the benchmark. Add what you need.</h2>
+      <p>Every study begins with Gallup Validated Benchmarks. Institutions that want deeper analysis, a public report or help putting results to work can add options at the level that fits. The estimate updates as you choose.</p>
+    </div>
+
+    <div class="base-card">
+      <div>
+        <h3>Gallup Validated Benchmarks</h3>
+        <p>The core Gallup Alumni Survey for your institution, with results compared against the national database on every item.</p>
+        <ul class="incl">
+          <li><svg><use href="#i-check"/></svg>Gallup deploys the survey to your alumni, with invitations and reminders sent by Gallup</li>
+          <li><svg><use href="#i-check"/></svg>Up to five validated modules, plus standard demographic and enrollment questions</li>
+          <li><svg><use href="#i-check"/></svg>Benchmarks against the Gallup national database, matched to your alumni’s graduation years</li>
+          <li><svg><use href="#i-check"/></svg>A scorecard and data tables comparing campus and national results on all items</li>
+        </ul>
+      </div>
+      <div class="base-price"><b class="num">$42,500</b><span>Base package</span></div>
+    </div>
+
+    <div class="path" id="path" aria-label="Your study at each stage">
+      <div class="p-node on" data-stage="measure"><div class="p-dot" id="pc-measure">1</div><b>Measure</b><span>Modules, new items and peer cohorts</span></div>
+      <div class="p-node" data-stage="understand"><div class="p-dot" id="pc-understand">0</div><b>Understand</b><span>Custom reporting, appended data and interviews</span></div>
+      <div class="p-node" data-stage="share"><div class="p-dot" id="pc-share">0</div><b>Share</b><span>Narrative report, presentation, launch and communications</span></div>
+      <div class="p-node" data-stage="act"><div class="p-dot" id="pc-act">0</div><b>Act</b><span>Workshops that turn findings into plans</span></div>
+    </div>
+
+    <div class="config">
+      <div>
+        <div id="stages"></div>
+      </div>
+      <aside class="summary" aria-label="Estimate summary">
+        <div class="sum-h"><h3>Your study</h3><p>Estimated investment</p></div>
+        <div class="sum-lines" id="sumLines"></div>
+        <div class="sum-total">
+          <div class="row"><span>Estimated total</span><b id="sumTotal" class="num">$42,500</b></div>
+          <p>Add-on prices are estimates. Gallup confirms final pricing in scoping. On-campus options include Gallup travel.</p>
+          <div class="sum-actions">
+            <a class="btn btn-primary" id="mailBtn" href="mailto:justin_lall@gallup.com">Email this study to Gallup</a>
+            <a class="btn btn-quiet" href="#scorecard">See what you receive</a>
+            <button class="reset" type="button" data-reset>Reset to the core study</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="mobile-total" aria-hidden="true"><span>Estimated total</span><b id="mobTotal" class="num">$42,500</b><a href="#sumLines">Details</a></div>
+  </div>
+</section>
+
+<section class="section" id="scorecard">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What you receive</span>
+      <h2>A scorecard that shows where you lead and where you trail</h2>
+      <p>The base package delivers a scorecard of headline measures and every item by module, plus data tables with the full response distribution for your alumni and the national comparison. Here is what that looks like for a fictional institution.</p>
+    </div>
+    <div class="doc sc">
+      <div class="sc-head">
+        <span class="wm">GALLUP</span>
+        <div>
+          <h3>Gallup Alumni Survey Scorecard: Example University</h3>
+          <p>Bachelor’s graduates of 2015 to 2024 compared with U.S. bachelor’s graduates of the same years</p>
+        </div>
+        <span class="sc-ill">Illustrative data</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Scorecard views">
+        <button class="tab" role="tab" id="t-score" aria-controls="p-score" aria-selected="true">Scorecard</button>
+        <button class="tab" role="tab" id="t-tables" aria-controls="p-tables" aria-selected="false" tabindex="-1">Data tables</button>
+        <button class="tab" role="tab" id="t-college" aria-controls="p-college" aria-selected="false" tabindex="-1">By college<small>with custom reporting</small></button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-score" aria-labelledby="t-score">
+        <div class="tiles" id="tiles"></div>
+        <div class="sc-cols" aria-hidden="true"><span>Item</span><span></span><span>Ex. U</span><span>Natl.</span><span>Difference</span></div>
+        <div id="scMods"></div>
+        <div class="sc-legend">
+          <span><i class="key key-c"></i>Example University</span>
+          <span><i class="key key-n"></i>National</span>
+          <span class="sig hi">Higher</span><span class="sig eq">Similar</span><span class="sig lo">Lower</span>
+          <span>In a live scorecard, higher and lower mark differences that are statistically significant.</span>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-tables" aria-labelledby="t-tables" hidden>
+        <div class="dt-wrap dt-scroll">
+          <table class="dt" id="dtable"><caption class="sr">Data tables comparing Example University and national graduates</caption></table>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-college" aria-labelledby="t-college" hidden>
+        <div class="addon-flag"><b>Customized reporting add-on.</b> The same headline measures, reported for each college or school, so deans can see their own results.</div>
+        <div class="dt-wrap"><table class="heat" id="heat"><caption class="sr">Headline measures by college</caption></table></div>
+        <p class="note" style="color:var(--doc-muted);margin-top:0.8rem">Shading shows the difference from the national figure: darker green is well above, light green is above, gray is similar and orange is below.</p>
+      </div>
+      <div class="sc-foot">Example University is fictional and all figures shown are for demonstration only. A live scorecard reports the number of respondents and the margin of sampling error for each comparison.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Narrative report add-on</span>
+      <h2>A public report written for the people you answer to</h2>
+      <p>Many institutions publish their Gallup results. The narrative report turns the scorecard into a designed, Gallup-written document for trustees, prospective students and families, donors and policymakers. Choose 10, 20 or 30 pages.</p>
+    </div>
+    <div class="rp-wrap">
+      <div class="rp-ctrl">
+        <button type="button" id="rpPrev" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button type="button" id="rpNext" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <div class="rp-strip" id="rpStrip" tabindex="0" aria-label="Sample report pages, illustrative">
+        <article class="page cover" aria-label="Cover page">
+          <div class="c-wm">GALLUP</div>
+          <svg class="c-art" viewBox="0 0 300 150" aria-hidden="true">
+            <line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="55" x2="300" y2="55"/><line x1="0" y1="90" x2="300" y2="90"/><line x1="0" y1="125" x2="300" y2="125"/>
+            <line class="g" x1="120" y1="20" x2="196" y2="20"/><circle class="o" cx="120" cy="20" r="6"/><circle class="w" cx="196" cy="20" r="7"/>
+            <line class="g" x1="70" y1="55" x2="164" y2="55"/><circle class="o" cx="70" cy="55" r="6"/><circle class="w" cx="164" cy="55" r="7"/>
+            <line class="g" x1="150" y1="90" x2="214" y2="90"/><circle class="o" cx="150" cy="90" r="6"/><circle class="w" cx="214" cy="90" r="7"/>
+            <line class="g" x1="96" y1="125" x2="240" y2="125"/><circle class="o" cx="96" cy="125" r="6"/><circle class="w" cx="240" cy="125" r="7"/>
+          </svg>
+          <div class="c-title">Great Jobs, Great Lives</div>
+          <div class="c-sub">How Example University graduates are faring in work and life</div>
+          <div class="c-foot"><span>2027 Alumni Report</span><span>Example University and Gallup</span></div>
+        </article>
+        <article class="page" aria-label="Key findings page">
+          <div class="pg-run"><span>Great Jobs, Great Lives</span><span>Key findings</span></div>
+          <h5>Key findings</h5>
+          <p>Gallup surveyed Example University graduates and compared their answers with those of college graduates nationwide.</p>
+          <div class="kf">
+            <div><b>41%</b><span>of employed graduates are engaged at work, compared with 33% of graduates nationally.</span></div>
+            <div><b>26%</b><span>are emotionally attached to Example University, compared with 17% of graduates nationally.</span></div>
+            <div><b>44%</b><span>strongly agree their education was worth the cost, compared with 38% nationally.</span></div>
+            <div><b>19%</b><span>strongly agree they had a mentor who encouraged their goals and dreams, below the national figure of 25%. This is the clearest opportunity in the data.</span></div>
+          </div>
+          <span class="pg-no">2</span>
+        </article>
+        <article class="page" aria-label="Chart page">
+          <div class="pg-run"><span>Great Jobs, Great Lives</span><span>The college experience</span></div>
+          <h5>Where Example University stands on the Big Six</h5>
+          <p>Percentage of graduates who strongly agree</p>
+          <div class="pc-leg"><span><i style="background:var(--doc-green)"></i>Example University</span><span><i style="background:var(--doc-gray-bar)"></i>National</span></div>
+          <div class="pg-chart" id="pgChart"></div>
+          <div class="pull">Graduates who had applied learning and support report stronger outcomes at work and in life.</div>
+          <span class="pg-no">7</span>
+        </article>
+      </div>
+    </div>
+    <div class="rp-notes">
+      <div><h3>Written and designed by Gallup</h3><p>Gallup researchers write the narrative, and Gallup designers lay out the charts, findings and methodology to Gallup publication standards.</p></div>
+      <div><h3>Built for public audiences</h3><p>Plain language and clear comparisons for readers who will never open a data table, with a methodology section for those who will.</p></div>
+      <div><h3>Ready to launch</h3><p>Pair the report with a presentation, a launch event and communications support to put the findings in front of the right people.</p></div>
+    </div>
+    <p class="note" style="margin-top:1.4rem">Sample pages are illustrative. Example University and all figures shown are fictional.</p>
+  </div>
+</section>
+
+<section class="section" id="uses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Putting results to work</span>
+      <h2>How institutions use the results</h2>
+    </div>
+    <div class="uses">
+      <div class="use"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Strategic planning</h3><p>Set goals around the experiences that predict outcomes, then measure progress against them.</p></div>
+      <div class="use"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg><h3>Accreditation and accountability</h3><p>Show accreditors, state boards and legislators evidence of graduates’ long-term outcomes.</p></div>
+      <div class="use"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"/></svg><h3>Admissions and enrollment</h3><p>Give prospective students and families benchmarked outcomes from an independent source.</p></div>
+      <div class="use"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/></svg><h3>Advancement and alumni relations</h3><p>Understand how attached alumni are, and what drives that attachment, before the next campaign.</p></div>
+      <div class="use"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11h5M18.5 8.5v5"/></svg><h3>Student success and career services</h3><p>See whether mentoring, internships and long projects are reaching students, and for whom.</p></div>
+      <div class="use"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Board and leadership reporting</h3><p>Give trustees one clear, benchmarked view of how graduates are doing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Why Gallup</span>
+      <h2>Gallup-quality measurement, sized for one campus</h2>
+      <p>The Gallup Alumni Survey brings the measures Gallup uses to study workplaces and wellbeing across the U.S. and the world to a single institution’s graduates.</p>
+    </div>
+    <div class="why">
+      <div><h3>Validated measures</h3><p>Engagement is measured with items from Gallup’s Q12 research, the foundation of decades of Gallup workplace studies. Wellbeing uses Gallup’s Life Evaluation Index and the five elements of wellbeing. The Big Six and attachment items come from the Gallup-Purdue Index.</p></div>
+      <div><h3>A benchmark matched to your graduates</h3><p>Your results are compared with national graduates of the same years, from a national study weighted to the U.S. population of degree holders.</p></div>
+      <div><h3>Independent administration</h3><p>Gallup invites alumni, collects and analyzes the data, and reports every comparison with its sample size and margin of error, so results carry weight with outside audiences.</p></div>
+      <div><h3>Built for improvement</h3><p>Because the survey links outcomes to experiences an institution can change, results point to action. Repeating the survey shows whether that action is working.</p></div>
+    </div>
+    <div class="inst">
+      <h3>Institutions and systems that have published Gallup alumni results include</h3>
+      <ul>
+        <li>Purdue University</li><li>University of Virginia</li><li>The Ohio State University</li><li>Virginia Tech</li><li>The University of Texas at Austin</li><li>Western Governors University</li><li>Temple University</li><li>University of Pittsburgh</li><li>University of New Hampshire</li><li>James Madison University</li><li>Robert Morris University</li><li>Goucher College</li><li>Lindenwood University</li><li>Saint Michael’s College</li><li>Walden University</li><li>University of Tennessee at Martin</li><li>The University of North Carolina System</li>
+      </ul>
+      <p class="note">Listed from public reports released by each institution or by Gallup.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Questions</span><h2>Common questions</h2></div>
+    <div class="faq">
+      <details><summary>What does our institution need to provide?</summary><p>An alumni contact list with email addresses for the graduation years you want to study. If you add custom analyses with appended data, Gallup will also ask for the institutional records you want to link, such as major or participation in specific programs.</p></details>
+      <details><summary>Who contacts our alumni?</summary><p>Gallup sends the invitations and reminders from a Gallup email address. Many institutions send a short note in advance so alumni know the survey is coming and why it matters.</p></details>
+      <details><summary>Which alumni can we include?</summary><p>The national benchmark covers bachelor’s degree holders, so benchmarked results focus on undergraduate alumni from the graduation years you choose. Gallup can advise during scoping on including graduate or professional alumni.</p></details>
+      <details><summary>Do new custom items have national benchmarks?</summary><p>No. Newly developed items are reported for your alumni only, because the national study has not asked them. Items in the validated modules all carry national comparisons.</p></details>
+      <details><summary>How long does a study take?</summary><p>About 12 to 13 weeks from kickoff to scorecard in a typical study. A narrative report usually adds five to six weeks, and launch timing is set with your communications calendar.</p></details>
+      <details><summary>Can we publish our results?</summary><p>Yes. Many institutions publish their results, and the narrative report is designed for that purpose. Gallup reviews public materials that cite the study so comparisons are described accurately.</p></details>
+      <details><summary>Can we repeat the survey?</summary><p>Yes. Repeating the survey on a regular cycle shows whether changes on campus are reaching graduates. Western Governors University, for example, has partnered with Gallup on its alumni survey since 2014.<a class="ref" href="#src-5"><sup>5</sup></a></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Start your Gallup Alumni Survey</h2>
+        <p>Tell us about your graduates and what you want to learn. We will recommend modules and options, confirm pricing and set a timeline that fits your calendar.</p>
+      </div>
+      <div class="person">
+        <b>Justin Lall</b>
+        <span>Partner, Gallup</span>
+        <a class="btn btn-primary" href="mailto:justin_lall@gallup.com?subject=Gallup%20Alumni%20Survey">Email Justin</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sources">
+      <h3>Sources</h3>
+      <ol>
+        <li id="src-1">Gallup. <a href="https://www.gallup.com/185474/strada-gallup-alumni-survey.aspx">How Does the Gallup Alumni Survey Work?</a> Methodology.</li>
+        <li id="src-2">Gallup. <a href="https://www.gallup.com/services/176768/2014-gallup-purdue-index-report.aspx">Great Jobs, Great Lives: The 2014 Gallup-Purdue Index Report.</a></li>
+        <li id="src-3">Seymour, S., and Lopez, S. <a href="https://news.gallup.com/poll/182306/big-six-college-experiences-linked-life-preparedness.aspx">“Big Six” College Experiences Linked to Life Preparedness.</a> Gallup.</li>
+        <li id="src-4">Gallup. <a href="https://www.gallup.com/education/194264/gallup-alumni-survey.aspx">Gallup Alumni Survey: Measuring College and University Outcomes.</a></li>
+        <li id="src-5">Gallup. <a href="https://www.gallup.com/file/analytics/710591/WGU-report-2026.pdf">The Value of the WGU Experience</a> (2026). National comparison data for 1,534 U.S. bachelor’s graduates of 2020 to 2024 from the Gallup Alumni Survey.</li>
+        <li id="src-6">Strada Education Network and Gallup. <a href="https://news.gallup.com/file/reports/244058/Strada-GallupAlumniSurvey_Year4Report.pdf">2018 Strada-Gallup Alumni Survey: Mentoring College Students to Success.</a></li>
+      </ol>
+    </div>
+    <p class="legal">Copyright &copy; 2026 Gallup, Inc. All rights reserved. Gallup&reg; and Q12&reg; are trademarks of Gallup, Inc. The Gallup Alumni Survey was formerly known as the Gallup-Purdue Index.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  var BASE = 42500;
+  var INCLUDED_MODULES = 5;
+  var EXTRA_MODULE_PRICE = [0, 4500, 8500, 12000];
+  var CONTACT = 'justin_lall@gallup.com';
+
+  var MODULES = [
+    { id: 'work', name: 'Work and engagement', domain: 'Great jobs',
+      desc: 'Employment status, type of work and workplace engagement, measured with three items drawn from Gallup’s Q12 employee engagement research.',
+      items: ['I have the ideal job for me.', 'I am deeply interested in the work that I do.'] },
+    { id: 'wellbeing', name: 'Wellbeing', domain: 'Great lives',
+      desc: 'Gallup’s Life Evaluation Index, which asks graduates to rate their lives today and five years from now, plus the five elements of wellbeing: career, social, financial, community and physical.',
+      items: ['On which step of the ladder would you say you personally feel you stand at this time?'] },
+    { id: 'bigsix', name: 'The Big Six college experiences', domain: 'Great experiences',
+      desc: 'Three forms of support and three forms of experiential learning that Gallup research links to engagement and wellbeing after college.',
+      items: ['My professors at {U} cared about me as a person.', 'I had an internship or job that allowed me to apply what I was learning in the classroom.'] },
+    { id: 'attach', name: 'Alumni attachment and advocacy', domain: 'Great experiences',
+      desc: 'Emotional attachment to the institution and how likely graduates are to recommend it to others.',
+      items: ['I can’t imagine a world without {U}.', 'How likely is it that you would recommend {U} to family, friends or colleagues?'] },
+    { id: 'value', name: 'Value and return', domain: 'Outcomes',
+      desc: 'Whether graduates believe their education was worth the cost, how much they borrowed and how well they were prepared for life after college.',
+      items: ['My education from {U} was worth the cost.', '{U} prepared me well for life outside of college.'] },
+    { id: 'belong', name: 'Belonging, respect and support', domain: 'Campus experience',
+      desc: 'Sense of belonging, respect from faculty and staff, access to academic resources and whether the institution kept students’ interests in mind.',
+      items: ['I felt as if I belonged at {U}.', 'I was treated with respect by faculty members while obtaining my undergraduate degree at {U}.'] },
+    { id: 'mentor', name: 'Mentorship and career guidance', domain: 'Campus experience',
+      desc: 'Goes beyond the Big Six: who mentored graduates, where they found career advice and how they used career services.',
+      items: ['While attending {U}, I had a mentor who encouraged me to pursue my goals and dreams.'] },
+    { id: 'skills', name: 'Skills and career readiness', domain: 'Outcomes',
+      desc: 'Academic challenge, job-related skills and how often graduates apply what they learned in their work.',
+      items: ['I was challenged academically at {U}.', 'I gained important job-related skills while completing my undergraduate degree at {U}.'] }
+  ];
+  var DEFAULT_MODS = ['work', 'wellbeing', 'bigsix', 'attach'];
+  var CORE = { work: true, wellbeing: true, bigsix: true, attach: true };
+
+  var STAGES = [
+    { id: 'measure', title: 'Measure', sub: 'What the survey covers and who you compare with' },
+    { id: 'understand', title: 'Understand', sub: 'Why the results look the way they do' },
+    { id: 'share', title: 'Share', sub: 'Bring the findings to the people who need them' },
+    { id: 'act', title: 'Act', sub: 'Turn findings into plans' }
+  ];
+
+  var OPTIONS = [
+    { id: 'items', stage: 'measure', title: 'Newly developed items',
+      desc: 'Gallup writes and tests new questions on topics specific to your institution, such as a signature program or a strategic priority. New items are reported for your alumni without a national comparison.',
+      levels: [{ l: 'Up to 5 items', p: 8500 }, { l: 'Up to 10 items', p: 14500 }, { l: 'Up to 20 items', p: 25000 }] },
+    { id: 'cohorts', stage: 'measure', title: 'Peer comparison cohorts',
+      desc: 'Compare with graduates of similar institutions, such as a Carnegie Classification, an athletic division or institutions in your state, in addition to the national benchmark. Gallup confirms each cohort based on available national sample.',
+      levels: [{ l: '1 cohort', p: 4000 }, { l: 'Up to 3 cohorts', p: 9500 }] },
+    { id: 'reporting', stage: 'understand', title: 'Customized reporting',
+      desc: 'Scorecards and data tables for groups within your alumni, such as each college or school, graduation decade, first-generation graduates or former student-athletes.',
+      levels: [{ l: 'Up to 5 groups', p: 7500 }, { l: 'Up to 10 groups', p: 12500 }, { l: 'Up to 20 groups', p: 20000 }] },
+    { id: 'analyses', stage: 'understand', title: 'Custom analyses with appended data',
+      desc: 'Gallup links institutional records, such as major, honors, study abroad, financial aid or athletics, to survey responses to find which experiences predict engagement, wellbeing and attachment for your graduates.',
+      levels: [{ l: 'Focused', s: 'Up to 10 variables', p: 15000 }, { l: 'Comprehensive', s: 'Up to 25 variables', p: 28000 }] },
+    { id: 'idi', stage: 'understand', title: 'Alumni in-depth interviews',
+      desc: 'One-on-one conversations with alumni that add stories and context to the numbers.',
+      levels: [{ l: '10 interviews', p: 14500 }, { l: '20 interviews', p: 26000 }, { l: '30 interviews', p: 36500 }] },
+    { id: 'narrative', stage: 'share', title: 'Narrative report for public stakeholders',
+      desc: 'A designed, Gallup-written report for trustees, prospective students and families, donors and policymakers.',
+      levels: [{ l: '10 pages', p: 19500 }, { l: '20 pages', p: 29500 }, { l: '30 pages', p: 39500 }] },
+    { id: 'presentation', stage: 'share', title: 'Findings presentation',
+      desc: 'A Gallup researcher walks leadership, trustees or campus teams through the results and answers questions.',
+      levels: [{ l: 'Virtual', p: 6500 }, { l: 'On campus', p: 12500 }] },
+    { id: 'launch', stage: 'share', title: 'Study launch event',
+      desc: 'A public release of the findings with a Gallup expert, planned with your communications team.',
+      levels: [{ l: 'Virtual launch', p: 9500 }, { l: 'Campus event', p: 24500 }, { l: 'Gallup headquarters', s: 'Washington, D.C.', p: 65000 }] },
+    { id: 'comms', stage: 'share', title: 'Communications support',
+      desc: 'Essentials covers key messages, a news release and social graphics. The full campaign adds media outreach, op-ed support and spokesperson preparation.',
+      levels: [{ l: 'Essentials', p: 9500 }, { l: 'Full campaign', p: 27500 }] },
+    { id: 'activation', stage: 'act', title: 'Activation workshops',
+      desc: 'Facilitated sessions that turn findings into plans with faculty, student affairs, career services, admissions or advancement teams.',
+      levels: [{ l: '1 workshop', p: 12500 }, { l: '3 workshops', p: 33000 }, { l: '5 workshops', p: 50000 }] }
+  ];
+
+  var state = { mods: {}, opt: {} };
+  DEFAULT_MODS.forEach(function (m) { state.mods[m] = true; });
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tokenize(s) { return esc(s).replace(/\{U\}/g, '<i class="tok">University</i>'); }
+  function findOpt(id) { for (var i = 0; i < OPTIONS.length; i++) { if (OPTIONS[i].id === id) { return OPTIONS[i]; } } return null; }
+  function modCount() { var n = 0; for (var k in state.mods) { if (state.mods.hasOwnProperty(k) && state.mods[k]) { n++; } } return n; }
+  function extraMods() { return Math.max(0, modCount() - INCLUDED_MODULES); }
+  function extraPrice() { return EXTRA_MODULE_PRICE[Math.min(extraMods(), EXTRA_MODULE_PRICE.length - 1)]; }
+  var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* Module catalog */
+  function renderModGrid() {
+    var grid = $('modGrid');
+    if (!grid) { return; }
+    grid.innerHTML = MODULES.map(function (m) {
+      var on = !!state.mods[m.id];
+      return '<div class="mod' + (on ? ' sel' : '') + '">' +
+        '<div class="mod-top"><div><div class="mod-domain">' + esc(m.domain) + (CORE[m.id] ? '<span class="core-tag">Core</span>' : '') + '</div><h3>' + esc(m.name) + '</h3></div>' +
+        '<button type="button" class="tog" data-mod="' + m.id + '" aria-pressed="' + on + '" aria-label="Include ' + esc(m.name) + '">' + CHECK + '</button></div>' +
+        '<p>' + esc(m.desc) + '</p>' +
+        '<div class="items">' + m.items.map(function (it) { return '<q>' + tokenize(it) + '</q>'; }).join('') + '</div>' +
+        '</div>';
+    }).join('');
+    var c = modCount(), x = extraMods();
+    var msg;
+    if (c === 0) { msg = 'Select at least one module.'; }
+    else if (x === 0 && c < INCLUDED_MODULES) { msg = '<b>' + c + ' of 8</b> modules selected. You can add ' + (INCLUDED_MODULES - c) + ' more within the base package.'; }
+    else if (x === 0) { msg = '<b>' + c + ' of 8</b> modules selected, all included in the base package.'; }
+    else { msg = '<b>' + c + ' of 8</b> modules selected: 5 included, ' + x + ' additional for ' + fmt(extraPrice()) + '.'; }
+    $('modCount').innerHTML = msg;
+  }
+
+  /* Study builder */
+  function levelButtons(o) {
+    var sel = state.opt[o.id];
+    var html = '<button type="button" class="lvl none" data-opt="' + o.id + '" data-lvl="-1" aria-pressed="' + (sel === undefined) + '"><b>None</b><span>&nbsp;</span></button>';
+    o.levels.forEach(function (lv, i) {
+      html += '<button type="button" class="lvl" data-opt="' + o.id + '" data-lvl="' + i + '" aria-pressed="' + (sel === i) + '">' +
+        '<b>' + esc(lv.l) + '</b><span>' + (lv.s ? esc(lv.s) + ', ' : '') + fmt(lv.p) + '</span></button>';
+    });
+    return html;
+  }
+
+  function renderStages() {
+    var root = $('stages');
+    if (!root) { return; }
+    root.innerHTML = STAGES.map(function (st) {
+      var body = '';
+      if (st.id === 'measure') {
+        var x = extraMods();
+        body += '<div class="opt"><div class="opt-top"><h4>Validated modules</h4><span class="opt-price' + (x ? '' : ' zero') + '">' + (x ? fmt(extraPrice()) : 'Included') + '</span></div>' +
+          '<p>The four core modules are preselected, and the base package includes up to five. Modules beyond five are ' + fmt(EXTRA_MODULE_PRICE[1]) + ' for one, ' + fmt(EXTRA_MODULE_PRICE[2]) + ' for two and ' + fmt(EXTRA_MODULE_PRICE[3]) + ' for all three remaining.</p>' +
+          '<div class="mchips">' + MODULES.map(function (m) {
+            return '<button type="button" class="mchip" data-mod="' + m.id + '" aria-pressed="' + !!state.mods[m.id] + '"><i>' + CHECK + '</i>' + esc(m.name) + (CORE[m.id] ? '<em>Core</em>' : '') + '</button>';
+          }).join('') + '</div>' +
+          '<span class="mmeta" id="mmeta"></span></div>';
+      }
+      OPTIONS.filter(function (o) { return o.stage === st.id; }).forEach(function (o) {
+        var sel = state.opt[o.id];
+        var price = sel === undefined ? 'Not added' : fmt(o.levels[sel].p);
+        body += '<div class="opt"><div class="opt-top"><h4>' + esc(o.title) + '</h4><span class="opt-price' + (sel === undefined ? ' zero' : '') + '">' + price + '</span></div>' +
+          '<p>' + esc(o.desc) + '</p><div class="levels" role="group" aria-label="' + esc(o.title) + ' level">' + levelButtons(o) + '</div></div>';
+      });
+      return '<div class="stage" id="stage-' + st.id + '"><div class="stage-h"><h3>' + st.title + '</h3><span>' + st.sub + '</span></div>' + body + '</div>';
+    }).join('');
+    var c = modCount();
+    $('mmeta').innerHTML = c === 0 ? 'Select at least one module.' : '<b>' + c + '</b> selected' + (extraMods() ? ', ' + extraMods() + ' beyond the five included' : (c < INCLUDED_MODULES ? ', ' + (INCLUDED_MODULES - c) + ' more included at no added cost' : ''));
+  }
+
+  function lines() {
+    var out = [{ t: 'Gallup Validated Benchmarks', s: modCount() + ' module' + (modCount() === 1 ? '' : 's') + ' selected, national benchmarks, scorecard and data tables', p: BASE, base: true }];
+    if (extraMods()) { out.push({ t: 'Additional validated modules', s: extraMods() + ' beyond the five included', p: extraPrice(), stage: 'measure' }); }
+    OPTIONS.forEach(function (o) {
+      var sel = state.opt[o.id];
+      if (sel !== undefined) { out.push({ t: o.title, s: o.levels[sel].l + (o.levels[sel].s ? ', ' + o.levels[sel].s : ''), p: o.levels[sel].p, stage: o.stage }); }
+    });
+    return out;
+  }
+
+  function total() { return lines().reduce(function (a, l) { return a + l.p; }, 0); }
+
+  function renderSummary() {
+    var ls = lines();
+    var html = ls.map(function (l) {
+      return '<div class="sum-line' + (l.base ? ' base' : '') + '"><span>' + esc(l.t) + '<small>' + esc(l.s) + '</small></span><b>' + fmt(l.p) + '</b></div>';
+    }).join('');
+    if (ls.length === 1) { html += '<p class="sum-empty">No add-ons selected yet.</p>'; }
+    $('sumLines').innerHTML = html;
+    var t = fmt(total());
+    $('sumTotal').textContent = t;
+    $('mobTotal').textContent = t;
+
+    var counts = { measure: 1, understand: 0, share: 0, act: 0 };
+    ls.forEach(function (l) { if (l.stage) { counts[l.stage]++; } });
+    STAGES.forEach(function (st) {
+      var node = document.querySelector('.p-node[data-stage="' + st.id + '"]');
+      $('pc-' + st.id).textContent = counts[st.id];
+      if (node) { node.classList.toggle('on', counts[st.id] > 0); }
+    });
+
+    var body = 'Gallup Alumni Survey study estimate\n\n';
+    ls.forEach(function (l) { body += l.t + ' (' + l.s + '): ' + fmt(l.p) + '\n'; });
+    body += '\nModules: ' + MODULES.filter(function (m) { return state.mods[m.id]; }).map(function (m) { return m.name; }).join('; ') + '\n';
+    body += 'Estimated total: ' + t + '\n\nAdd-on prices are estimates; final pricing is confirmed in scoping.\n';
+    $('mailBtn').setAttribute('href', 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Gallup Alumni Survey study estimate') + '&body=' + encodeURIComponent(body));
+
+  }
+
+  function renderAll() { renderModGrid(); renderStages(); renderSummary(); }
+
+  function toggleMod(id) { state.mods[id] = !state.mods[id]; renderAll(); }
+
+  function resetStudy() {
+    state.mods = {};
+    DEFAULT_MODS.forEach(function (m) { state.mods[m] = true; });
+    state.opt = {};
+    renderAll();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-mod],[data-opt],[data-reset]') : null;
+    if (!t) { return; }
+    if (t.hasAttribute('data-mod')) {
+      var keepFocus = t.className;
+      var mid = t.getAttribute('data-mod');
+      toggleMod(mid);
+      var again = document.querySelector('.' + keepFocus.split(' ')[0] + '[data-mod="' + mid + '"]');
+      if (again) { again.focus(); }
+    } else if (t.hasAttribute('data-opt')) {
+      var id = t.getAttribute('data-opt');
+      var lv = parseInt(t.getAttribute('data-lvl'), 10);
+      if (lv < 0 || state.opt[id] === lv) { delete state.opt[id]; } else { state.opt[id] = lv; }
+      renderStages(); renderSummary();
+      var b = document.querySelector('.lvl[data-opt="' + id + '"][data-lvl="' + (state.opt[id] === undefined ? -1 : state.opt[id]) + '"]');
+      if (b) { b.focus(); }
+    } else if (t.hasAttribute('data-reset')) {
+      resetStudy();
+    }
+  });
+
+  /* Dumbbells */
+  function placeDumbbell(el, max) {
+    var n = parseFloat(el.getAttribute('data-n')), c = parseFloat(el.getAttribute('data-c'));
+    var m = parseFloat(el.getAttribute('data-max')) || max || 100;
+    var np = n / m * 100, cp = c / m * 100;
+    el.style.setProperty('--n', np);
+    el.style.setProperty('--c', cp);
+    el.style.setProperty('--lo', Math.min(np, cp));
+    el.style.setProperty('--hi', Math.max(np, cp));
+    var lower = c < n;
+    el.style.setProperty('--origin', lower ? 'right' : 'left');
+    var gap = el.querySelector('.db-gap'), dot = el.querySelector('.db-dot.c');
+    if (gap) { gap.classList.toggle('is-lower', lower && (n - c) >= 5); }
+    if (dot) { dot.classList.toggle('is-lower', lower && (n - c) >= 5); }
+  }
+
+  /* Scorecard data (illustrative) */
+  var SC = [
+    { mod: 'Work and engagement', note: 'Among all graduates unless noted', rows: [
+      { s: 'Employed full time for an employer', t: 'Employed full time for an employer', k: 'yesno', c: 74, n: 69 },
+      { s: 'Engaged at work, among those employed full time', t: 'Engagement, among those employed full time', k: 'engage', c: 41, n: 33 },
+      { s: 'Strongly agree: I have the ideal job for me', t: 'I have the ideal job for me.', k: 'agree', c: 29, n: 26 },
+      { s: 'Strongly agree: I am deeply interested in my work', t: 'I am deeply interested in the work that I do.', k: 'agree', c: 44, n: 41 }
+    ] },
+    { mod: 'Wellbeing', note: '% thriving', rows: [
+      { s: 'Life evaluation', t: 'Life Evaluation Index', k: 'thrive', c: 57, n: 54 },
+      { s: 'Career wellbeing', t: 'Career wellbeing', k: 'thrive', c: 52, n: 47 },
+      { s: 'Social wellbeing', t: 'Social wellbeing', k: 'thrive', c: 50, n: 48 },
+      { s: 'Financial wellbeing', t: 'Financial wellbeing', k: 'thrive', c: 41, n: 43 },
+      { s: 'Community wellbeing', t: 'Community wellbeing', k: 'thrive', c: 45, n: 44 },
+      { s: 'Physical wellbeing', t: 'Physical wellbeing', k: 'thrive', c: 33, n: 34 }
+    ] },
+    { mod: 'The Big Six college experiences', note: '% strongly agree', rows: [
+      { s: 'A professor made me excited about learning', t: 'I had at least one professor at Example University who made me excited about learning.', k: 'agree', c: 66, n: 63 },
+      { s: 'My professors cared about me as a person', t: 'My professors at Example University cared about me as a person.', k: 'agree', c: 34, n: 27 },
+      { s: 'I had a mentor who encouraged my goals', t: 'I had a mentor who encouraged me to pursue my goals and dreams.', k: 'agree', c: 19, n: 25 },
+      { s: 'I worked on a project of a semester or more', t: 'I worked on a project that took a semester or more to complete.', k: 'agree', c: 38, n: 32 },
+      { s: 'I had an internship that applied my learning', t: 'I had an internship or job that allowed me to apply what I was learning in the classroom.', k: 'agree', c: 35, n: 30 },
+      { s: 'I was extremely active in extracurriculars', t: 'I was extremely active in extracurricular activities and organizations while attending Example University.', k: 'agree', c: 24, n: 20 },
+      { s: 'All six experiences', t: 'Strongly agree to all six experiences', k: 'pct', c: 5, n: 3 }
+    ] },
+    { mod: 'Alumni attachment and advocacy', note: 'Among all graduates', rows: [
+      { s: 'Strongly agree: the perfect school for people like me', t: 'Example University was the perfect school for people like me.', k: 'agree', c: 41, n: 32 },
+      { s: 'Strongly agree: I can’t imagine a world without it', t: 'I can’t imagine a world without Example University.', k: 'agree', c: 30, n: 23 },
+      { s: 'Emotionally attached', t: 'Emotionally attached (strongly agree to both items above)', k: 'pct', c: 26, n: 17 },
+      { s: 'Highly likely to recommend', t: 'How likely is it that you would recommend Example University to family, friends or colleagues?', k: 'nps', c: 52, n: 43 }
+    ] },
+    { mod: 'Value and return', note: 'Among all graduates', rows: [
+      { s: 'Strongly agree: my education was worth the cost', t: 'My education from Example University was worth the cost.', k: 'agree', c: 44, n: 38 },
+      { s: 'Strongly agree: prepared me well for life after college', t: 'Example University prepared me well for life outside of college.', k: 'agree', c: 33, n: 29 },
+      { s: 'Borrowed to pay for their degree', t: 'Took out student loans to pay for an undergraduate degree', k: 'yesno', c: 56, n: 52 }
+    ] }
+  ];
+  var TILES = [['Engaged at work', 41, 33], ['Thriving in life evaluation', 57, 54], ['Emotionally attached', 26, 17], ['Education was worth the cost', 44, 38], ['Had a mentor who encouraged their goals', 19, 25]];
+
+  function sig(c, n) {
+    var d = c - n;
+    if (d >= 5) { return '<span class="sig hi">+' + d + ' Higher</span>'; }
+    if (d <= -5) { return '<span class="sig lo">\u2212' + Math.abs(d) + ' Lower</span>'; }
+    return '<span class="sig eq">Similar</span>';
+  }
+
+  function renderScorecard() {
+    $('tiles').innerHTML = TILES.map(function (t) {
+      return '<div class="tile"><div class="tile-l">' + esc(t[0]) + '</div><div class="tile-v">' + t[1] + '%</div><div class="tile-n">National ' + t[2] + '%</div>' + sig(t[1], t[2]) + '</div>';
+    }).join('');
+    $('scMods').innerHTML = SC.map(function (g) {
+      return '<div class="sc-mod"><h4>' + esc(g.mod) + '<span>' + esc(g.note) + '</span></h4>' + g.rows.map(function (r) {
+        return '<div class="sc-row"><span class="it">' + esc(r.s) + '</span>' +
+          '<div class="db-track sc-db" data-n="' + r.n + '" data-c="' + r.c + '" data-max="100"><i class="db-gap"></i><i class="db-dot n"></i><i class="db-dot c"></i></div>' +
+          '<span class="v c">' + r.c + '</span><span class="v n">' + r.n + '</span>' + sig(r.c, r.n) + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    var dbs = document.querySelectorAll('.sc-db');
+    for (var i = 0; i < dbs.length; i++) { placeDumbbell(dbs[i], 100); }
+  }
+
+  function dist(k, v) {
+    var r = 100 - v, a, b, c, d;
+    if (k === 'agree') {
+      a = Math.round(r * 0.45); b = Math.round(r * 0.3); c = Math.round(r * 0.15); d = r - a - b - c;
+      return [['5 Strongly agree', v], ['4', a], ['3', b], ['2', c], ['1 Strongly disagree', d]];
+    }
+    if (k === 'thrive') { a = Math.round(r * 0.82); return [['Thriving', v], ['Struggling', a], ['Suffering', r - a]]; }
+    if (k === 'engage') { a = Math.round(r * 0.78); return [['Engaged', v], ['Not engaged', a], ['Actively disengaged', r - a]]; }
+    if (k === 'nps') { a = Math.round(r * 0.55); return [['Promoters, 9 or 10', v], ['Passives, 7 or 8', a], ['Detractors, 0 to 6', r - a]]; }
+    if (k === 'yesno') { return [['Yes', v], ['No', r]]; }
+    return [['Percent', v]];
+  }
+
+  function renderTables() {
+    var html = '<thead><tr><th>Item</th><th>Response</th><th class="r">Example University %</th><th class="r">National %</th><th class="r">Difference</th></tr></thead><tbody>';
+    SC.forEach(function (g) {
+      html += '<tr class="grp"><td colspan="5">' + esc(g.mod) + '</td></tr>';
+      g.rows.forEach(function (r) {
+        var dc = dist(r.k, r.c), dn = dist(r.k, r.n);
+        dc.forEach(function (row, i) {
+          var d = row[1] - dn[i][1];
+          var cls = i === 0 ? (d >= 5 ? ' d-hi' : (d <= -5 ? ' d-lo' : '')) : '';
+          var ds = d === 0 ? '0' : (d > 0 ? '+' + d : '\u2212' + Math.abs(d));
+          html += '<tr><td>' + (i === 0 ? esc(r.t) : '') + '</td><td>' + esc(row[0]) + '</td><td class="r">' + row[1] + '</td><td class="r">' + dn[i][1] + '</td><td class="r' + cls + '">' + ds + '</td></tr>';
+        });
+      });
+    });
+    html += '</tbody>';
+    var tbl = $('dtable');
+    tbl.insertAdjacentHTML('beforeend', html);
+  }
+
+  var COLLEGES = [
+    ['Arts and Sciences', 38, 55, 29, 39, 24],
+    ['Business', 43, 58, 22, 46, 14],
+    ['Engineering', 47, 61, 24, 55, 16],
+    ['Education', 44, 56, 31, 41, 23],
+    ['Health Sciences', 40, 57, 25, 42, 18]
+  ];
+  var NATL = [33, 54, 17, 38, 25];
+  function renderHeat() {
+    var heads = ['Engaged at work', 'Thriving in life evaluation', 'Emotionally attached', 'Worth the cost', 'Had a mentor'];
+    var html = '<thead><tr><th>College</th>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
+    COLLEGES.forEach(function (row) {
+      html += '<tr><td>' + row[0] + '</td>';
+      for (var i = 1; i < row.length; i++) {
+        var d = row[i] - NATL[i - 1];
+        var cls = d >= 10 ? 'h2' : (d >= 5 ? 'h1' : (d > -5 ? 'h0' : 'l1'));
+        html += '<td class="' + cls + '">' + row[i] + '%</td>';
+      }
+      html += '</tr>';
+    });
+    html += '<tr class="natl"><td>National</td>' + NATL.map(function (v) { return '<td>' + v + '%</td>'; }).join('') + '</tr></tbody>';
+    $('heat').insertAdjacentHTML('beforeend', html);
+  }
+
+  function renderReportChart() {
+    var el = $('pgChart');
+    if (!el) { return; }
+    el.innerHTML = SC[2].rows.slice(0, 6).map(function (r) {
+      return '<div class="pc-row"><span>' + esc(r.s) + '</span><div class="pc-bars"><i class="c" style="width:' + (r.c / 70 * 100) + '%"></i><i class="n" style="width:' + (r.n / 70 * 100) + '%"></i></div></div>';
+    }).join('');
+  }
+
+  /* Tabs */
+  function initTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        $(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+        if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+        if (j !== null) { e.preventDefault(); tabs[j].focus(); select(tabs[j]); }
+      });
+    });
+  }
+
+  /* Report strip */
+  function initStrip() {
+    var strip = $('rpStrip');
+    if (!strip) { return; }
+    function step(dir) {
+      var page = strip.querySelector('.page');
+      var w = page ? page.getBoundingClientRect().width + 22 : 380;
+      strip.scrollBy({ left: dir * w, behavior: 'smooth' });
+    }
+    $('rpPrev').addEventListener('click', function () { step(-1); });
+    $('rpNext').addEventListener('click', function () { step(1); });
+  }
+
+  /* Subnav highlight */
+  function initNav() {
+    if (!('IntersectionObserver' in window)) { return; }
+    var links = {};
+    var as = document.querySelectorAll('.subnav a');
+    for (var i = 0; i < as.length; i++) { links[as[i].getAttribute('href').slice(1)] = as[i]; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          for (var k in links) { if (links.hasOwnProperty(k)) { links[k].classList.remove('on'); } }
+          links[en.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    for (var id in links) { if (links.hasOwnProperty(id) && $(id)) { io.observe($(id)); } }
+  }
+
+  /* Process chips jump to stage */
+  var chips = document.querySelectorAll('.chip[data-stage]');
+  for (var ci = 0; ci < chips.length; ci++) {
+    chips[ci].setAttribute('href', '#stage-' + chips[ci].getAttribute('data-stage'));
+  }
+
+  /* Hero */
+  var heroRows = document.querySelectorAll('#heroBench .db');
+  for (var hi = 0; hi < heroRows.length; hi++) { placeDumbbell(heroRows[hi], 60); }
+  var hero = $('heroBench');
+  if (hero) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('go'); }); });
+  }
+
+  renderAll();
+  renderScorecard();
+  renderTables();
+  renderHeat();
+  renderReportChart();
+  initTabs();
+  initStrip();
+  initNav();
+})();
+</script>
+</body>
+</html>
