@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Made and Owned in America | Gallup</title>
+<meta name="claude:search" content="A Gallup concept proposal for a national initiative on how Americans see the businesses they rely on: product and service quality, who owns them and how well they serve. Readers expand sections covering the evidence, the initiative, why now, who can use the findings, a five-year strategy and the founding partnership. White and green editorial layout with charts, a flow chart and a roadmap.">
+<meta name="description" content="A Gallup concept proposal for an annual national study of how Americans see the businesses they rely on: what they make, who owns them and how well they serve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#009d4f; --green-500:#00754a; --green-300:#16c64f;
+  --pale:#e4f2e1; --pale-2:#f1f8ef;
+  --ink:#000000; --text:#262626; --text-2:#545454; --text-3:#6f6f6f;
+  --rule:#d6d9d6; --rule-soft:#e9ece9;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f5f6f5;
+  --btn-bg:#00754a; --btn-fg:#ffffff;
+  --line-a:#009d4f; --line-b:#262626;
+  --c-inc:#00654f; --c-pres:#a8902f; --c-dec:#e0672f; --c-inc-fg:#ffffff; --c-pres-fg:#211c06; --c-dec-fg:#2b0e02;
+  --seg-1:#00754a; --seg-1-fg:#ffffff;
+  --seg-2:#6fc493; --seg-2-fg:#08331f;
+  --seg-3:#dde3de; --seg-3-fg:#262626;
+  --seg-4:#3a3a3a; --seg-4-fg:#ffffff;
+  --seg-5:#8d8d8d; --seg-6:#c4c4c4;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Public Sans',Aptos,'Segoe UI',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --green:#16c64f; --green-500:#5ad68c; --green-300:#16c64f;
+    --pale:#11271a; --pale-2:#0f1f15;
+    --ink:#f4f7f5; --text:#dde3df; --text-2:#aab4ad; --text-3:#8d978f;
+    --rule:#2c3a31; --rule-soft:#1f2b24;
+    --bg:#0b110d; --surface:#121a15; --surface-2:#17211b;
+    --btn-bg:#16c64f; --btn-fg:#06140b;
+    --line-a:#16c64f; --line-b:#e3e8e5;
+    --c-inc:#2fcf8a; --c-pres:#d8bf55; --c-dec:#f28a52; --c-inc-fg:#06140b; --c-pres-fg:#1a1604; --c-dec-fg:#2b0e02;
+    --seg-1:#16c64f; --seg-1-fg:#06140b;
+    --seg-2:#2f7a4f; --seg-2-fg:#eaf6ee;
+    --seg-3:#2a352e; --seg-3-fg:#dde3df;
+    --seg-4:#cfd5d1; --seg-4-fg:#0b110d;
+    --seg-5:#7a857e; --seg-6:#4a554e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --green:#16c64f; --green-500:#5ad68c; --green-300:#16c64f;
+  --pale:#11271a; --pale-2:#0f1f15;
+  --ink:#f4f7f5; --text:#dde3df; --text-2:#aab4ad; --text-3:#8d978f;
+  --rule:#2c3a31; --rule-soft:#1f2b24;
+  --bg:#0b110d; --surface:#121a15; --surface-2:#17211b;
+  --btn-bg:#16c64f; --btn-fg:#06140b;
+  --line-a:#16c64f; --line-b:#e3e8e5;
+  --c-inc:#2fcf8a; --c-pres:#d8bf55; --c-dec:#f28a52; --c-inc-fg:#06140b; --c-pres-fg:#1a1604; --c-dec-fg:#2b0e02;
+  --seg-1:#16c64f; --seg-1-fg:#06140b;
+  --seg-2:#2f7a4f; --seg-2-fg:#eaf6ee;
+  --seg-3:#2a352e; --seg-3-fg:#dde3df;
+  --seg-4:#cfd5d1; --seg-4-fg:#0b110d;
+  --seg-5:#7a857e; --seg-6:#4a554e;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);}
+a{color:var(--green-500);text-underline-offset:2px;}
+a:hover{color:var(--green);}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px;}
+img,svg{max-width:100%;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 2.25rem;}
+
+/* Header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;}
+.brand{display:flex;align-items:center;gap:0.95rem;text-decoration:none;color:var(--ink);}
+.wordmark{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0.12em;font-size:1.08rem;color:var(--ink);}
+.wordmark sup{font-size:0.45em;letter-spacing:0;margin-left:1px;vertical-align:super;}
+.brand-div{width:1px;height:22px;background:var(--rule);}
+.brand-name{font-size:0.86rem;color:var(--text-2);font-weight:500;}
+.hdr-actions{display:flex;gap:0.5rem;}
+.btn{font:600 0.8rem/1 var(--font-body);padding:0.62rem 0.95rem;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;}
+.btn:hover{background:var(--surface-2);}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg);}
+.btn-primary:hover{background:var(--btn-bg);filter:brightness(1.08);}
+
+
+/* Hero */
+.hero{padding:3.4rem 0 3rem;}
+.kicker{font-size:0.88rem;color:var(--green-500);font-weight:600;margin-bottom:1rem;}
+.hero h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-0.015em;color:var(--ink);font-variation-settings:"opsz" 144;max-width:16ch;}
+.lede{font-size:1.16rem;line-height:1.7;color:var(--text);max-width:40em;margin-top:1.4rem;}
+
+.chart-panel{margin-top:2.6rem;background:var(--pale);border-radius:4px;padding:1.9rem 2rem 1.3rem;}
+.cp-title{font-weight:700;font-size:1.28rem;color:var(--ink);line-height:1.3;}
+.cp-sub{font-size:0.9rem;color:var(--text-2);margin-top:0.25rem;}
+.legend{display:flex;flex-wrap:wrap;gap:0.4rem 1.4rem;margin-top:0.9rem;font-size:0.85rem;color:var(--text);}
+.legend span{display:inline-flex;align-items:center;gap:0.5rem;}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--line-a);}
+.sw.b{border-top:2px dashed var(--line-b);}
+.hero-chart{margin-top:0.8rem;min-height:240px;}
+.cp-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:0.6rem;font-size:0.76rem;color:var(--text-2);line-height:1.5;}
+.cp-foot .wordmark{font-size:1rem;flex:none;}
+.hero-note{margin-top:1.3rem;font-size:1rem;line-height:1.65;color:var(--text);max-width:44em;}
+.hero-note strong{color:var(--ink);}
+
+/* Chart text */
+.ax{font:500 12px var(--font-body);fill:var(--text-2);}
+.grid{stroke:var(--ink);stroke-opacity:0.12;stroke-width:1;}
+.grid-50{stroke:var(--ink);stroke-opacity:0.35;stroke-width:1;stroke-dasharray:3 4;}
+.l-a{fill:none;stroke:var(--line-a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.l-b{fill:none;stroke:var(--line-b);stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round;}
+.pt-a{fill:var(--line-a);stroke:var(--pale);stroke-width:2;}
+.pt-b{fill:var(--line-b);stroke:var(--pale);stroke-width:2;}
+.an{font:500 12.5px var(--font-body);fill:var(--text);}
+.an-b{font:700 12.5px var(--font-body);fill:var(--ink);}
+.end-a{font:700 15px var(--font-body);fill:var(--line-a);}
+.end-b{font:700 15px var(--font-body);fill:var(--line-b);}
+.lead{stroke:var(--text-2);stroke-width:1;}
+.l-inc{fill:none;stroke:var(--c-inc);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.l-pres{fill:none;stroke:var(--c-pres);stroke-width:2.6;stroke-dasharray:0.1 5;stroke-linecap:round;stroke-linejoin:round;}
+.l-dec{fill:none;stroke:var(--c-dec);stroke-width:2.6;stroke-dasharray:7 5;stroke-linejoin:round;}
+.l-solo{fill:none;stroke:var(--c-dec);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.pt-inc{fill:var(--c-inc);stroke:var(--pale);stroke-width:2;}
+.pt-pres{fill:var(--c-pres);stroke:var(--pale);stroke-width:2;}
+.pt-dec{fill:var(--c-dec);stroke:var(--pale);stroke-width:2;}
+.end-inc{font:700 15px var(--font-body);fill:var(--c-inc);}
+.end-pres{font:700 15px var(--font-body);fill:var(--c-pres);}
+.end-dec{font:700 15px var(--font-body);fill:var(--c-dec);}
+.sw.inc{border-top:3px solid var(--c-inc);}
+.sw.pres{border-top:3px dotted var(--c-pres);}
+.sw.dec{border-top:3px dashed var(--c-dec);}
+.s-inc{background:var(--c-inc);color:var(--c-inc-fg);}
+.s-pres{background:var(--c-pres);color:var(--c-pres-fg);}
+.s-dec{background:var(--c-dec);color:var(--c-dec-fg);}
+.m-to.dec{color:var(--c-dec);}
+.sp-line.dec{stroke:var(--c-dec);}
+.sp-area.dec{fill:var(--c-dec);}
+.sp-dot.dec{fill:var(--c-dec);}
+.method+.method,.build-out+.method{margin-top:1rem;}
+@media (prefers-reduced-motion: no-preference){
+  .draw{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1);}
+}
+
+/* Sections */
+main{padding-bottom:1rem;}
+.sec{border-top:1px solid var(--rule);}
+.sec:last-of-type{border-bottom:1px solid var(--rule);}
+.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;padding:1.7rem 0;}
+.sec>summary::-webkit-details-marker{display:none;}
+.sec-t{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.15;color:var(--ink);font-variation-settings:"opsz" 96;}
+.sec-s{display:block;margin-top:0.4rem;font-size:0.98rem;color:var(--text-2);line-height:1.5;}
+.tog{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--rule);flex:none;transition:background .2s,border-color .2s;}
+.tog::before,.tog::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);transition:transform .25s ease;}
+.tog::after{transform:rotate(90deg);}
+.sec[open]>summary .tog{background:var(--btn-bg);border-color:var(--btn-bg);}
+.sec[open]>summary .tog::before,.sec[open]>summary .tog::after{background:var(--btn-fg);}
+.sec[open]>summary .tog::after{transform:rotate(0deg);}
+.sec>summary:hover .tog{border-color:var(--green);}
+.sec-body{padding:0.2rem 0 3rem;}
+
+.prose{max-width:44em;}
+.prose p{margin-bottom:1.15rem;line-height:1.75;}
+.prose p:last-child{margin-bottom:0;}
+.prose strong{color:var(--ink);font-weight:600;}
+h3.h3{font-family:var(--font-display);font-weight:500;font-size:1.4rem;line-height:1.25;color:var(--ink);margin:2.6rem 0 0.9rem;}
+
+.fig{margin:2.2rem 0 2.4rem;}
+.fig-h{font-weight:700;font-size:1.05rem;color:var(--ink);line-height:1.35;}
+.fig-s{font-size:0.88rem;color:var(--text-2);margin-top:0.2rem;}
+.fig-note{font-size:0.8rem;color:var(--text-2);margin-top:0.85rem;line-height:1.5;max-width:52em;}
+
+/* Distribution bars */
+.dist{margin-top:1.2rem;display:grid;gap:0.75rem;}
+.dist-row{display:grid;grid-template-columns:52px 1fr;gap:0.9rem;align-items:center;}
+.dist-y{font-weight:700;color:var(--ink);font-size:0.95rem;}
+.bar{display:flex;height:40px;border-radius:3px;overflow:hidden;}
+.seg{display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;}
+.s1{background:var(--seg-1);color:var(--seg-1-fg);}
+.s2{background:var(--seg-2);color:var(--seg-2-fg);}
+.s3{background:var(--seg-3);color:var(--seg-3-fg);}
+.s4{background:var(--seg-4);color:var(--seg-4-fg);}
+.s5{background:var(--seg-5);}
+.s6{background:var(--seg-6);}
+.dist-legend{display:flex;flex-wrap:wrap;gap:0.35rem 1.1rem;margin-top:0.9rem;font-size:0.8rem;color:var(--text-2);}
+.dist-legend span{display:inline-flex;align-items:center;gap:0.4rem;}
+.dist-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;}
+
+/* Small multiples */
+.multi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.2rem;}
+.m-card{background:var(--surface);padding:1.2rem 1.1rem 1rem;display:flex;flex-direction:column;}
+.m-label{font-size:0.86rem;font-weight:600;color:var(--ink);line-height:1.35;min-height:4.05em;}
+.m-vals{display:flex;align-items:baseline;gap:0.5rem;margin-top:0.6rem;font-family:var(--font-display);}
+.m-from{font-size:1.25rem;color:var(--text-2);}
+.m-to{font-size:2rem;color:var(--green-500);font-weight:600;line-height:1;}
+.m-arrow{font-family:var(--font-body);font-size:0.8rem;color:var(--text-3);}
+.m-yrs{font-size:0.76rem;color:var(--text-2);margin-top:0.25rem;}
+.spark{margin-top:auto;padding-top:0.9rem;min-height:84px;}
+.sp-line{fill:none;stroke:var(--line-a);stroke-width:2.2;stroke-linejoin:round;}
+.sp-area{fill:var(--green);fill-opacity:0.1;}
+.sp-dot{fill:var(--line-a);}
+.sp-dot.o{fill:var(--surface);stroke:var(--text-2);stroke-width:1.5;}
+.sp-axis{stroke:var(--rule);stroke-width:1;}
+.sp-yr{font:500 10.5px var(--font-body);fill:var(--text-3);}
+
+/* Converge diagram */
+.cv{margin-top:1.3rem;}
+.cv-top{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.cv-tile{background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;}
+.cv-tile b{display:block;font-size:0.92rem;color:var(--ink);line-height:1.3;}
+.cv-tile span{display:block;font-size:0.84rem;color:var(--text-2);margin-top:0.35rem;line-height:1.45;}
+.cv-funnel{display:block;width:100%;height:64px;}
+.cv-funnel path{fill:none;stroke:var(--green);stroke-width:1.6;vector-effect:non-scaling-stroke;}
+.cv-arrow{width:0;height:0;margin:-2px auto 0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);}
+.cv-down{display:none;}
+.cv-result{margin-top:0.5rem;background:var(--pale);border-radius:6px;padding:1.3rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;}
+.cv-result .r-t{font-family:var(--font-display);font-size:1.35rem;font-weight:500;color:var(--ink);line-height:1.2;max-width:12em;}
+.cv-result .r-d{font-size:0.95rem;color:var(--text);line-height:1.55;}
+
+/* Extension cards */
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.8rem;}
+.ext-card{border-top:3px solid var(--green);padding-top:1.1rem;}
+.ext-icon{width:40px;height:40px;color:var(--green-500);}
+.ext-card h4{font-family:var(--font-display);font-weight:500;font-size:1.35rem;color:var(--ink);margin:0.6rem 0 0.5rem;}
+.ext-card p{font-size:0.95rem;line-height:1.65;color:var(--text);}
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.9rem;}
+.chip{font-size:0.78rem;font-weight:500;padding:0.3rem 0.62rem;border-radius:999px;background:var(--pale);color:var(--ink);}
+
+/* Core + module */
+.build{margin-top:1.3rem;display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;}
+.band{border-radius:6px;padding:1.2rem 1.3rem;}
+.band.core{border:2px solid var(--green);}
+.band.mod{border:2px dashed var(--text-3);}
+.band h5{font-size:1rem;font-weight:700;color:var(--ink);}
+.band .bd{font-size:0.86rem;color:var(--text-2);margin-top:0.15rem;}
+.band ul{list-style:none;margin-top:0.85rem;display:grid;gap:0.4rem;}
+.band li{font-size:0.9rem;line-height:1.4;padding-left:1.1rem;position:relative;color:var(--text);}
+.band li::before{content:"";position:absolute;left:0;top:0.5em;width:7px;height:7px;border-radius:50%;background:var(--green);}
+.band.mod li::before{background:transparent;border:1.5px solid var(--text-3);}
+.plus{display:flex;align-items:center;justify-content:center;font:300 2rem/1 var(--font-body);color:var(--text-3);}
+.build-out{margin-top:0.9rem;font-size:0.92rem;color:var(--text);padding:0.9rem 1.2rem;background:var(--surface-2);border-radius:6px;}
+.build-out strong{color:var(--ink);}
+
+/* Timeline */
+.tl{position:relative;margin-top:1.6rem;display:grid;grid-template-columns:repeat(7,1fr);gap:0.8rem;}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--rule);}
+.tl-i{position:relative;padding-top:1.9rem;}
+.tl-i::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--green);}
+.tl-i.now::before{background:var(--green);}
+.tl-y{font-family:var(--font-display);font-size:1.3rem;color:var(--ink);font-weight:500;line-height:1;}
+.tl-d{font-size:0.82rem;color:var(--text-2);margin-top:0.45rem;line-height:1.45;}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.4rem;}
+.fact{background:var(--surface);padding:1rem 1.1rem;}
+.fact b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.3rem;color:var(--ink);line-height:1.2;}
+.fact span{display:block;font-size:0.82rem;color:var(--text-2);margin-top:0.3rem;line-height:1.45;}
+
+/* Flow chart */
+.flow{margin-top:1.5rem;display:grid;grid-template-columns:2fr 40px 3fr;align-items:start;}
+.lane-h{font-size:0.82rem;font-weight:700;color:var(--green-500);margin-bottom:0.6rem;}
+.lane{display:grid;gap:0.8rem;}
+.lane.setup{grid-template-columns:1fr 1fr;}
+.lane.cycle{grid-template-columns:1fr 1fr 1fr;}
+.step{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:0.95rem 0.95rem 1rem;min-height:132px;}
+.lane.cycle .step{background:var(--pale-2);border-color:var(--pale);}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;font-size:0.8rem;}
+.step b{display:block;margin-top:0.55rem;font-size:0.93rem;color:var(--ink);line-height:1.3;}
+.step span{display:block;font-size:0.8rem;color:var(--text-2);margin-top:0.3rem;line-height:1.45;}
+.step:not(:last-child)::after{content:"";position:absolute;right:-0.8rem;top:50%;width:0.8rem;height:2px;background:var(--green);}
+.lane-gap{display:flex;align-items:center;justify-content:center;padding-top:5.5rem;}
+.lane-gap i{display:block;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid var(--green);}
+.loop{margin:0.2rem calc(100%/6) 0;height:26px;border:2px solid var(--green);border-top:none;border-radius:0 0 10px 10px;position:relative;}
+.loop::before{content:"";position:absolute;left:-7px;top:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--green);}
+.loop-l{text-align:center;font-size:0.78rem;color:var(--text-2);margin-top:0.45rem;}
+
+.steps-detail{list-style:none;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2.2rem;counter-reset:s;}
+.steps-detail li{counter-increment:s;position:relative;padding-left:2.4rem;font-size:0.95rem;line-height:1.65;}
+.steps-detail li::before{content:counter(s);position:absolute;left:0;top:0.05rem;font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--green-500);}
+.steps-detail li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:0.2rem;}
+
+.method{margin-top:2rem;padding:1.15rem 1.35rem;border-left:3px solid var(--green);background:var(--surface-2);font-size:0.92rem;line-height:1.65;max-width:52em;}
+.method strong{color:var(--ink);}
+
+/* Roadmap */
+.rm-hint{display:none;font-size:0.8rem;color:var(--text-2);}
+.rm-scroll{overflow-x:auto;margin-top:1.2rem;-webkit-overflow-scrolling:touch;}
+.rm{min-width:760px;display:grid;grid-template-columns:190px repeat(5,1fr);gap:6px 6px;align-items:stretch;}
+.rm-h{font-weight:700;font-size:0.86rem;color:var(--ink);padding:0.3rem 0.5rem;border-bottom:2px solid var(--ink);}
+.rm-l{font-size:0.84rem;font-weight:600;color:var(--ink);padding:0.55rem 0.5rem 0.55rem 0;line-height:1.3;}
+.rm-c{font-size:0.78rem;line-height:1.35;border-radius:4px;padding:0.5rem 0.6rem;display:flex;align-items:center;}
+.rm-c.solid{background:var(--btn-bg);color:var(--btn-fg);font-weight:600;}
+.rm-c.soft{background:var(--pale);color:var(--ink);}
+.rm-c.ghost{border:1px dashed var(--rule);color:var(--text-2);}
+.rm-c.trend{background:transparent;color:var(--green-500);font-weight:700;padding-left:0.2rem;}
+
+/* Partnership */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.6rem;}
+.role{padding:1.1rem 0 0;border-top:1px solid var(--ink);}
+.role b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.2rem;color:var(--ink);line-height:1.25;}
+.role span{display:block;font-size:0.9rem;color:var(--text);margin-top:0.5rem;line-height:1.55;}
+.inv-one{margin-top:2.2rem;background:var(--pale);border-radius:4px;padding:1.5rem 1.7rem;max-width:36em;}
+.inv-one .inv-l{font-size:0.88rem;font-weight:600;color:var(--text-2);}
+.inv-one .inv-v{font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:500;color:var(--ink);line-height:1.15;margin-top:0.4rem;}
+.inv-one .inv-d{font-size:0.88rem;color:var(--text-2);margin-top:0.45rem;}
+.closing{margin-top:2rem;font-family:var(--font-display);font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:34em;font-weight:400;}
+
+/* Investment */
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1.5rem;}
+.inv-c{background:var(--surface);padding:1.4rem 1.4rem 1.3rem;}
+.inv-c.total{background:var(--pale);}
+.inv-l{font-size:0.86rem;font-weight:600;color:var(--text-2);}
+.inv-v{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:500;color:var(--ink);line-height:1.15;margin-top:0.45rem;}
+.inv-d{font-size:0.84rem;color:var(--text-2);margin-top:0.45rem;line-height:1.5;}
+.rc{margin-top:2rem;}
+.rc-row{display:grid;grid-template-columns:90px 1fr 140px;gap:0.9rem;align-items:center;padding:0.35rem 0;}
+.rc-y{font-size:0.86rem;font-weight:600;color:var(--ink);}
+.rc-track{position:relative;height:22px;background:var(--surface-2);border-radius:3px;}
+.rc-bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--green);opacity:0.9;}
+.rc-bar.y1{background:var(--btn-bg);}
+.rc-v{font-size:0.84rem;color:var(--text);font-variant-numeric:tabular-nums;}
+.rc-axis{display:grid;grid-template-columns:90px 1fr 140px;gap:0.9rem;margin-top:0.3rem;}
+.rc-ticks{position:relative;height:18px;font-size:0.72rem;color:var(--text-3);}
+.rc-ticks span{position:absolute;transform:translateX(-50%);}
+.rc-ticks span:first-child{transform:none;}
+.assume{margin-top:2rem;font-size:0.92rem;line-height:1.65;max-width:52em;}
+.assume strong{color:var(--ink);}
+
+.sub{border:1px solid var(--rule);border-radius:6px;margin-top:1.1rem;background:var(--surface);}
+.sub>summary{list-style:none;cursor:pointer;padding:0.95rem 1.2rem;font-weight:600;font-size:0.95rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.sub>summary::-webkit-details-marker{display:none;}
+.sub>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--text-2);border-bottom:2px solid var(--text-2);transform:rotate(45deg);transition:transform .2s;margin-top:-4px;flex:none;}
+.sub[open]>summary::after{transform:rotate(225deg);margin-top:4px;}
+.sub-b{padding:0 1.2rem 1.2rem;}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{border-collapse:collapse;width:100%;font-size:0.86rem;font-variant-numeric:tabular-nums;}
+th,td{padding:0.5rem 0.6rem;text-align:right;border-bottom:1px solid var(--rule-soft);}
+th:first-child,td:first-child{text-align:left;}
+thead th{font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.25;}
+tbody th{font-weight:600;color:var(--ink);}
+tfoot td,tfoot th{font-weight:700;color:var(--ink);border-top:2px solid var(--ink);border-bottom:none;}
+.t-hi{font-weight:700;color:var(--green-500);}
+.cost-tbl td:first-child{color:var(--text);}
+.movers{list-style:none;display:grid;gap:0.6rem;}
+.movers li{font-size:0.9rem;line-height:1.55;padding-left:1.1rem;position:relative;}
+.movers li::before{content:"";position:absolute;left:0;top:0.62em;width:6px;height:6px;background:var(--green);border-radius:1px;}
+.movers li strong{color:var(--ink);}
+.fineprint{font-size:0.8rem;color:var(--text-2);margin-top:1.2rem;line-height:1.55;max-width:52em;}
+
+.sources{list-style:none;display:grid;gap:0.55rem;font-size:0.88rem;line-height:1.5;}
+
+/* Contact */
+.contact{margin:3rem 0 0;padding:2rem 2.2rem;background:var(--pale);border-radius:4px;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;}
+.contact h2{font-family:var(--font-display);font-weight:500;font-size:1.6rem;color:var(--ink);line-height:1.2;}
+.contact p{font-size:0.95rem;color:var(--text);margin-top:0.4rem;}
+.contact a.btn{text-decoration:none;display:inline-block;}
+
+.footer{margin-top:3.5rem;padding-bottom:2.4rem;font-size:0.78rem;color:var(--text-2);line-height:1.6;}
+.footer .f-row{border-top:1px solid var(--rule);padding-top:1.8rem;}
+.footer .f-row{display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;}
+
+@media (max-width:900px){
+  .wrap{padding:0 1.25rem;}
+  .brand-name,.brand-div{display:none;}
+  .hero{padding:2.4rem 0 2.2rem;}
+  .chart-panel{padding:1.3rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem;}
+  .multi{grid-template-columns:1fr 1fr;}
+  .cv-top{grid-template-columns:1fr 1fr;gap:0.7rem;}
+  .cv-funnel,.cv-arrow{display:none;}
+  .cv-down{display:block;width:0;height:0;margin:0.8rem auto 0.3rem;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);}
+  .cv-result{grid-template-columns:1fr;gap:0.5rem;}
+  .ext{grid-template-columns:1fr;gap:1.6rem;}
+  .build{grid-template-columns:1fr;}
+  .plus{padding:0.4rem 0;}
+  .tl{grid-template-columns:1fr;gap:1.1rem;padding-left:1.8rem;}
+  .tl::before{left:7px;right:auto;top:4px;bottom:4px;width:2px;height:auto;}
+  .tl-i{padding-top:0;}
+  .tl-i::before{left:-1.8rem;top:0.1rem;}
+  .facts{grid-template-columns:1fr 1fr;}
+  .flow{grid-template-columns:1fr;}
+  .lane-gap{padding:0.7rem 0;}
+  .lane-gap i{border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid var(--green);border-bottom:none;}
+  .lane.setup,.lane.cycle{grid-template-columns:1fr;}
+  .step{min-height:0;}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-0.8rem;width:2px;height:0.8rem;}
+  .loop{display:none;}
+  .loop-l{text-align:left;margin-top:0.8rem;}
+  .steps-detail{grid-template-columns:1fr;}
+  .rm-hint{display:block;}
+  .roles{grid-template-columns:1fr 1fr;}
+  .inv{grid-template-columns:1fr;}
+  .rc-row,.rc-axis{grid-template-columns:62px 1fr;}
+  .rc-v{grid-column:2;margin-top:-0.1rem;font-size:0.8rem;}
+  .rc-axis>div:last-child{display:none;}
+  .contact{grid-template-columns:1fr;padding:1.5rem 1.3rem;}
+  .footer .f-row{flex-direction:column;gap:0.6rem;}
+}
+@media (max-width:520px){
+  body{font-size:16px;}
+  .m-label{min-height:0;}
+  .hdr-actions .btn-print{display:none;}
+  .multi{grid-template-columns:1fr;}
+  .cv-top{grid-template-columns:1fr;}
+  .roles{grid-template-columns:1fr;}
+  .facts{grid-template-columns:1fr;}
+  .tog{width:36px;height:36px;}
+  .dist-row{grid-template-columns:42px 1fr;gap:0.6rem;}
+}
+@media print{
+  :root{--bg:#fff;}
+  body{font-size:11pt;}
+  .site-header{position:static;}
+  .hdr-actions{display:none;}
+  .tog,.sub>summary::after{display:none;}
+  .sec>summary{padding:1.2rem 0 0.6rem;}
+  .chart-panel,.cv-result,.contact,.inv-one,.rm-c,.chip,.seg,.rc-bar,.step,.inv-c,.purpose,.method,.build-out{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fig,.chart-panel,.multi,.cv,.flow,.rm,.roles,.inv,.rc,.ext-card,.build,.tl,.contact,tr{break-inside:avoid;}
+  .rm-scroll,.tbl-wrap{overflow:visible;}
+  details::details-content{content-visibility:visible;display:block;height:auto;}
+  h3.h3,.fig-h,.lane-h{break-after:avoid;}
+  .rm-hint{display:none !important;}
+  a{color:inherit;}
+}
+
+/* Made and Owned additions */
+[hidden]{display:none !important;}
+.hero h1{max-width:16ch;}
+.l-k{fill:none;stroke:var(--line-b);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;}
+.pt-k{fill:var(--line-b);stroke:var(--pale);stroke-width:2;}
+.gap{fill:var(--green);fill-opacity:0.09;}
+.brk{stroke:var(--text-2);stroke-width:1.2;stroke-dasharray:3 4;}
+.ln-a{font:700 14px var(--font-body);fill:var(--green-500);}
+.ln-k{font:700 14px var(--font-body);fill:var(--line-b);}
+.gap-t{font:700 14px var(--font-body);fill:var(--ink);}
+.end-k{font:700 15px var(--font-body);fill:var(--line-b);}
+.pty{margin-top:1.1rem;display:grid;grid-template-columns:118px minmax(0,1fr) minmax(0,1fr);gap:0.6rem 1.4rem;align-items:center;}
+.pty-h{font-size:0.86rem;font-weight:700;color:var(--ink);}
+.pty-l{font-size:0.92rem;font-weight:600;color:var(--ink);}
+.pb{display:flex;align-items:center;gap:0.55rem;}
+.pb i{display:block;height:30px;border-radius:3px;background:var(--seg-1);width:calc(var(--v) * 0.85%);}
+.pb.k i{background:var(--seg-4);}
+.pb b{font-size:0.92rem;color:var(--ink);font-variant-numeric:tabular-nums;}
+.dist.ind{gap:0.55rem;}
+.dist.ind .dist-row{grid-template-columns:128px 1fr;}
+.dist.ind .bar{height:34px;}
+.own{display:grid;grid-template-columns:1fr 46px 1.05fr 46px 1fr;align-items:stretch;}
+.own-c{border:1px solid var(--rule);border-radius:6px;padding:1.15rem 1.25rem;background:var(--surface);}
+.own-c.mid{background:var(--pale);border-color:var(--pale);}
+.own-h{font-family:var(--font-display);font-weight:500;font-size:1.2rem;color:var(--ink);margin-bottom:0.65rem;}
+.own ul{list-style:none;display:grid;gap:0.42rem;}
+.own li{font-size:0.92rem;line-height:1.4;padding-left:1.05rem;position:relative;}
+.own li::before{content:"";position:absolute;left:0;top:0.5em;width:7px;height:7px;border-radius:50%;background:var(--green);}
+.own-a{display:flex;align-items:center;justify-content:center;}
+.own-a i{width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid var(--green);}
+.stats{margin-top:1.3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.st{background:var(--surface);padding:1.15rem 1.2rem 1.25rem;}
+.st b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.18rem;line-height:1.25;color:var(--ink);}
+.st span{display:block;margin-top:0.5rem;font-size:0.92rem;line-height:1.55;color:var(--text);}
+.cg{margin-top:1.4rem;border-top:2px solid var(--ink);}
+.cg-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:0.3rem 1.8rem;padding:0.95rem 0;border-bottom:1px solid var(--rule);}
+.cg-r>div:first-child{font-family:var(--font-display);font-size:1.14rem;line-height:1.3;color:var(--ink);}
+.cg-r>div:last-child{font-size:0.97rem;line-height:1.6;}
+.cg-h{padding:0.55rem 0;}
+.cg-h>div:first-child,.cg-h>div:last-child{font-family:var(--font-body);font-size:0.86rem;line-height:1.4;font-weight:700;color:var(--ink);}
+.yrs{margin-top:1.6rem;display:grid;grid-template-columns:repeat(5,1fr);gap:0.8rem;}
+.yr{border-top:4px solid var(--green);background:var(--surface-2);padding:0.95rem 1rem 1.1rem;}
+.yr-n{font-size:0.82rem;font-weight:600;color:var(--green-500);}
+.yr b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.35rem;color:var(--ink);line-height:1.2;margin-top:0.15rem;}
+.yr span{display:block;font-size:0.88rem;line-height:1.5;margin-top:0.45rem;}
+@media (max-width:900px){
+  .own{grid-template-columns:1fr;}
+  .own-a{padding:0.6rem 0;}
+  .own-a i{border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid var(--green);border-bottom:none;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .yrs{grid-template-columns:1fr;gap:0.6rem;}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr;}
+  .pty{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.35rem 0.9rem;}
+  .pb i{width:calc(var(--v) * 0.7%);}
+  .pty-h:first-child{display:none;}
+  .pty-l{grid-column:1/-1;margin-top:0.5rem;}
+  .dist.ind .dist-row{grid-template-columns:1fr;gap:0.2rem;}
+  .cg-r{grid-template-columns:1fr;}
+  .cg-h>div:last-child{display:none;}
+}
+@media print{.pb i,.own-c,.yr,.st{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.own,.stats,.yrs,.pty,.cg-r{break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <div class="brand">
+      <span class="wordmark">GALLUP<sup>&reg;</sup></span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-name">Made and Owned in America</span>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn" id="toggleAll" type="button" aria-pressed="false">Expand all</button>
+      <button class="btn btn-primary btn-print" id="printBtn" type="button" hidden>Print or save PDF</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">A Gallup concept proposal, December 2026</p>
+    <h1>Made and Owned in America</h1>
+    <p class="lede">Gallup is seeking founding partners to launch Made and Owned in America, an initiative that would expand Gallup’s 50-year measure of confidence in American business into an annual national study of how Americans see the businesses they rely on: what they make, who owns them and how well they serve.</p>
+
+    <figure class="chart-panel">
+      <figcaption>
+        <div class="cp-title">Americans’ confidence in small business and big business</div>
+        <div class="cp-sub">% of U.S. adults with a great deal or quite a lot of confidence, 2007 to 2026</div>
+      </figcaption>
+      <div class="hero-chart" id="heroChart" role="img" aria-label="Line chart, 2007 to 2026. Confidence in small business was 59% in 2007, peaked at 75% in 2020 and stood at 67% in 2026. Confidence in big business was 18% in 2007, fell to a low of 14% in 2022 and 2023 and stood at 17% in 2026."></div>
+      <div class="cp-foot">
+        <span>Gallup Poll Social Series, annual confidence in institutions survey.</span>
+        <span class="wordmark" aria-label="Gallup">GALLUP<sup>&reg;</sup></span>
+      </div>
+    </figure>
+    <p class="hero-note">Americans have been at least <strong>40 points more confident in small business than in big business</strong> every year since 2007. In 2026 the gap is 50 points. Gallup can see the gap. It cannot yet say what Americans experience that explains it.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+<details class="sec" open>
+  <summary>
+    <span><span class="sec-t">Why this measure is needed</span><span class="sec-s">Trust, quality and ownership are measured in separate places, if they are measured at all.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Small business is the highest-rated institution in Gallup’s 2026 confidence survey. Two in three Americans (67%) have a great deal or quite a lot of confidence in it, compared with 17% for big business. Overall images have moved apart as well. In 2025, 95% of Americans viewed small business positively, while positive views of big business had fallen to 37%, from 58% in 2012.</p>
+      <p>This is a view Americans share. Majorities of Republicans, independents and Democrats have confidence in small business, and no more than about one in four in any party say the same of big business.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption>
+        <div class="fig-h">Confidence in small business crosses party lines</div>
+        <div class="fig-s">% with a great deal or quite a lot of confidence, 2025</div>
+      </figcaption>
+      <div class="pty" role="img" aria-label="Small business: Republicans 79%, independents 67%, Democrats 68%. Big business: Republicans 26%, independents 13%, Democrats 11%.">
+        <div class="pty-h"></div><div class="pty-h">Small business</div><div class="pty-h">Big business</div>
+        <div class="pty-l">Republicans</div><div class="pb"><i style="--v:79"></i><b>79%</b></div><div class="pb k"><i style="--v:26"></i><b>26%</b></div>
+        <div class="pty-l">Independents</div><div class="pb"><i style="--v:67"></i><b>67%</b></div><div class="pb k"><i style="--v:13"></i><b>13%</b></div>
+        <div class="pty-l">Democrats</div><div class="pb"><i style="--v:68"></i><b>68%</b></div><div class="pb k"><i style="--v:11"></i><b>11%</b></div>
+      </div>
+      <p class="fig-note">Source: <a href="https://news.gallup.com/poll/270296/americans-dislike-big-business.aspx" target="_blank" rel="noopener">Gallup, How Do Americans Feel About Business?</a> June 2025 survey.</p>
+    </figure>
+
+    <div class="prose">
+      <p>Ratings of the industries people deal with every day are low. Across the 25 sectors Gallup rates each year, the average positive rating is 36%, down from a high of 49% in 2017 and below 40% for the sixth straight year. The restaurant industry still earns a majority, though its 51% ties its record low. Healthcare and real estate draw more negative than positive ratings.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption>
+        <div class="fig-h">How Americans rate seven consumer industries, 2026</div>
+        <div class="fig-s">% of U.S. adults, sorted by positive rating</div>
+      </figcaption>
+      <div class="dist ind" aria-label="Stacked bars of positive, neutral and negative ratings for seven industries">
+        <div class="dist-row"><div class="dist-y">Restaurants</div><div class="bar"><div class="seg s1" style="width:51%">51</div><div class="seg s3" style="width:28%">28</div><div class="seg s4" style="width:19%">19</div></div></div>
+        <div class="dist-row"><div class="dist-y">Retail</div><div class="bar"><div class="seg s1" style="width:40%">40</div><div class="seg s3" style="width:32%">32</div><div class="seg s4" style="width:28%">28</div></div></div>
+        <div class="dist-row"><div class="dist-y">Grocery</div><div class="bar"><div class="seg s1" style="width:37%">37</div><div class="seg s3" style="width:23%">23</div><div class="seg s4" style="width:39%">39</div></div></div>
+        <div class="dist-row"><div class="dist-y">Healthcare</div><div class="bar"><div class="seg s1" style="width:37%">37</div><div class="seg s3" style="width:13%">13</div><div class="seg s4" style="width:50%">50</div></div></div>
+        <div class="dist-row"><div class="dist-y">Real estate</div><div class="bar"><div class="seg s1" style="width:34%">34</div><div class="seg s3" style="width:26%">26</div><div class="seg s4" style="width:39%">39</div></div></div>
+        <div class="dist-row"><div class="dist-y">Airlines</div><div class="bar"><div class="seg s1" style="width:30%">30</div><div class="seg s3" style="width:31%">31</div><div class="seg s4" style="width:35%">35</div></div></div>
+        <div class="dist-row"><div class="dist-y">Pharmaceuticals</div><div class="bar"><div class="seg s1" style="width:28%">28</div><div class="seg s3" style="width:12%">12</div><div class="seg s4" style="width:58%">58</div></div></div>
+      </div>
+      <div class="dist-legend">
+        <span><i class="s1"></i>Very or somewhat positive</span><span><i class="s3"></i>Neutral</span><span><i class="s4"></i>Somewhat or very negative</span>
+      </div>
+      <p class="fig-note">Source: <a href="https://news.gallup.com/poll/714548/computer-sector-leads-drops-industry-ratings.aspx" target="_blank" rel="noopener">Gallup, Computer Sector Leads Drops in Industry Ratings</a>, Aug. 3-24, 2026. Values may not sum to 100% because of rounding and “no opinion” responses.</p>
+    </figure>
+
+    <div class="prose">
+      <p>Satisfaction with what people buy is slipping too. The American Customer Satisfaction Index stood at 75.5 out of 100 in the third quarter of 2026, its second-largest successive decline this century, exceeded only during the COVID-19 pandemic. (<a href="https://theacsi.com/research/press-releases/2026/11/19/press-release-national-acsi-q3-2026/" target="_blank" rel="noopener">ACSI, November 2026</a>)</p>
+      <p>Each source adds something of value. Gallup tracks confidence. Commercial indexes score customer satisfaction with large companies. Trade groups survey shoppers about American-made labels, and advocacy groups poll voters on particular industries. What these sources do not offer is one continuous, independent measure that connects them: how Americans rate what they buy, whether they know who is behind it, and what they notice when a business changes hands.</p>
+    </div>
+
+    <figure class="fig cv">
+      <figcaption>
+        <div class="fig-h">From separate measures to one system of record</div>
+        <div class="fig-s">How the pieces sit today</div>
+      </figcaption>
+      <div class="cv-top" style="margin-top:1.1rem;">
+        <div class="cv-tile"><b>Confidence in business</b><span>Two items in Gallup’s annual institutions survey</span></div>
+        <div class="cv-tile"><b>Industry ratings</b><span>25 sectors rated once a year, without asking why</span></div>
+        <div class="cv-tile"><b>Quality and service</b><span>Scored company by company, apart from who owns the business</span></div>
+        <div class="cv-tile"><b>Ownership</b><span>Studied mostly from the owner’s side, seldom from the customer’s</span></div>
+      </div>
+      <svg class="cv-funnel" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M12.5 0 C12.5 22, 50 18, 50 40"/>
+        <path d="M37.5 0 C37.5 22, 50 18, 50 40"/>
+        <path d="M62.5 0 C62.5 22, 50 18, 50 40"/>
+        <path d="M87.5 0 C87.5 22, 50 18, 50 40"/>
+      </svg>
+      <div class="cv-arrow" aria-hidden="true"></div>
+      <div class="cv-down" aria-hidden="true"></div>
+      <div class="cv-result">
+        <div class="r-t">Made and Owned in America</div>
+        <div class="r-d">One dedicated Gallup initiative: a trended core of measures on quality, service and ownership, analysis of what earns and loses Americans’ trust, and samples large enough to report by industry, region and community, released together each year.</div>
+      </div>
+    </figure>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">The initiative</span><span class="sec-s">Three questions about every business Americans rely on: what it makes, who owns it and how well it serves.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Made and Owned in America would be a standing research program on the businesses in people’s daily lives, from the clinic and the grocery store to the landlord, the repair shop and the restaurant down the street. It reports what Americans experience as customers, workers and neighbors.</p>
+    </div>
+
+    <div class="ext">
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4 L34 11 V28 L20 36 L6 28 V11 Z"/><path d="M6 11 L20 19 L34 11"/><path d="M20 19 V36"/></svg>
+        <h4>Made</h4>
+        <p>Whether the products and services Americans buy are getting better or worse: quality, durability, value for money and the importance of buying American-made.</p>
+        <div class="chips"><span class="chip">Quality</span><span class="chip">Durability</span><span class="chip">Value</span><span class="chip">American-made</span></div>
+      </div>
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="20" r="8"/><circle cx="13" cy="20" r="2.4" fill="currentColor"/><path d="M21 20 H36 V27 M30 20 V25"/></svg>
+        <h4>Owned</h4>
+        <p>Whether Americans know who owns the businesses they use, how much it matters to them, and what they notice when ownership changes.</p>
+        <div class="chips"><span class="chip">Awareness</span><span class="chip">Importance</span><span class="chip">Change of hands</span><span class="chip">Path to ownership</span></div>
+      </div>
+      <div class="ext-card">
+        <svg class="ext-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16 L9 7 H31 L34 16"/><path d="M6 16 a4.7 4.7 0 0 0 9.3 0 a4.7 4.7 0 0 0 9.4 0 a4.7 4.7 0 0 0 9.3 0"/><path d="M9 21 V34 H31 V21"/><path d="M17 34 V26 H23 V34"/></svg>
+        <h4>Served</h4>
+        <p>How well businesses treat the people who depend on them: getting help from a person, clear and fair prices, good jobs and a stake in the community.</p>
+        <div class="chips"><span class="chip">Service</span><span class="chip">Fair pricing</span><span class="chip">Good jobs</span><span class="chip">Community benefit</span></div>
+      </div>
+    </div>
+
+    <h3 class="h3">Comparing types of owners</h3>
+    <div class="prose"><p>Respondents describe real businesses they use, in the industries they use most. Gallup then compares their experience across every type of owner, using identical questions.</p></div>
+    <figure class="fig" style="margin-top:1.4rem;">
+      <div class="own">
+        <div class="own-c">
+          <div class="own-h">A business people use</div>
+          <ul><li>Doctor, dentist or vet</li><li>Home or apartment</li><li>Grocery and household goods</li><li>Restaurant</li><li>Child care or senior care</li><li>Car, home and repair services</li></ul>
+        </div>
+        <div class="own-a" aria-hidden="true"><i></i></div>
+        <div class="own-c mid">
+          <div class="own-h">Who owns it</div>
+          <ul><li>A local person or family</li><li>The people who work there</li><li>A franchise owner</li><li>A national company</li><li>An investment firm</li><li>A nonprofit or cooperative</li><li>Not sure</li></ul>
+        </div>
+        <div class="own-a" aria-hidden="true"><i></i></div>
+        <div class="own-c">
+          <div class="own-h">What people experience</div>
+          <ul><li>Quality and value</li><li>Service and access to a person</li><li>Prices and fees</li><li>Trust</li><li>Treatment of workers</li><li>Benefit to the community</li></ul>
+        </div>
+      </div>
+      <p class="fig-note">Industries and owner types are illustrative and confirmed in instrument design. Many people do not know who owns a business they use, so “not sure” is reported as a finding in its own right.</p>
+    </figure>
+
+    <h3 class="h3">Six statistics of record</h3>
+    <div class="prose"><p>Six headline statistics form the stable core. They are asked the same way every year and released together, so leaders can cite one trusted number for each.</p></div>
+    <div class="stats">
+      <div class="st"><b>Quality direction</b><span>Compared with a few years ago, are the products and services you buy generally better, about the same or worse?</span></div>
+      <div class="st"><b>Service access</b><span>When something goes wrong with a purchase or service, how easy or difficult is it to get help from a person?</span></div>
+      <div class="st"><b>Ownership awareness</b><span>Thinking about the last [clinic, restaurant, store] you used, do you know who owns it?</span></div>
+      <div class="st"><b>Change of hands</b><span>In the past 12 months, has a business you use regularly changed owners? Since then, has it gotten better, stayed the same or gotten worse?</span></div>
+      <div class="st"><b>American-made and locally owned</b><span>When you decide where to spend your money, how important is it that a product is made in the U.S.? That a business is locally owned?</span></div>
+      <div class="st"><b>Shared benefit</b><span>When businesses in your area do well, how much do the people who live and work there benefit?</span></div>
+    </div>
+    <p class="fig-note">Illustrative questions. Final wording is set in instrument design and tested in cognitive interviews.</p>
+
+    <div class="method"><strong>Independence.</strong> The initiative takes no position on who should own American businesses. Questions carry balanced answer choices, draw on input from across the political spectrum and allow for every result, including that ownership makes little difference to customers. Gallup holds final authority over question wording, analysis and publication.</div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">Why Gallup, why now</span><span class="sec-s">Millions of businesses face an ownership transition by 2035. A baseline has to come first.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>The United States is entering a decade of ownership change. The McKinsey Institute for Economic Mobility estimates that about six million small and medium-size businesses will face an ownership transition by 2035 as baby boomers retire. Some will pass to family or employees, some will be sold and many will close. Gallup’s own research with JPMorganChase and the Kauffman Foundation found that most small-business owners lack a succession plan.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>6 million</b><span>Small and medium-size businesses facing an ownership transition by 2035</span></div>
+      <div class="fact"><b>1 million+</b><span>Of those firms are viable candidates for sale</span></div>
+      <div class="fact"><b>Up to $5 trillion</b><span>In enterprise value represented by those viable firms</span></div>
+      <div class="fact"><b>Over half</b><span>Of small-business owners are older than 55, up from about 30% in 2002</span></div>
+    </div>
+    <p class="fig-note">Source: <a href="https://www.mckinsey.com/institute-for-economic-mobility/our-insights/the-great-ownership-transfer-a-new-era-of-business-stewardship" target="_blank" rel="noopener">McKinsey Institute for Economic Mobility, The Great Ownership Transfer</a>, February 2026.</p>
+
+    <div class="prose" style="margin-top:2rem;">
+      <p>Economists will count the transactions. The public’s experience of them will go unrecorded unless someone asks now, while most of these businesses are still in the hands of the people who built them. A baseline taken in 2027 lets the country see what changed, where and for whom. One taken in 2032 cannot.</p>
+      <p>Gallup brings the record to build on.</p>
+    </div>
+
+    <figure class="fig">
+      <figcaption><div class="fig-h">Gallup’s record on American business</div></figcaption>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-y">1973</div><div class="tl-d">Confidence in big business first measured: 26%.</div></div>
+        <div class="tl-i"><div class="tl-y">1997</div><div class="tl-d">Confidence in small business first measured.</div></div>
+        <div class="tl-i"><div class="tl-y">2001</div><div class="tl-d">Annual ratings of business and industry sectors begin.</div></div>
+        <div class="tl-i"><div class="tl-y">2003</div><div class="tl-d">Wells Fargo/Gallup Small Business Index begins surveying owners.</div></div>
+        <div class="tl-i"><div class="tl-y">2004</div><div class="tl-d">Gallup establishes its probability-based Gallup Panel.</div></div>
+        <div class="tl-i"><div class="tl-y">2024</div><div class="tl-d">Pathways to Wealth surveys owners with JPMorganChase and the Kauffman Foundation.</div></div>
+        <div class="tl-i now"><div class="tl-y">2026</div><div class="tl-d">Small business stands at 67%, big business at 17%.</div></div>
+      </div>
+    </figure>
+
+    <div class="facts">
+      <div class="fact"><b>About 100,000</b><span>U.S. adults in the Gallup Panel</span></div>
+      <div class="fact"><b>Probability-based</b><span>Recruited through address-based sampling and random-digit dialing, not opt-in</span></div>
+      <div class="fact"><b>English and Spanish</b><span>Surveys offered in both languages</span></div>
+      <div class="fact"><b>Web and mail</b><span>Multimode design that reaches adults without internet access</span></div>
+    </div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">Who can use the findings</span><span class="sec-s">Leaders reach this subject from different directions. They need the same facts.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Interest in who owns American businesses, and whether they serve people well, runs from champions of free enterprise to advocates for workers. Each brings its own question. The initiative is built to inform all of them with one body of evidence.</p>
+    </div>
+    <div class="cg">
+      <div class="cg-r cg-h"><div>For those focused on</div><div>What the initiative will show</div></div>
+      <div class="cg-r"><div>Small business and entrepreneurship</div><div>Why Americans trust small business, what they get from it that they do not get elsewhere, and who hopes to own one</div></div>
+      <div class="cg-r"><div>American-made goods and domestic industry</div><div>When “made in the U.S.” changes what people buy, and whether they believe it signals quality</div></div>
+      <div class="cg-r"><div>Worker and employee ownership</div><div>How customers and workers rate employee-owned businesses, and how many Americans want a stake where they work</div></div>
+      <div class="cg-r"><div>Community wealth and local economies</div><div>Whether residents see the benefits of business success staying close to home, by region and community type</div></div>
+      <div class="cg-r"><div>Fair and competitive markets</div><div>Where Americans feel they have real choices, and where they stay with a business because they have no other option</div></div>
+      <div class="cg-r"><div>Healthcare, housing and care</div><div>What patients, renters and families experience when the clinic, building or care center they depend on changes hands</div></div>
+    </div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">A five-year strategy</span><span class="sec-s">Establish the statistics, track them, explain them and put them to use.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>A single survey can say how Americans feel today. Five years of the same questions can say whether things are getting better, and for whom.</p>
+    </div>
+
+    <div class="yrs">
+      <div class="yr"><div class="yr-n">Year 1</div><b>Baseline</b><span>Set the baseline. Release the six statistics of record and launch the research hub.</span></div>
+      <div class="yr"><div class="yr-n">Year 2</div><b>First trend</b><span>Report the first year-over-year change and go deep on healthcare and housing.</span></div>
+      <div class="yr"><div class="yr-n">Year 3</div><b>Follow-up</b><span>Re-interview people whose businesses changed hands to learn what shaped their experience.</span></div>
+      <div class="yr"><div class="yr-n">Year 4</div><b>Local findings</b><span>Give communities, employers and business owners findings they can compare themselves against.</span></div>
+      <div class="yr"><div class="yr-n">Year 5</div><b>Five-year trend</b><span>Publish the five-year trend and set the measure up to continue.</span></div>
+    </div>
+
+    <h3 class="h3">The annual research cycle</h3>
+    <figure class="fig" style="margin-top:0.6rem;">
+      <div class="flow">
+        <div>
+          <div class="lane-h">Year 1 setup</div>
+          <div class="lane setup">
+            <div class="step"><span class="n">1</span><b>Research agenda and stakeholder input</b><span>Define the core statistics</span></div>
+            <div class="step"><span class="n">2</span><b>Instrument design</b><span>Stable core plus rotating module, cognitively tested</span></div>
+          </div>
+        </div>
+        <div class="lane-gap" aria-hidden="true"><i></i></div>
+        <div>
+          <div class="lane-h">Every year</div>
+          <div class="lane cycle">
+            <div class="step"><span class="n">3</span><b>Large-sample data collection</b><span>Gallup Panel plus targeted oversamples</span></div>
+            <div class="step"><span class="n">4</span><b>Analysis and reporting</b><span>Flagship report, articles and research hub</span></div>
+            <div class="step"><span class="n">5</span><b>Dissemination and convening</b><span>National media and an annual summit</span></div>
+          </div>
+          <div class="loop" aria-hidden="true"></div>
+          <div class="loop-l">The cycle repeats each year, with a refreshed rotating module</div>
+        </div>
+      </div>
+    </figure>
+
+    <ol class="steps-detail">
+      <li><strong>Research agenda and stakeholder input</strong>Gallup will convene economists, business owners, worker and consumer organizations, investors, community leaders and policy experts from across the political spectrum in structured interviews and a working session, paired with a literature review, to define the core statistics.</li>
+      <li><strong>Instrument design</strong>Gallup will design a survey that pairs a stable core with rotating modules, drawing on its archive of business and industry items and refining every question through cognitive interviews.</li>
+      <li><strong>Large-sample data collection</strong>Each year Gallup will survey a large sample of U.S. adults through its probability-based Gallup Panel, supplemented to support analysis of rural communities, lower-income households, small-business owners and other groups set in scoping. The survey will be offered in English and Spanish, by web and mail.</li>
+      <li><strong>Analysis and reporting</strong>Gallup will deliver an annual flagship report and a series of Gallup.com articles, combining trends with analysis by industry, owner type and community, hosted on a dedicated research hub on Gallup.com.</li>
+      <li><strong>Dissemination and convening</strong>Gallup’s news and communications teams will carry findings to national media, business and community leaders and the public. An annual summit will bring people with different perspectives together around the results.</li>
+    </ol>
+
+    <h3 class="h3">Five years at a glance</h3>
+    <p class="rm-hint">Scroll sideways to see all five years.</p>
+    <div class="rm-scroll">
+      <div class="rm" role="table" aria-label="Five-year roadmap">
+        <div class="rm-h" role="columnheader"></div>
+        <div class="rm-h" role="columnheader">Year 1</div>
+        <div class="rm-h" role="columnheader">Year 2</div>
+        <div class="rm-h" role="columnheader">Year 3</div>
+        <div class="rm-h" role="columnheader">Year 4</div>
+        <div class="rm-h" role="columnheader">Year 5</div>
+
+        <div class="rm-l" role="rowheader">Stable core survey</div>
+        <div class="rm-c solid" style="grid-column:span 5;">Six statistics of record, fielded every year on the Gallup Panel with targeted oversamples</div>
+
+        <div class="rm-l" role="rowheader">Rotating module (example topics)</div>
+        <div class="rm-c soft">When a business changes hands</div>
+        <div class="rm-c soft">Healthcare and housing</div>
+        <div class="rm-c soft">Work and employee ownership</div>
+        <div class="rm-c soft">American-made</div>
+        <div class="rm-c soft">The next generation of owners</div>
+
+        <div class="rm-l" role="rowheader">Added depth</div>
+        <div class="rm-c ghost">Instrument designed and tested</div>
+        <div class="rm-c ghost">Industry profiles</div>
+        <div class="rm-c ghost">Re-interviews with Year 1 respondents</div>
+        <div class="rm-c ghost">Regional and community profiles</div>
+        <div class="rm-c ghost">Plan for the next five years</div>
+
+        <div class="rm-l" role="rowheader">Report, articles and summit</div>
+        <div class="rm-c soft">Inaugural report, hub and summit</div>
+        <div class="rm-c soft">Annual report and summit</div>
+        <div class="rm-c soft">Annual report and summit</div>
+        <div class="rm-c soft">Annual report and summit</div>
+        <div class="rm-c soft">Five-year report and summit</div>
+
+        <div class="rm-l" role="rowheader">What the data can show</div>
+        <div class="rm-c trend">Baseline</div>
+        <div class="rm-c trend">First year-over-year change</div>
+        <div class="rm-c trend">Three-year trend</div>
+        <div class="rm-c trend">Four-year trend</div>
+        <div class="rm-c trend">Five-year trend</div>
+      </div>
+    </div>
+
+    <div class="method"><strong>On method.</strong> Gallup’s annual telephone surveys continue as the headline trends on confidence in business and industry ratings. Made and Owned in America builds its own trended core on the Gallup Panel. Because survey mode can affect results, Panel readings are reported as their own trend rather than added onto the 1973 series. The study measures what people experience and perceive. It does not, on its own, prove that a change in ownership caused a change in quality.</div>
+  </div>
+</details>
+
+<details class="sec">
+  <summary>
+    <span><span class="sec-t">A founding partnership</span><span class="sec-s">One founding partner, or a small group, for an initial five years at $1.0M to $1.5M per year.</span></span>
+    <span class="tog" aria-hidden="true"></span>
+  </summary>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Made and Owned in America is designed as a permanent Gallup initiative, in the model of Gallup’s longest-running trends. Gallup welcomes a single founding partner or a small group of partners who come to the subject from different perspectives. Support from more than one point of view strengthens the credibility of the findings.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><b>Founding sponsor</b><span>Recognized as a founding sponsor across every report, article and public release.</span></div>
+      <div class="role"><b>Research agenda</b><span>Shares in shaping the research agenda and each year’s rotating module.</span></div>
+      <div class="role"><b>Early access</b><span>Early access to findings and to the underlying de-identified data.</span></div>
+      <div class="role"><b>Convening</b><span>Convenes the field alongside Gallup through the annual summit.</span></div>
+    </div>
+    <div class="inv-one">
+      <div class="inv-l">Total founding investment</div>
+      <div class="inv-v">$1.0M to $1.5M per year</div>
+      <div class="inv-d">For an initial five years, from one partner or shared among several. Final scope and pricing are set together in scoping.</div>
+    </div>
+    <p class="closing">Over the next decade, millions of American businesses will face an ownership transition. This partnership gives the country a trusted way to see what that means for the people those businesses serve.</p>
+  </div>
+</details>
+
+<div class="contact">
+  <div>
+    <h2>Discuss the founding partnership</h2>
+    <p>Contact Justin Lall, Partner, at <a href="mailto:justin_lall@gallup.com">justin_lall@gallup.com</a>.</p>
+  </div>
+  <a class="btn btn-primary" href="mailto:justin_lall@gallup.com?subject=Made%20and%20Owned%20in%20America">Email Justin Lall</a>
+</div>
+
+</main>
+
+<footer class="wrap footer">
+  <div class="f-row">
+    <span>Scope and investment are planning estimates, subject to final scoping and confirmation.</span>
+    <span>Copyright &copy; 2026 Gallup, Inc. All rights reserved. Confidential and proprietary.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // [year, big business %, small business %]
+  var D = [[2007,18,59],[2008,20,60],[2009,16,67],[2010,19,66],[2011,19,64],[2012,21,63],[2013,22,65],[2014,21,62],[2015,21,67],[2016,18,68],[2017,21,70],[2018,25,67],[2019,23,68],[2020,19,75],[2021,18,70],[2022,14,68],[2023,14,65],[2024,16,68],[2025,15,70],[2026,17,67]];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drawn = false;
+  function pathD(pts, sx, sy){
+    return pts.map(function(p,i){return (i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1);}).join(' ');
+  }
+  function renderHero(){
+    var el = document.getElementById('heroChart');
+    var W = el.clientWidth; if(!W) return;
+    var mobile = W < 560, H = mobile ? 300 : 390;
+    var m = {l:30, r: mobile ? 46 : 58, t:18, b:30};
+    var x0 = 2006.6, x1 = 2026.4, y1 = 80;
+    var sx = function(x){return m.l + (x-x0)/(x1-x0)*(W-m.l-m.r);};
+    var sy = function(y){return m.t + (1 - y/y1)*(H-m.t-m.b);};
+    var small = D.map(function(d){return [d[0],d[2]];}), big = D.map(function(d){return [d[0],d[1]];});
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto" aria-hidden="true">';
+    s += '<defs><clipPath id="reveal"><rect id="revealRect" x="0" y="0" width="'+((drawn||reduce)?W:m.l)+'" height="'+H+'"/></clipPath></defs>';
+    [0,20,40,60,80].forEach(function(v){
+      s += '<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+sy(v)+'" y2="'+sy(v)+'"/><text class="ax" x="'+(m.l-8)+'" y="'+(sy(v)+4)+'" text-anchor="end">'+v+'</text>';
+    });
+    (mobile ? [2007,2014,2020,2026] : [2007,2010,2014,2018,2022,2026]).forEach(function(t){
+      s += '<text class="ax" x="'+sx(t)+'" y="'+(H-8)+'" text-anchor="middle">'+t+'</text>';
+    });
+    var area = pathD(small,sx,sy)+' '+big.slice().reverse().map(function(p){return 'L'+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1);}).join(' ')+' Z';
+    s += '<g clip-path="url(#reveal)"><path class="gap" d="'+area+'"/><path class="l-k" d="'+pathD(big,sx,sy)+'"/><path class="l-a" d="'+pathD(small,sx,sy)+'"/></g>';
+    var dot = function(x,y,c){return '<circle class="'+c+'" cx="'+sx(x)+'" cy="'+sy(y)+'" r="4.5"/>';};
+    s += '<text class="ln-a" x="'+(sx(2007)+12)+'" y="'+sy(51)+'">Small business</text>';
+    s += '<text class="ln-k" x="'+(sx(2007)+12)+'" y="'+sy(8)+'">Big business</text>';
+    s += dot(2020,75,'pt-a')+'<text class="an-b" x="'+sx(2020)+'" y="'+(sy(75)-11)+'" text-anchor="middle">75%</text>';
+    if(!mobile) s += '<text class="an" x="'+(sx(2020)+20)+'" y="'+(sy(75)-11)+'">high, 2020</text>';
+    s += '<line class="brk" x1="'+sx(2026)+'" x2="'+sx(2026)+'" y1="'+(sy(67)+9)+'" y2="'+(sy(17)-9)+'"/>';
+    s += '<text class="gap-t" x="'+(sx(2026)-10)+'" y="'+(sy(42)+2)+'" text-anchor="end">50-point gap</text>';
+    s += dot(2026,67,'pt-a')+dot(2026,17,'pt-k');
+    s += '<text class="end-a" x="'+(sx(2026)+10)+'" y="'+(sy(67)+5)+'">67%</text><text class="end-k" x="'+(sx(2026)+10)+'" y="'+(sy(17)+5)+'">17%</text></svg>';
+    el.innerHTML = s;
+    if(!drawn && !reduce){
+      var rect = el.querySelector('#revealRect'), start = null;
+      requestAnimationFrame(function step(ts){
+        if(start === null) start = ts;
+        var t = Math.min(1,(ts-start)/1600), e = 1 - Math.pow(1-t,3);
+        rect.setAttribute('width', m.l + e*(W-m.l));
+        if(t < 1) requestAnimationFrame(step);
+      });
+    }
+    drawn = true;
+  }
+  renderHero();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(renderHero);
+  var lastW = 0;
+  window.addEventListener('resize', function(){ var w = document.getElementById('heroChart').clientWidth; if(w !== lastW){ lastW = w; renderHero(); } });
+
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var btn = document.getElementById('toggleAll');
+  function allOpen(){ return secs.every(function(d){return d.open;}); }
+  function sync(){ var a = allOpen(); btn.textContent = a ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-pressed', a ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ var a = allOpen(); secs.forEach(function(d){ d.open = !a; }); sync(); });
+  secs.forEach(function(d){ d.addEventListener('toggle', sync); });
+  sync();
+
+  // Printing works on the hosted site; it is blocked inside an embedded viewer, so the button shows only when the page stands alone.
+  var framed = true; try { framed = window.self !== window.top; } catch(e){}
+  if(!framed){ var pb = document.getElementById('printBtn'); pb.hidden = false; pb.addEventListener('click', function(){ window.print(); }); }
+  var saved = null;
+  window.addEventListener('beforeprint', function(){ saved = secs.map(function(d){return d.open;}); secs.forEach(function(d){ d.open = true; }); });
+  window.addEventListener('afterprint', function(){ if(saved){ secs.forEach(function(d,i){ d.open = saved[i]; }); saved = null; sync(); } });
+})();
+</script>
+</body>
+</html>
